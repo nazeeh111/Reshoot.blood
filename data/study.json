@@ -1,0 +1,448 @@
+{
+  "evidence": "simulation",
+  "lockId": "56567cbfc24ebf9cda4a4e3239a00658dc2cea0cebcd53b7ff7744e21519346a",
+  "smoke": false,
+  "spec": {
+    "version": "drift-bracket/1",
+    "evidence": "simulation",
+    "campaigns": 10,
+    "releasesPerCampaign": 1536,
+    "policies": [
+      "drift",
+      "random",
+      "uncertainty",
+      "disagreement",
+      "nearest",
+      "pilot",
+      "full"
+    ],
+    "stepMM": 0.25,
+    "radiusMM": 12,
+    "confidenceFloor": 0.9,
+    "controls": 8,
+    "maxProbeLocations": 4,
+    "minScreenFlipsOfThree": 3,
+    "confirmationPairs": 20,
+    "minForward": 19,
+    "budgetFamilyCeiling": 2100,
+    "development": 2718391,
+    "test": 93217607,
+    "transfer": 72081631,
+    "transferLayouts": 240,
+    "transferTargetsPerLayout": 16,
+    "transferRepeatsPerTarget": 3,
+    "referenceRollsCommon": 912
+  },
+  "receipts": {
+    "drift": {
+      "file": "drift.jsonl.gz",
+      "lines": 16579,
+      "head": "dd0578f21c062abf09cdd0d5d2af1f8f13934e43f1c8dbe353956d3d464d42b6",
+      "rawSha256": "6b510807dd37b8f531aabccdccdf6cfad834fa5e2b97bd86e3773abbc9b6690b"
+    },
+    "random": {
+      "file": "random.jsonl.gz",
+      "lines": 16586,
+      "head": "25aa381fe0369ce768108ef5b464aa58b5915eeaa3a6d723769d3f7fe10f94ba",
+      "rawSha256": "5714cef11ac863fd3db4da25e97e7db804873a6bff85d04d13434880ba0bc27d"
+    },
+    "uncertainty": {
+      "file": "uncertainty.jsonl.gz",
+      "lines": 16425,
+      "head": "13bab9c45e865632fa4127e04ac08ae571f92091d11896dd81c01e3b6bfac754",
+      "rawSha256": "8f1f1ef17cda4b266516ee5943a912143731b1d75732d48aeadcbf1470f9aaed"
+    },
+    "disagreement": {
+      "file": "disagreement.jsonl.gz",
+      "lines": 16463,
+      "head": "4b9e7e4515806b967f1cd1d1d24eacf23123bc751bb18b6ec9c6e7b9a4369316",
+      "rawSha256": "88cdf7c94d53f32c18fe54f83a4572b4811409b05b7f4f8e804db5ef38756aab"
+    },
+    "nearest": {
+      "file": "nearest.jsonl.gz",
+      "lines": 16825,
+      "head": "c1006e631444a2ea8dc2129fbab6fa889d8362a8995d6566f44697a1f7bec980",
+      "rawSha256": "359ab3da0b564edf2c84d192bde4b5bac045c43d430f16f6f580268dd75f11de"
+    },
+    "pilot": {
+      "file": "pilot.jsonl.gz",
+      "lines": 16559,
+      "head": "a029ce140791fe14738820e3286af0504be1218117dfc65e57de7415f1d6940d",
+      "rawSha256": "dad09eb5f7b2ad87a7f3adfe11df2a0f6306c4e2636650b44e5ef759c85f4a79"
+    },
+    "full": {
+      "file": "full.jsonl.gz",
+      "lines": 16473,
+      "head": "61d92af34712c8c6aa478c6c92590ffdd003dfbd0ac64ece83ad4b8f3b6ef6fe",
+      "rawSha256": "2efa30b73d4ed15f29d9bfd875cb21ebcf70ffd115c6e7a22d88c86d59714c54"
+    },
+    "holdout": {
+      "file": "holdout.jsonl.gz",
+      "lines": 23521,
+      "head": "cdefa50517b3db8188ebfeaa5d57dc41f27c20124350281307085519fa20d2bb",
+      "rawSha256": "61ebab00e474c411674d8d92d99260b1a66ed181040375c410d98388d5fc0435"
+    }
+  },
+  "methods": {
+    "drift": {
+      "confirmed": 250,
+      "total": 15360,
+      "per1000": 16.276,
+      "withReferencePer1000": 15.3638,
+      "medianMM": 8.25,
+      "meanMM": 7.487,
+      "attempted": 258,
+      "campaigns": [
+        26,
+        24,
+        26,
+        25,
+        25,
+        26,
+        23,
+        26,
+        24,
+        25
+      ],
+      "yieldDiff": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "permutationP": 1
+    },
+    "random": {
+      "confirmed": 116,
+      "total": 15360,
+      "per1000": 7.5521,
+      "withReferencePer1000": 7.1288,
+      "medianMM": 8.25,
+      "meanMM": 7.2759,
+      "attempted": 127,
+      "campaigns": [
+        12,
+        13,
+        12,
+        10,
+        10,
+        13,
+        7,
+        16,
+        13,
+        10
+      ],
+      "yieldDiff": 8.724,
+      "ci95": [
+        7.8776042,
+        9.4401042
+      ],
+      "permutationP": 0.001953125,
+      "holmP": 0.005859375
+    },
+    "uncertainty": {
+      "confirmed": 220,
+      "total": 15360,
+      "per1000": 14.3229,
+      "withReferencePer1000": 13.5202,
+      "medianMM": 8.75,
+      "meanMM": 8.0125,
+      "attempted": 231,
+      "campaigns": [
+        25,
+        20,
+        23,
+        22,
+        22,
+        22,
+        21,
+        21,
+        22,
+        22
+      ],
+      "yieldDiff": 1.9531,
+      "ci95": [
+        1.4973958,
+        2.4088542
+      ],
+      "permutationP": 0.001953125,
+      "holmP": 0.005859375
+    },
+    "disagreement": {
+      "confirmed": 199,
+      "total": 15360,
+      "per1000": 12.9557,
+      "withReferencePer1000": 12.2296,
+      "medianMM": 8.5,
+      "meanMM": 7.7965,
+      "attempted": 209,
+      "campaigns": [
+        22,
+        18,
+        20,
+        20,
+        22,
+        18,
+        18,
+        20,
+        19,
+        22
+      ],
+      "yieldDiff": 3.3203,
+      "ci95": [
+        2.734375,
+        3.90625
+      ],
+      "permutationP": 0.001953125,
+      "holmP": 0.005859375
+    },
+    "nearest": {
+      "confirmed": 0,
+      "total": 15360,
+      "per1000": 0,
+      "withReferencePer1000": 0,
+      "medianMM": null,
+      "meanMM": null,
+      "attempted": 1,
+      "campaigns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "yieldDiff": 16.276,
+      "ci95": [
+        15.8854167,
+        16.6666667
+      ],
+      "permutationP": 0.001953125
+    },
+    "pilot": {
+      "confirmed": 249,
+      "total": 15360,
+      "per1000": 16.2109,
+      "withReferencePer1000": 15.3024,
+      "medianMM": 8.75,
+      "meanMM": 8.0904,
+      "attempted": 255,
+      "campaigns": [
+        27,
+        24,
+        26,
+        24,
+        25,
+        25,
+        23,
+        25,
+        25,
+        25
+      ],
+      "yieldDiff": 0.0651,
+      "ci95": [
+        -0.1953125,
+        0.3255208
+      ],
+      "permutationP": 1
+    },
+    "full": {
+      "confirmed": 230,
+      "total": 15360,
+      "per1000": 14.974,
+      "withReferencePer1000": 14.1347,
+      "medianMM": 8.25,
+      "meanMM": 7.3707,
+      "attempted": 241,
+      "campaigns": [
+        25,
+        22,
+        23,
+        23,
+        23,
+        24,
+        22,
+        23,
+        22,
+        23
+      ],
+      "yieldDiff": 1.3021,
+      "ci95": [
+        1.0416667,
+        1.5625
+      ],
+      "permutationP": 0.001953125
+    }
+  },
+  "generalization": {
+    "A": {
+      "frozen": {
+        "brier": 0.0950519,
+        "accuracy": 0.903559,
+        "brierSaved": 0.0846877,
+        "ci95": [
+          0.0683543,
+          0.102661
+        ]
+      },
+      "drift": {
+        "brier": 0.0103642,
+        "accuracy": 0.9868056,
+        "brierSaved": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "confirmedOnly": {
+        "brier": 0.0114098,
+        "accuracy": 0.9853299,
+        "brierSaved": 0.0010456,
+        "ci95": [
+          0.0005674,
+          0.0015965
+        ]
+      },
+      "random": {
+        "brier": 0.0097562,
+        "accuracy": 0.9872396,
+        "brierSaved": -0.000608,
+        "ci95": [
+          -0.0012925,
+          0.0000684
+        ]
+      },
+      "uncertainty": {
+        "brier": 0.009601,
+        "accuracy": 0.9871528,
+        "brierSaved": -0.0007632,
+        "ci95": [
+          -0.0012848,
+          -0.0002429
+        ]
+      },
+      "disagreement": {
+        "brier": 0.0094505,
+        "accuracy": 0.9875,
+        "brierSaved": -0.0009137,
+        "ci95": [
+          -0.0018592,
+          0.0000952
+        ]
+      },
+      "nearest": {
+        "brier": 0.0150533,
+        "accuracy": 0.9797743,
+        "brierSaved": 0.0046892,
+        "ci95": [
+          0.0026117,
+          0.0069583
+        ]
+      },
+      "pilot": {
+        "brier": 0.0094701,
+        "accuracy": 0.9876736,
+        "brierSaved": -0.0008941,
+        "ci95": [
+          -0.0014009,
+          -0.0003941
+        ]
+      },
+      "full": {
+        "brier": 0.0105583,
+        "accuracy": 0.9864583,
+        "brierSaved": 0.0001941,
+        "ci95": [
+          -0.0001913,
+          0.0005702
+        ]
+      }
+    },
+    "B": {
+      "frozen": {
+        "brier": 0.0813056,
+        "accuracy": 0.9174479,
+        "brierSaved": 0.0687327,
+        "ci95": [
+          0.0543539,
+          0.0840457
+        ]
+      },
+      "drift": {
+        "brier": 0.0125729,
+        "accuracy": 0.9838542,
+        "brierSaved": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "confirmedOnly": {
+        "brier": 0.0130542,
+        "accuracy": 0.9827257,
+        "brierSaved": 0.0004813,
+        "ci95": [
+          0.0000503,
+          0.0009354
+        ]
+      },
+      "random": {
+        "brier": 0.0133781,
+        "accuracy": 0.9825521,
+        "brierSaved": 0.0008052,
+        "ci95": [
+          0.0000038,
+          0.0016459
+        ]
+      },
+      "uncertainty": {
+        "brier": 0.0129598,
+        "accuracy": 0.9835069,
+        "brierSaved": 0.0003869,
+        "ci95": [
+          -0.0002494,
+          0.0010277
+        ]
+      },
+      "disagreement": {
+        "brier": 0.0142617,
+        "accuracy": 0.9824653,
+        "brierSaved": 0.0016888,
+        "ci95": [
+          0.0004896,
+          0.0030103
+        ]
+      },
+      "nearest": {
+        "brier": 0.0167641,
+        "accuracy": 0.9769097,
+        "brierSaved": 0.0041912,
+        "ci95": [
+          0.0022494,
+          0.0064257
+        ]
+      },
+      "pilot": {
+        "brier": 0.0124392,
+        "accuracy": 0.9841146,
+        "brierSaved": -0.0001337,
+        "ci95": [
+          -0.0007548,
+          0.0005026
+        ]
+      },
+      "full": {
+        "brier": 0.0130033,
+        "accuracy": 0.9834201,
+        "brierSaved": 0.0004304,
+        "ci95": [
+          -0.0000079,
+          0.0008897
+        ]
+      }
+    }
+  }
+}
