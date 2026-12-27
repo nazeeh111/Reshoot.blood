@@ -126,3 +126,21 @@ export function samplesCSV(e,take){
   }
   return rows.join('\n')+'\n';
 }
+
+// The source receipt can itself be a prior rerun. It must match the
+// starting position and geometry of the current take, independently
+// of which source frame was selected for the next edit.
+export async function verifyRecording(engine,entry,hashes) {
+  const take=await verifyTake(engine,entry,hashes);
+  const source=entry.source===undefined?null:await verifyTake(engine,entry.source,hashes);
+  if(source){
+    const f=source.receipt.frozen;
+    const {doc,rig,site}=take.receipt.frozen;
+    if(!source.receipt.control.ok||f.rig!==rig||f.doc.targetY!==doc.startY||
+      f.site.bank!==site.bank||f.site.kick!==site.kick||
+      ['postX','chuteY','splitY','acceleration','releaseMs','fps','durationMs'].some(k=>f.doc[k]!==doc[k])){
+      throw Error('The attached source belongs to a different layout, calibration or starting position.');
+    }
+  }
+  return {take,source};
+}
