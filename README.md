@@ -2,7 +2,7 @@
 
 Pause a marble run, drag the red deflector and rerun the experiment. Two models commit to an outcome before each release. You can step through the result frame by frame, change rigs and test the same edit against fresh randomized controls.
 
-**Simulation edition.** Both builds, the camera recordings and all measurements are synthetic. The hardware plans have not been physically tested.
+**Simulation edition.** The studio runs two virtual rigs. All recordings and measurements are synthetic. The hardware plans have not been physically tested.
 
 [**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Download the offline studio](https://github.com/nazeeh111/Reshoot.blood/releases/latest/download/Reshoot.blood.html) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
 
@@ -12,9 +12,7 @@ Pause a marble run, drag the red deflector and rerun the experiment. Two models 
 
 ## Try the studio
 
-The offline edition is a single HTML file. Save it, then open it in a current browser. To work from source, use the local server below.
-
-With Node.js 22 or newer, run this from the repository root.
+The [single-file edition](https://nazeeh111.github.io/Reshoot.blood/offline.html) includes the camera clip, Blood engine and benchmark cases. Download it and open the HTML file in a current browser. To work from source, run this from the repository root with Node.js 22 or newer.
 
 ```sh
 node tools/serve.mjs
@@ -23,20 +21,20 @@ node tools/serve.mjs
 Open [localhost](http://127.0.0.1:8731/). No package install, credentials or model downloads are required. You can also build one self-contained file with `node tools/standalone.mjs` and open `build/Reshoot.blood.html`.
 
 1. Select **Play demo** for a guided replay of a recorded failure.
-2. Pause the source. Drag the post vertically, press **[** or **]** or enter a Y coordinate in the inspector. The time marker records where you edited. The carriage moves before a new release.
-3. Pick **Lock & run**. Compare the predictions to the recorded exit. Choose **Test 20 pairs** for a fresh test.
+2. Pause the source. Drag the post vertically, press `[` or `]` or enter a Y coordinate in the inspector. The time marker records where you edited. The carriage moves before a new release.
+3. Pick **Lock & run**. Compare the predictions to the recorded exit. Choose **Test 20 pairs** for a fresh test or **Use as source** to branch from a rerun.
 4. Press **3** to search for a small reversal. Choose **Check both rigs** to test smaller eligible moves and recheck the first shared pass. Use **Export** to save the portable edit, locked take or trace samples.
 
 ## One missed collision
 
-The source rolled into gate A. A **+1.25 mm** move made the marble miss the post and reach B. Impulse and Transfer map each assigned a lower bound above 99% to no change. Both assume a level transverse axis. The simulated board has a slight crossfall.
+On simulated rig A, the original marble reached gate A. A **+1.25 mm** move made the marble miss the post and reach B. Impulse and Transfer map each assigned a lower bound above 99% to no change. Both assume the board is level from side to side. A slight sideways slope in the simulation changed the path.
 
-| Tested edit | Fresh pairs flipped on A | Fresh pairs flipped on B |
+| Tested edit | Fresh reversals on rig A | Fresh reversals on rig B |
 | --- | ---: | ---: |
 | +1.25 mm | 20/20 | 10/20 |
 | +1.75 mm | 20/20 | 20/20 |
 
-The smaller edit was the first pass on A in a separate finite-grid audit. The larger one was the first shared pass in a follow-up sweep. A pass requires 19 of 20 matched reversals. A new set of pairs produced the figures above. These are grid-specific results.
+Each pair compares a fresh source and edit in randomized order. At least 19 of 20 pairs must flip from the predicted source gate to the opposite gate. With 0.25 mm spacing, +1.25 mm was the smallest passing edit on rig A. A follow-up sweep found +1.75 mm was the smallest that passed on both. The table uses new pairs after selection.
 
 Try [a one-millimeter failure](https://nazeeh111.github.io/Reshoot.blood/#case=9-27) from the public study. Each of the 250 confirmed layouts has a source and an edited trajectory replayable from its saved random draws.
 
@@ -44,7 +42,7 @@ Inspect the [recorded edits, predictions and per-millisecond samples](experiment
 
 ## Benchmark
 
-Each policy spent 15,360 simulated releases across ten paired campaigns. Every screening shot, failure and randomized repeat counts. Each layout can score once.
+Each policy spent 15,360 simulated releases across ten paired campaigns. Every screening shot, failure and randomized repeat counts. Each layout can score once. Two wrong predictions without a gate change score zero.
 
 | Collection policy | Confirmed layouts | Per 1,000 releases |
 | --- | ---: | ---: |
@@ -53,11 +51,11 @@ Each policy spent 15,360 simulated releases across ten paired campaigns. Every s
 | Model disagreement | 199 | 12.96 |
 | Random sweep | 116 | 7.55 |
 
-With the same early screening step, uncertainty sampling reached 249. That comparison leaves little evidence of a yield advantage from ranking alone. The common calibration set used 912 additional rolls. All seven policies and the inclusive rates are in the [results](benchmark/results/summary.json).
+Drift bracket uses three control releases to estimate sideways drift, leaves unpromising layouts early and then narrows the search around observed flips. Giving uncertainty sampling the same early screen brought it to 249 confirmed layouts. Most of the gain appears to come from screening. The [full results](benchmark/results/summary.json) also show rates including the 912 shared calibration rolls.
 
-**Transfer was mixed.** The classifier trained on Drift bracket data improved over the frozen ensemble on 240 unseen layouts on both builds. Compared with the three equal-budget alternatives, it had lower Brier loss on B and higher loss on A. The difference against uncertainty on B was inconclusive.
+**Transfer was mixed.** We used each collection method’s data to train the same kind of classifier. After eight calibration releases on each of 240 unseen layouts, the model trained on Drift bracket data improved over the original frozen models on both rigs. Against the three equal-budget alternatives, its probability error was lower on rig B and higher on rig A. The difference against uncertainty sampling on B was inconclusive.
 
-Read the [research notes and ablations](docs/research.md) and the [locked protocol](benchmark/PROTOCOL.md). To check the published ledgers, rerun each acquisition, refit the classifiers and score the holdout set, run the following.
+See [how scoring works](benchmark/README.md), [the research and limitations](docs/research.md) and [the locked protocol](benchmark/PROTOCOL.md). This command verifies the logs, reruns the searches, refits the classifiers and scores the held-out layouts.
 
 ```sh
 node benchmark/verify.mjs benchmark/results --replay
