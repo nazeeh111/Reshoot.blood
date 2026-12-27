@@ -1,4 +1,5 @@
 import {caseBrowser,replayCase} from './catalog.mjs';
+import {minimum} from './minimum.mjs';
 import {icon,mountIcons} from './icons.mjs';
 import {Engine,rigs,labels,validate,mix,round,shaHex,faultText} from './core.mjs';
 import {showcase} from './apparatus.mjs';
@@ -27,9 +28,23 @@ const parse=b=>JSON.parse(new TextDecoder().decode(b));
 const app={
   view:'editor',panel:'edit',mode:'overlay',playing:false,loop:false,busy:false,zoom:false,ready:false,
   rig:rigs.A,site:showcase,visible:{actual:true,0:true,1:true},us:0,source:null,take:null,video:null,
-  repeat:null,search:null,history:journal(),past:[],future:[],demo:null,drag:false
+  repeat:null,search:null,audit:null,history:journal(),past:[],future:[],demo:null,drag:false
 };
 const assets={};
+const initialHash=location.hash;
+function syncLocation(){
+  if(!app.ready||!['http:','https:'].includes(location.protocol))return;
+  const section=app.view==='study'?'#study':app.view==='editor'&&app.selectedCase?'#case='+app.selectedCase.id:'';
+  if(location.hash!==section)history.replaceState(null,'',location.pathname+location.search+section);
+}
+function toFile(take){
+  const {receipt,receiptHash}=take;
+  return {receipt,receiptHash};
+}
+function packageTake(){
+  const view=active();
+  return {...toFile(view),...(view===app.take?{source:toFile(app.source)}:{})};
+}
 const active=()=>app.mode==='source'?app.source:(app.take??app.source);
 const referenceVideo=()=>app.video??(app.source===app.sourceReel?app.cameraClip:null);
 const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value));
@@ -51,7 +66,7 @@ function undoState(){
 function lockUI(active){
   app.busy=active;
   for(const id of ['run','confirm','file','rigButton','demo','resetEdit','position','offset','minus','plus','handle'])$(id).disabled=active;
-  $('rail').inert=active;$('page').inert=active;
+  $('branch').disabled=active;$('rail').inert=active;$('page').inert=active;
   undoState();
 }
 async function exclusive(work){
@@ -60,7 +75,7 @@ async function exclusive(work){
   try{await work()}finally{lockUI(false);inspector()}
 }
 function currentSnapshot(){
-  return {doc:{...app.d},selectedCase:app.selectedCase,rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
+  return {doc:{...app.d},audit:app.audit,selectedCase:app.selectedCase,rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
 }
 function remember(){
   app.past.push(currentSnapshot());if(app.past.length>48)app.past.shift();
@@ -70,7 +85,7 @@ function restore(from,to){
   if(!from.length||app.busy)return;
   pause();to.push(currentSnapshot());const v=from.pop();
   detachVideo();
-  Object.assign(app,{selectedCase:v.selectedCase,d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
+  Object.assign(app,{audit:v.audit,selectedCase:v.selectedCase,d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
   updateForecast();mode('overlay');navigate('editor');undoState();
 }
 function updateForecast(){
@@ -132,7 +147,7 @@ function paint(){
 }
 function render(){
   if(!app.ready)return;
-  inspector();paint();
+  syncLocation();inspector();paint();
   if(app.view==='editor')drawTracks(app,assets,$('tracks'));
   else pages();
 }
@@ -208,9 +223,10 @@ function liveReadout(){
 }
 function inspector(){
   if(!app.ready)return;
-  const {d,forecast:f,take}=app,plan=f.plan;
-  visibleText('editState',take?'Locked':'Draft');
+  const {d,forecast:f}=app,take=app.mode==='source'?null:app.take,plan=f.plan;
+  visibleText('editState',take?'Locked':app.mode==='source'?'Source':'Draft');
   $('caseInfo').hidden=!app.selectedCase;
+  $('branch').hidden=!take||!take.receipt.control.ok||!app.revealed||!!app.demo;
   if(app.selectedCase)visibleText('caseInfo','Pair '+app.selectedCase.pair+' · '+app.selectedCase.forward+'/20 flips');
   visibleText('delta',signed(d.targetY-d.startY));
   visibleText('was','From '+fixed(d.startY)+' mm');
@@ -283,7 +299,7 @@ async function loadDoc(doc,rig=app.rig,site=app.site,{take=null,save=true,source
   if(!useReel&&!sourceOverride)app.history.finish();
   if(save&&app.ready)remember();
   detachVideo();
-  Object.assign(app,{d,rig,site,source,take,selectedCase,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,search:null,repeat:null,revealed:true});
+  Object.assign(app,{d,rig,site,source,take,selectedCase,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,audit:null,search:null,repeat:null,revealed:true});
   updateForecast();mode('overlay');navigate('editor');panel('edit');
 }
 function bindSettings(){
@@ -305,7 +321,7 @@ async function acquireEdit(){
   return exclusive(async()=>{
     const d={...app.d};
     const entry=await capture(app.e,d,app.rig,app.site,randomInt(),app.hashes,app.history.persist);
-    app.history.finish({receipt:entry.receipt,receiptHash:entry.receiptHash});
+    app.history.finish({...toFile(entry),source:toFile(app.source)});
     remember();app.selectedCase=null;app.take=entry;app.revealed=false;app.us=0;
     navigate('editor');mode('overlay');panel('edit');
     if(!entry.receipt.control.ok){notify('Stopped. '+faultText[entry.receipt.control.fault],true);return}
@@ -333,6 +349,31 @@ async function discover(){
     say(result.reject||'Candidate at '+fixed(result.candidate)+' millimeters. Ready for confirmation.');
   });
 }
+async function auditMinimum(){
+  return exclusive(async()=>{
+    const progress=async(done,n,bill)=>{
+      const node=$('progressAudit');
+      if(node)node.textContent=done+' of '+n+' eligible settings checked · '+bill+' simulated releases';
+      await new Promise(resolve=>setTimeout(resolve,0));
+    };
+    app.audit=await minimum(app.e,app.d,app.site,'studio/grid/'+randomInt(),app.hashes,app.history.persist,progress);
+    app.history.finish();
+    navigate('discover');
+    const section=$('auditSummary');
+    if(section){
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'nearest'});
+    }
+    say(app.audit.confirmed?'Found a shared passing edit at '+signed(app.audit.fresh.delta)+' millimeters':'No shared edit passed the audit');
+  });
+}
+function useMinimum(){
+  if(!app.audit?.confirmed)return;
+  const result=app.audit;
+  remember();
+  app.d={...app.d,targetY:result.fresh.targetY};app.take=null;app.repeat=null;app.search=null;app.selectedCase=null;
+  updateForecast();mode('overlay');navigate('editor');panel('edit');seekUs(app.d.cursorUs,true);
+}
 async function importJSON(file){
   if(!file)return;
   if(file.size>1000000)throw Error('Choose a Reshoot document under one megabyte');
@@ -340,10 +381,24 @@ async function importJSON(file){
   if(obj.receipt)return restoreTake(obj);
   await loadDoc(obj);notify('Experiment loaded on '+app.rig.label);
 }
+async function branch(){
+  if(!app.take?.receipt.control.ok)return;
+  const shot=app.take;
+  const d={...app.d,startY:app.d.targetY,cursorUs:app.us};
+  await loadDoc(d,app.rig,app.site,{sourceOverride:shot});
+  notify('Rerun is now the source. Move the post to create a new edit.');
+}
 async function restoreTake(obj){
   const take=await verifyTake(app.e,obj,app.hashes);
   const {doc,rig,site}=take.receipt.frozen;
-  await loadDoc(doc,rigs[rig],site,{take});
+  const sourceOverride=obj.source?await verifyTake(app.e,obj.source,app.hashes):null;
+  if(sourceOverride){
+    const f=sourceOverride.receipt.frozen;
+    if(f.rig!==rig||f.doc.targetY!==doc.startY||f.site.bank!==site.bank||f.site.kick!==site.kick||
+      ['postX','chuteY','splitY','acceleration','releaseMs','fps','durationMs'].some(k=>f.doc[k]!==doc[k]))
+      throw Error('The attached source belongs to a different layout or calibration.');
+  }
+  await loadDoc(doc,rigs[rig],site,{take,sourceOverride});
   notify('Replayed and verified · '+take.receipt.id.slice(0,10));
 }
 function catalogPanel(filter=-1,start=0){
@@ -437,6 +492,9 @@ function dispatch(action,value){
   if(!app.ready||app.demo||app.busy)return;
   $('sheet').close();
   switch(action){
+    case 'minimum':return auditMinimum();
+    case 'minimum-json':return download('reshoot.minimum.json',app.audit);
+    case 'apply-minimum':return useMinimum();
     case 'case':return exclusive(()=>loadCase(value));
     case 'catalog':return catalogPanel();
     case 'view':return navigate(value);
@@ -457,7 +515,7 @@ function dispatch(action,value){
     case 'attach':$('videoFile').value='';$('videoFile').click();return;
     case 'detach':detachVideo();return render();
     case 'experiment':return download('reshoot.experiment.json',app.d);
-    case 'take':return download('reshoot.take.json',{receipt:active().receipt,receiptHash:active().receiptHash});
+    case 'take':return download('reshoot.take.json',packageTake());
     case 'csv':return download('reshoot.samples.csv',samplesCSV(app.e,active()),'text/csv');
     case 'plan':return download('reshoot.plan.json',{rig:app.rig,doc:app.d,plan:app.forecast.plan});
     case 'repeat-json':return download('reshoot.confirmation.json',app.repeat);
@@ -509,7 +567,7 @@ async function saveMovie(){
 
 function setupControls(){
   const mapping={
-    run:acquireEdit,confirm,undo:()=>restore(app.past,app.future),redo:()=>restore(app.future,app.past),
+    run:acquireEdit,branch:()=>exclusive(branch),confirm,undo:()=>restore(app.past,app.future),redo:()=>restore(app.future,app.past),
     play:()=>play(),home:()=>{pause();seekUs(0)},next:()=>step(1),previous:()=>step(-1),
     snap:()=>{pause();seekUs(app.d.cursorUs,true)},loop:toggleLoop,demo,magnify,focus,resetEdit:()=>setTarget(app.d.startY),
     plus:()=>increment(1),minus:()=>increment(-1),dismiss:()=>$('sheet').close()
@@ -557,14 +615,14 @@ function setupControls(){
   handle.onpointerdown=ev=>{
     if(app.busy||ev.button!==0)return;
     ev.preventDefault();pause();handle.setPointerCapture(ev.pointerId);
-    drag={id:ev.pointerId,start:ev.clientY,base:app.d.targetY,scale:app.scale,saved:false};
+    drag={id:ev.pointerId,start:ev.clientY,base:app.mode==='source'?app.d.startY:app.d.targetY,scale:app.scale,saved:false};
   };
   handle.onpointermove=safe(ev=>{
     if(!drag||drag.id!==ev.pointerId)return;
     const dist=(ev.clientY-drag.start)/(.92050485345*drag.scale);
     const target=drag.base+Math.round(dist*(ev.shiftKey?.2:1)*4)/4;
     const mm=Math.min(Math.floor(app.hi*4)/4,Math.max(Math.ceil(app.lo*4)/4,target));
-    if(mm!==app.d.targetY){setTarget(mm,!drag.saved);drag.saved=true}
+    if(mm!==drag.base||drag.saved){if(mm!==app.d.targetY){setTarget(mm,!drag.saved);drag.saved=true}}
   });
   handle.onlostpointercapture=()=>drag=null;
   handle.onkeydown=ev=>{
@@ -635,11 +693,21 @@ async function boot(){
   movie.src=asset('media/source.mp4');
   if(app.history.warning)notify(app.history.warning,true);
   if(app.history.pending)notify('A prior lock has no saved result. Inspect it in Takes. No automatic retry.',true);
-  if(location.hash.startsWith('#case=')){
-    try{await exclusive(()=>loadCase(location.hash.slice(6)))}catch(err){report(err)}
+  if(initialHash.startsWith('#case=')){
+    try{await exclusive(()=>loadCase(initialHash.slice(6)))}catch(err){report(err)}
   }
-  if(location.hash==='#study')navigate('study');
-  if(location.hash==='#demo'&&!reduced.matches)await demo();
+  if(initialHash==='#study')navigate('study');
+  if(initialHash==='#demo'){
+    if(reduced.matches)openSheet('evidence');else await demo();
+  }
+  window.addEventListener('hashchange',safe(async()=>{
+    if(app.busy)return;
+    const hash=location.hash;
+    if(hash.startsWith('#case='))await exclusive(()=>loadCase(hash.slice(6)));
+    else if(hash==='#study')navigate('study');
+    else if(hash==='#demo'){if(reduced.matches)openSheet('evidence');else await demo()}
+    else if(hash==='#editor')navigate('editor');
+  }));
 }
 boot().catch(err=>{
   visibleText('loading','Could not start Reshoot. '+err.message+' · Use the standalone edition or serve the studio folder over HTTP.');

@@ -25,7 +25,7 @@ const evidence=app=>{
     '<section class="block"><h3>How small is reproducible?</h3><p class="subtle">Eligible edits in both directions, ordered by size. Each needs 19 of 20 matched reversals.</p>'+
     table(['Edit','Flips','Decision'],r.tests.map(t=>[sign(t.mm)+' mm',t.forward+'/'+t.n,yes(t.passed)]))+'</section>'+
     '<section class="block"><h3>Fresh repeats</h3>'+table(['Experiment','Rig A','Rig B'],[[sign(r.doc.targetY-r.doc.startY)+' mm',r.fresh.A.forward+'/20',r.fresh.B.forward+'/20'],[sign(r.shared.targetY-r.doc.startY)+' mm',r.portableRepeats.A.forward+'/20',r.portableRepeats.B.forward+'/20']])+
-    '<p>The first minimum did not repeat on B. A separate sweep found a common passing edit at +'+decimal(r.shared.targetY-r.shared.startY)+' mm. This minimum applies to the tested grid and simulated builds.</p></section>'+
+    '<p>The +1.25 mm move failed the repeat test on B. A separate sweep found a common passing edit at +'+decimal(r.shared.targetY-r.shared.startY)+' mm. This minimum applies to the tested grid and simulated builds.</p></section>'+
     option('example','edit','Open the shared edit','Load it on the current rig','shared')+
     option('restore','film','Replay the verified take','Open the saved prediction and outcome','example');
 };
@@ -65,7 +65,7 @@ export function dialogContent(key,app,escape,metrics,events){
       Object.values(rigs).map(r=>option('rig',rig===r?'check':'chip',r.label,r.id==='A'?'40 steps/mm · direct axis':'80 steps/mm · reversed axis',r.id)).join('')+
       option('view','target','Rig and layout','Calibration, dimensions and release timing','setup')];
     case 'export':return ['Export',
-      '<p class="note">The experiment contains the draft edit. Take exports contain the '+(take?'locked rerun':'recorded source')+'. All measurements are simulated.</p>'+
+      '<p class="note">The experiment contains the current edit. Take exports contain the '+(take?'locked rerun':'recorded source')+'. All measurements are simulated.</p>'+
       option('experiment','file','Portable experiment','Millimeters and timing · JSON')+
       option('take','lock','Verified take','Prediction lock, seed, commands and observations · JSON')+
       option('csv','pulse','Sensor and model traces','1 kHz X and Y samples · CSV')+
@@ -136,6 +136,28 @@ function takesPage(app,escape){
     option('attach','video','Attach a reference video','Use a pre-aligned local clip for visual comparison')+
     '<p class="note">Use footage aligned to the same field of view, frame rate and time origin. Local video replaces the source image only. It cannot become a simulated measurement. Clips are never uploaded.</p></div></div>';
 }
+function minimumPanel(app){
+  const r=app.audit;
+  let results='';
+  if(r){
+    const assessment=r.confirmed?'Passed on both rigs':r.fresh?'Failed the fresh test':'No shared pass';
+    const decision=r.fresh?sign(r.fresh.delta)+' mm · '+assessment:assessment;
+    const score=t=>t.forward+'/20';
+    const rows=r.checked.map(x=>[sign(x.delta)+' mm',...x.trials.map(score),yes(x.pass)]);
+    results='<div class="audit-result stack" tabindex="-1" id="auditSummary"><h3>'+decision+'</h3>'+
+      '<p>'+r.checked.length+' settings · '+fmt(r.releases)+' simulated releases, including controls. Every shorter qualifying move was tested.</p>'+
+      (r.fresh?'<p>Fresh pairs flipped on A in '+score(r.fresh.trials[0])+' and on B in '+score(r.fresh.trials[1])+'.</p>':'')+
+      '<div class="actions">'+(r.confirmed?action('apply-minimum','Open this edit','','primary','edit'):'')+
+      action('minimum-json','Save evidence','','outline','download')+'</div>'+
+      '<details><summary>Show grid tests</summary>'+table(['Edit','Rig A','Rig B','Shared'],rows)+'</details></div>';
+  }
+  return '<section class="block columns"><div class="stack"><h3>Smallest shared edit</h3>'+
+    '<p>Start at 0.25 mm on either side of the source. Test each eligible move on both rigs until one distance passes. Then repeat it with fresh draws.</p>'+
+    '<p class="note">Requires 19 of 20 reversals per rig. Costs 80 simulated releases per setting and 80 more to recheck the winner. This separate audit never changes the public scores.</p>'+
+    '<div class="actions">'+action('minimum',r?'Check both rigs again':'Check both rigs','','outline','target')+'</div><div id="progressAudit" role="status" class="note"></div></div>'+
+    (r?results:'<div><h3>Published example</h3>'+table(['Move','Rig A','Rig B'],[[sign(app.reel.doc.targetY-app.reel.doc.startY)+' mm',app.reel.fresh.A.forward+'/20',app.reel.fresh.B.forward+'/20'],[sign(app.reel.shared.targetY-app.reel.shared.startY)+' mm',app.reel.portableRepeats.A.forward+'/20',app.reel.portableRepeats.B.forward+'/20']])+'<p class="note">The smaller move transferred in just half the pairs. An extra half millimeter made the difference.</p></div>')+
+    '</section>';
+}
 function searchPage(app,escape,metrics){
   const result=app.search,d=app.d;
   let block='';
@@ -161,7 +183,7 @@ function searchPage(app,escape,metrics){
     '<p>Record eight control shots. Estimate how far the incoming marble drifts before impact, then try edits that should still flip the gate across that variation.</p>'+
     '<p>The search narrows the first observed reversal and requires two additional screening flips. Confirmation uses 20 new randomized pairs. This is a local search, so a smaller edit may exist.</p>'+
     '<div class="actions">'+action('sheet','Example audit','evidence')+action('view','View benchmark','study')+'</div></div>'+
-    '<div class="panel"><h3>Search space</h3>'+metrics([['Simulation',app.rig.label],['Source Y',decimal(d.startY)+' mm'],['Edit radius','12.00 mm'],['Resolution','0.25 mm'],['Unchanged bound','≥ 90% each'],['Maximum probes','4'],['Required pairs','19 / 20']])+'</div></div>';
+    '<div class="panel"><h3>Search space</h3>'+metrics([['Simulation',app.rig.label],['Source Y',decimal(d.startY)+' mm'],['Edit radius','12.00 mm'],['Resolution','0.25 mm'],['Unchanged bound','≥ 90% each'],['Maximum probes','4'],['Required pairs','19 / 20']])+'</div></div>'+minimumPanel(app);
 }
 function studyPage(app){
   const r=app.study,m=r.methods,c=r.spec;
