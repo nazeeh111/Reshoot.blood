@@ -31,7 +31,7 @@ export function caseBrowser(catalog,filter=-1,start=0){
       '<span class="mono">'+entry.forward+'/20</span>'+icon('right')+'</button>';
   }).join('');
   const pages='<div class="row pager"><button data-page="'+(start-10)+'" '+(start===0?'disabled':'')+'>Previous</button><span class="note">'+(start+1)+'–'+end+' of '+visible.length+'</span><button data-page="'+end+'" '+(end>=visible.length?'disabled':'')+'>Next</button></div>';
-  return '<p>Each row opens the first confirmed-direction pair for that layout. Each distance is the nominated edit within that search budget.</p>'+
+  return '<p>Open the first pair where the edit flipped the expected gate. Each row represents a different layout.</p>'+
     '<div class="row"><span class="note">Edit size · 3 mm bands</span><button data-filter="-1" aria-pressed="'+(filter<0)+'">All edits</button></div>'+
     '<div class="case-bars">'+bars+'</div><div class="rows">'+rows+'</div>'+pages;
 }

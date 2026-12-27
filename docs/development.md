@@ -69,3 +69,9 @@ The installed FFmpeg must have the libx264 encoder. Static optics are rendered o
 ## Extending the study
 
 Add a forecast to the model interface only after specifying its data cutoff, abstention policy, version and calibration. Give acquisition policies only the immutable experiment and past measurements. Keep perturbation parameters and future seeds on the acquisition side. Rebuild the eligible grid and analysis protocol under a new version before comparing scores. For a physical study separate the operator, data owner and evaluator, and record refused, aborted and censored trials in the denominator.
+
+## Find the shortest shared edit
+
+Run `node tools/reshoot.mjs minimum --seed 99` or use **Search → Check both rigs**. The audit evaluates candidates that satisfy the confidence criterion on both destination profiles. It checks shorter distances first and includes both signs at a tie. For each setting, it runs twenty randomized pairs on each rig. At the first passing distance it gives the first shared pass twenty additional fresh pairs per rig. It never substitutes a different winner after a failed final test. The cost is reported separately from the benchmark. If there is no eligible edit in the ±12 mm grid, change the source or geometry.
+
+The example's fixed CLI seed selects +1.75 mm with 880 simulated releases. The interactive studio draws a fresh seed each time. It may find a different reproducible boundary. The result file includes the full tested grid, frozen probabilities, orders, seeds and measured outcomes. A successful run also exports a portable experiment.

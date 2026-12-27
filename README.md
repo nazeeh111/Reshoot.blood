@@ -23,7 +23,7 @@ Open [localhost](http://127.0.0.1:8731/). No package install, credentials or mod
 1. Select **Play demo** for a guided replay of a recorded failure.
 2. Pause the source. Drag the post vertically, press **[** or **]** or enter a Y coordinate in the inspector. The time marker records where you edited. The carriage moves before a new release.
 3. Pick **Lock & run**. Compare the predictions to the recorded exit. Choose **Test 20 pairs** for a fresh test.
-4. Press **3** to search for a small reversal. Use **Export** to save the portable edit, locked take or trace samples.
+4. Press **3** to search for a small reversal. Choose **Check both rigs** to test smaller eligible moves and recheck the first shared pass. Use **Export** to save the portable edit, locked take or trace samples.
 
 ## One missed collision
 
@@ -73,6 +73,7 @@ Try the command-line path in Node.js 22 or newer.
 node tools/reshoot.mjs doctor
 node tools/reshoot.mjs discover --seed 99
 node tools/reshoot.mjs confirm build/discover-A-99/experiment.json --seed 99
+node tools/reshoot.mjs minimum --seed 99
 node hardware/check.mjs
 ```
 

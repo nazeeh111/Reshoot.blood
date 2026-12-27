@@ -102,6 +102,15 @@ export function drawCamera(state,assets,els){
     const video=orig&&state.ref;
     if(video&&video.readyState>=2)ctx.drawImage(video,0,0,526,272);
     else rawFrame(ctx,assets,recorded,ms,moving?{postOverride:y}:{});
+    // A recorded take remains editable. Its transparent hit target is
+    // visible on hover and focus. The new edit goes on a copy.
+    if(!moving&&(!dual||j===1)&&!state.demo){
+      const [hx,hy]=optical(d.postX,y,16);
+      handle.hidden=false;
+      handle.style.left=(tx+hx*scale)+'px';handle.style.top=(ty+hy*scale)+'px';
+      handle.style.width=handle.style.height=(43*scale)+'px';
+      handle.setAttribute('aria-label','Edit recorded deflector. Drag or use the arrow keys.');
+    }
     if(!orig){
       const actual=recorded.receipt.values;
       const maxTime=actual.gate||d.durationMs;

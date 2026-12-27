@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {randomBytes} from 'node:crypto';
 import {parseArgs} from 'node:util';
 import {rigs,validate,labels,Engine,shaHex,digest,canonical} from '../studio/core.mjs';
+import {minimum} from '../studio/minimum.mjs';
 import {showcase} from '../studio/apparatus.mjs';
 import {confirmEdit,searchEdit,verifyTake,capture,samplesCSV,modelLock} from '../studio/experiment.mjs';
 
@@ -16,6 +17,7 @@ Usage   node tools/reshoot.mjs COMMAND [FILE] [--rig A|B] [--out DIR] [--seed UI
   plan       Print a portable edit compiled against a rig calibration
   run        Lock both forecasts and capture a single release
   discover   Estimate drift from controls and screen a small reversal
+  minimum    Check shorter eligible edits and repeat on both builds
   confirm    Run twenty fresh randomized source and edit pairs
   verify     Recompute a take and match its forecast and sensor receipts
 
@@ -41,7 +43,7 @@ async function main(){
   }});
   const [command,file]=positionals;
   if(values.help||!command){console.log(usage);return}
-  if(!['doctor','plan','run','discover','confirm','verify'].includes(command)||positionals.length>2)throw Error(usage);
+  if(!['doctor','plan','run','discover','minimum','confirm','verify'].includes(command)||positionals.length>2)throw Error(usage);
   if(!Object.hasOwn(rigs,values.rig))throw Error('Choose simulated rig A or B');
   if(values.seed!==undefined&&(!/^[0-9]+$/.test(values.seed)||Number(values.seed)>4294967295))throw Error('Invalid seed');
   const rig=rigs[values.rig],seed=values.seed===undefined?randomBytes(4).readUInt32LE():Number(values.seed);
@@ -91,6 +93,13 @@ async function main(){
     print({source:'simulation',out,seed,lock:receipt.id,predicted:lock.models.map(m=>labels[m.edit.choice]),
       observed:labels[receipt.readout.gate],complete:receipt.control.ok});
     if(!receipt.control.ok)process.exitCode=2;
+  }else if(command==='minimum'){
+    const result=await minimum(engine,doc,showcase,'cli/minimum/'+seed,hashes,persist);
+    save(join(out,'result.json'),result);
+    if(result.confirmed)save(join(out,'experiment.json'),{...doc,targetY:result.fresh.targetY});
+    print({source:'simulation',out,seed,lock:result.id,settings:result.checked.length,
+      releases:result.releases,deltaMM:result.fresh?.delta,
+      repeats:result.fresh?.trials.map(t=>[t.rig,t.forward]),confirmed:result.confirmed});
   }else{
     const fn=command==='discover'?searchEdit:confirmEdit;
     const result=await fn(engine,doc,rig,showcase,'cli/'+command+'/'+seed,hashes,persist);
