@@ -1,0 +1,80 @@
+namespace reshoot
+
+// Estimate cross-track displacement at first approach to the post using
+// the camera's pre-contact position AND velocity at the 144 mm fiducial.
+// Fit a constant lateral acceleration through the release and observation.
+@export("rs_drift")
+pub fn drift(v: [f64], reads: [f64], mut out: [f64]) -> i32 {
+    if !valid_layout(v) || !finite(reads) || reads.len() % 4 != 0 ||
+        reads.len() < 12 || reads.len() > 4096 || out.len() != 3 { return 1 }
+    let mean = 0.0f64
+    let sum = 0.0f64
+    let incoming = 0.0f64
+    let n = reads.len() / 4
+    for i in 0..n {
+        let j = i * 4
+        let t = (reads[j + 1] - reads[j + 3]) / 1000.0
+        if t < 0.25 || t > 1.0 { return 2 }
+        let dy = reads[j] - v[1]
+        let vy = reads[j + 2]
+        let acc = 2.0 * (vy * t - dy) / (t * t)
+        let dt = t * (((v[0] - 32.0) / 112.0).sqrt() - 1.0)
+        let dx = dy + vy * dt + 0.5 * acc * dt * dt
+        let delta = dx - mean
+        mean += delta / (i + 1).to_f64()
+        sum += delta * (dx - mean)
+        incoming += vy + acc * dt
+    }
+    out[0] = mean
+    // Mechanical resolution floor plus trial-to-trial scatter.
+    out[1] = (std.num.max(0.0, sum) / (n - 1).to_f64() + 0.12 * 0.12).sqrt()
+    out[2] = incoming / n.to_f64()
+    0
+}
+
+priv fn corrected_exit(v: [f64], table: [f64], offset: f64, vy: f64) -> f64 {
+    let f = predict_motion(v, table, offset)
+    let dt = time_to(f, 410.0, v[4])
+    let shifted = Flight { y: f.y + offset, vy: f.vy + vy, ..f }
+    ordinate(shifted, dt)
+}
+
+// In the *search* copy only, transport both models by the estimated
+// approach residual. The conservative margin takes the worse prediction
+// at each of five offsets. Favour the shortest edit once it clears the
+// guard band. This score has no access to the held-out rig parameters.
+@export("rs_score")
+pub fn score(v: [f64], table: [f64], estimates: [f64], mut out: [f64]) -> i32 {
+    if !valid_layout(v) || !finite(estimates) || estimates.len() != 5 ||
+        table.len() != 76 || !finite(table) || out.len() != 4 { return 1 }
+    let mean = estimates[0]
+    let sigma = estimates[1]
+    let vy = estimates[2]
+    let predicted = estimates[3]
+    let step = estimates[4].abs()
+    if sigma <= 0.0 || sigma > 10.0 || (predicted != 1.0 && predicted != 2.0) { return 2 }
+    let sign = if predicted == 1.0 { 1.0f64 } else { -1.0f64 }
+    let robust = 200.0f64
+    let avg = 0.0f64
+    for i in -2i32..=2 {
+        let offset = mean + i.to_f64() * 0.95 * sigma
+        let a = corrected_exit(v, table[0..0], offset, vy)
+        let b = corrected_exit(v, table, offset, vy)
+        if i == 0 { out[2] = a; out[3] = b }
+        let margin = std.num.min((a - v[3]) * sign, (b - v[3]) * sign)
+        robust = std.num.min(robust, margin)
+        avg += margin * 0.2
+    }
+    out[0] = std.num.min(4.0, robust) + 0.035 * std.num.min(avg, 16.0) - 0.45 * step
+    out[1] = robust
+    0
+}
+
+test "drift uses only pre-contact observations and preserves sign" {
+    let v = [222.0f64, 0.0, 21.5, -29.0, 840.0, 600.0, 2400.0]
+    let obs = [-2.0f64, 1100.0, -8.0, 600.0, -2.0, 1101.0, -8.0, 601.0, -2.0, 1099.0, -8.0, 599.0]
+    let out = Vec.filled(3, 0.0f64)
+    assert drift(v, obs, mut out) == 0
+    assert (out[0] + 2.0 * 190.0 / 112.0).abs() < 0.0001
+    assert out[1] >= 0.12 && out[1] < 0.13
+}

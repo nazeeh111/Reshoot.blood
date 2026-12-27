@@ -1,0 +1,23 @@
+{
+  "version": "drift-bracket/1",
+  "evidence": "simulation",
+  "campaigns": 10,
+  "releasesPerCampaign": 1536,
+  "policies": ["drift", "random", "uncertainty", "disagreement", "nearest", "pilot", "full"],
+  "stepMM": 0.25,
+  "radiusMM": 12,
+  "confidenceFloor": 0.9,
+  "controls": 8,
+  "maxProbeLocations": 4,
+  "minScreenFlipsOfThree": 3,
+  "confirmationPairs": 20,
+  "minForward": 19,
+  "budgetFamilyCeiling": 2100,
+  "development": 2718391,
+  "test": 93217607,
+  "transfer": 72081631,
+  "transferLayouts": 240,
+  "transferTargetsPerLayout": 16,
+  "transferRepeatsPerTarget": 3,
+  "referenceRollsCommon": 912
+}

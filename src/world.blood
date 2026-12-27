@@ -1,0 +1,134 @@
+namespace reshoot
+
+// Inclined board in millimetres. x increases downhill. Positive y points
+// toward the near rail. The two curtains meet at the scoring line x=410.
+@derive(Copy)
+priv struct Ball {
+    x: f64
+    y: f64
+    vx: f64
+    vy: f64
+}
+
+priv fn rail(mut b: Ball, e: f64) {
+    if b.y < -95.0 {
+        b.y = -95.0
+        b.vy = b.vy.abs() * e
+    } else if b.y > 95.0 {
+        b.y = 95.0
+        b.vy = -b.vy.abs() * e
+    }
+}
+
+// Impulse against a fixed post. Resolve penetration along the normal,
+// then apply a tangential impulse capped by Coulomb friction.
+priv fn impact(mut b: Ball, ox: f64, oy: f64, radius: f64, e: f64, mu: f64) -> bool {
+    let dx = b.x - ox
+    let dy = b.y - oy
+    let d2 = dx * dx + dy * dy
+    if d2 >= radius * radius || d2 == 0.0 { return false }
+    let d = d2.sqrt()
+    let nx = dx / d
+    let ny = dy / d
+    b.x = ox + nx * radius
+    b.y = oy + ny * radius
+    let vn = nx * b.vx + ny * b.vy
+    if vn >= 0.0 { return false }
+    let j = -(1.0 + e) * vn
+    let jt = std.num.clamp(0.16 * (-ny * b.vx + nx * b.vy), -mu * j, mu * j)
+    b.vx += j * nx + jt * ny
+    b.vy += j * ny - jt * nx
+    true
+}
+
+priv fn valid_layout(v: [f64]) -> bool {
+    v.len() == 7 && finite(v) && v[0] >= 175.0 && v[0] <= 270.0 &&
+    v[1].abs() <= 12.0 && v[2].abs() <= 58.0 && v[3].abs() <= 65.0 &&
+    v[4] >= 700.0 && v[4] <= 1100.0 && v[5] >= 450.0 && v[5] <= 1200.0 &&
+    v[6] >= v[5] + 1500.0 && v[6] <= 4000.0 && v[6].trunc() == v[6]
+}
+
+priv fn store_point(mut trace: [f64], i: u64, b: Ball) {
+    trace[i * 2] = b.x
+    trace[i * 2 + 1] = b.y
+}
+
+// v = [post x, chute y, post y, gate split y, downhill a, release, stop].
+// dev = [release error ms, launch error mm, lateral v, crossfall a,
+// post error mm, contact radius, post e, rail e, friction, a ratio].
+// out = [entry ms, approach y @ x=144, contact ms, gate ms, gate y,
+// gate 1=A/2=B (0=censored), launch ms, contact vx, contact vy,
+// measured post y, contact x, approach ms, contact y, approach vy].
+// Optional trace is interleaved x,y at 1 kHz, including both endpoints.
+@export("rs_roll")
+pub fn roll(v: [f64], dev: [f64], mut out: [f64], mut trace: [f64]) -> i32 {
+    if !valid_layout(v) || dev.len() != 10 || out.len() != 14 || !finite(dev) { return 1 }
+    if dev[0].abs() > 40.0 || dev[1].abs() > 5.0 || dev[2].abs() > 30.0 || dev[3].abs() > 60.0 ||
+        dev[4].abs() > 4.0 || dev[5] < 20.0 || dev[5] > 32.0 || dev[6] < 0.0 || dev[6] > 1.0 ||
+        dev[7] < 0.0 || dev[7] > 1.0 || dev[8] < 0.0 || dev[8] > 0.5 ||
+        dev[9] < 0.8 || dev[9] > 1.2 { return 2 }
+    let stop = v[6].to_u64()
+    if !trace.is_empty() && trace.len() != (stop + 1) * 2 { return 3 }
+    let start = (v[5] + dev[0]).round().to_u64()
+    let ax = v[4] * dev[9]
+    let ay = dev[3]
+    let post = v[2] + dev[4]
+    let b = Ball { x: 32.0, y: v[1] + dev[1], vx: 0.0, vy: dev[2] }
+    for i in 0u64..14 { out[i] = 0.0 }
+    out[6] = start.to_f64()
+    out[9] = post
+    if !trace.is_empty() {
+        for i in 0u64..=start { store_point(mut trace, i, b) }
+    }
+    for i in start + 1..=stop {
+        if b.x < 439.0 {
+            b.x += b.vx * 0.001 + ax * 0.0000005
+            b.y += b.vy * 0.001 + ay * 0.0000005
+            b.vx += ax * 0.001
+            b.vy += ay * 0.001
+            if b.x >= 64.0 && out[0] == 0.0 { out[0] = i.to_f64() }
+            if b.x >= 144.0 && out[11] == 0.0 {
+                out[1] = b.y
+                out[11] = i.to_f64()
+                out[13] = b.vy
+            }
+            if impact(mut b, v[0], post, dev[5], dev[6], dev[8]) && out[2] == 0.0 {
+                out[2] = i.to_f64()
+                out[7] = b.vx
+                out[8] = b.vy
+                out[10] = b.x
+                out[12] = b.y
+            }
+            rail(mut b, dev[7])
+            if b.x >= 410.0 && out[3] == 0.0 {
+                out[3] = i.to_f64()
+                out[4] = b.y
+                out[5] = if b.y < v[3] { 1.0 } else { 2.0 }
+                if trace.is_empty() { break }
+            }
+            if b.x >= 439.0 { b.x = 439.0 }
+        }
+        if !trace.is_empty() { store_point(mut trace, i, b) }
+    }
+    0
+}
+
+test "miss agrees with the rolling flight time, mirrors swap gates" {
+    let v = [222.0f64, 0.0, 34.0, -20.0, 840.0, 600.0, 2400.0]
+    let dev = [0.0f64, 0.0, 0.0, 0.0, 0.0, 26.0, 0.62, 0.5, 0.06, 1.0]
+    let out = Vec.filled(14, 0.0f64)
+    let trace = Vec.filled(4802, 0.0f64)
+    assert roll(v, dev, mut out, mut trace) == 0
+    assert out[2] == 0.0 && out[5] == 2.0
+    assert (out[3] - 1548.6833).abs() < 1.0
+    v[2] = 25.0
+    assert roll(v, dev, mut out, mut trace) == 0
+    assert out[5] == 1.0 && out[2] > out[11]
+    let y = out[4]
+    v[2] = -25.0
+    v[3] = 20.0
+    assert roll(v, dev, mut out, mut trace) == 0
+    assert out[5] == 2.0 && (out[4] + y).abs() < 0.0001
+    assert trace[1200] == 32.0
+    assert trace[4800] == 439.0
+}

@@ -1,0 +1,96 @@
+namespace reshoot
+
+// One call per controller tick. A latched fault or completed take cannot
+// be restarted. Only a new arming transaction may create a fresh state.
+// Output bits are edge commands. The adapter must never repeat a release.
+// 1 Record, 2 Move, 4 Sync, 8 Release, 16 Close, 32 Stop, 64 Halt.
+priv fn halt(mut state: [f64], code: i32) -> i32 {
+    state[0] = -1.0
+    state[6] = code.to_f64()
+    112
+}
+
+// Inputs are [time ms, position steps, guard, camera, entry, A, B, cancel].
+// State is [phase, last tick, entry time, beam time, choice, closed, fault].
+// Drive only from an immutable checked plan owned by this transaction.
+@export("rs_tick")
+pub fn tick(plan: [f64], inputs: [f64], mut s: [f64]) -> i32 {
+    if plan.len() != 12 || inputs.len() != 8 || s.len() != 7 { return 112 }
+    if s[0] < 0.0 || s[0] == 7.0 { return 0 }
+    if !finite(inputs) || !finite(s) || !finite(plan) { return halt(mut s, 1) }
+    let now = inputs[0]
+    if inputs[2] != 1.0 || inputs[3] != 1.0 || inputs[7] != 0.0 { return halt(mut s, 2) }
+    if now < 0.0 || now.trunc() != now || now > plan[9] + 10.0 { return halt(mut s, 3) }
+    if s[0] == 0.0 {
+        if now != 0.0 || (inputs[1] - plan[0]).abs() > 1.0 { return halt(mut s, 4) }
+        if inputs[4] != 0.0 || inputs[5] != 0.0 || inputs[6] != 0.0 { return halt(mut s, 5) }
+        s[0] = 1.0
+        s[1] = now
+        return 1
+    }
+    if now <= s[1] || now - s[1] > 10.0 { return halt(mut s, 3) }
+    let previous = s[1]
+    s[1] = now
+    let cmd = 0i32
+    if s[0] == 1.0 && now >= 40.0 { s[0] = 2.0; cmd += 2 }
+    if now >= plan[4] && (inputs[1] - plan[1]).abs() > 1.0 { return halt(mut s, 6) }
+    if s[0] == 2.0 && now >= plan[5] { s[0] = 3.0; cmd += 4 }
+    if s[0] == 3.0 && now >= plan[6] {
+        if now - plan[6] > 5.0 { return halt(mut s, 7) }
+        s[0] = 4.0
+        cmd += 8
+    }
+    if s[5] == 0.0 && now >= plan[7] { s[5] = 1.0; cmd += 16 }
+    if inputs[4] != 0.0 {
+        if s[0] != 4.0 || now < plan[6] + 30.0 || now > plan[6] + 450.0 { return halt(mut s, 8) }
+        s[2] = now
+        s[0] = 5.0
+    }
+    if now > plan[6] + 450.0 && s[0] < 5.0 { return halt(mut s, 9) }
+    if inputs[5] != 0.0 || inputs[6] != 0.0 {
+        if s[0] != 5.0 || now - s[2] < 250.0 || inputs[5] + inputs[6] != 1.0 { return halt(mut s, 10) }
+        if inputs[5] < 0.0 || inputs[6] < 0.0 || inputs[5].trunc() != inputs[5] { return halt(mut s, 10) }
+        s[3] = now
+        s[4] = if inputs[5] == 1.0 { 1.0 } else { 2.0 }
+        s[0] = 6.0
+    }
+    if now >= plan[8] && s[0] != 6.0 { return halt(mut s, 11) }
+    if now >= plan[8] && previous < plan[8] { cmd += 4 }
+    if now >= plan[9] { s[0] = 7.0; cmd += 32 }
+    cmd
+}
+
+test "a position error latches before release and can never auto resume" {
+    let plan = [0.0f64, 100.0, 28.0, 80.0, 150.0, 520.0, 600.0, 820.0, 2280.0, 2400.0, 64.0, 144.0]
+    let s = Vec.filled(7, 0.0f64)
+    let v = [0.0f64, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+    assert tick(plan, v, mut s) == 1
+    for i in 1i32..150 {
+        v[0] = i.to_f64()
+        assert tick(plan, v, mut s) < 8
+    }
+    v[0] = 150.0
+    assert tick(plan, v, mut s) == 112
+    assert s[6] == 6.0
+    v[1] = 100.0
+    assert tick(plan, v, mut s) == 0
+}
+
+test "one release, two flashes and a fresh beam result" {
+    let plan = [0.0f64, 0.0, 28.0, 80.0, 150.0, 520.0, 600.0, 820.0, 2280.0, 2400.0, 64.0, 144.0]
+    let s = Vec.filled(7, 0.0f64)
+    let v = [0.0f64, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+    let releases = 0i32
+    let syncs = 0i32
+    for i in 0i32..=2400 {
+        v[0] = i.to_f64()
+        v[4] = if i == 850 { 1.0 } else { 0.0 }
+        v[6] = if i == 1666 { 1.0 } else { 0.0 }
+        let cmd = tick(plan, v, mut s)
+        if cmd == 8 { releases += 1 }
+        if cmd == 4 { syncs += 1 }
+        assert cmd != 112
+    }
+    assert releases == 1 && syncs == 2
+    assert s[0] == 7.0 && s[4] == 2.0
+}

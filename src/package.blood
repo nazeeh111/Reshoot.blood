@@ -1,0 +1,6 @@
+Package {
+    name: "reshoot"
+    version: "0.1.0"
+    caps: []
+    ffi: Ffi { symbols: ["rs_*"] }
+}

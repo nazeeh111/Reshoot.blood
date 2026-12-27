@@ -1,0 +1,88 @@
+namespace reshoot
+
+// The document stays in board coordinates, even on an inverted carriage.
+// An axis is measured at two marks, with travel stops enforced in steps.
+priv fn map_steps(y: f64, c: [f64]) -> f64 {
+    (c[2] + (y - c[0]) * (c[3] - c[2]) / (c[1] - c[0])).round()
+}
+
+priv fn map_board(steps: f64, c: [f64]) -> f64 {
+    c[0] + (steps - c[2]) * (c[1] - c[0]) / (c[3] - c[2])
+}
+
+priv fn finite(a: [f64]) -> bool {
+    for x in a { if !x.is_finite() { return false } }
+    true
+}
+
+// [from mm, to mm, from steps, to steps, stop min, stop max, steps/s,
+// settle ms, max quantization mm, home verified (1), interlock closed (1)]
+// [start y, target y, release ms, camera fps, cursor us, duration ms]
+// -> [start steps, target steps, realized y, slew ms, settled by ms,
+// flash 1, release, gate closed, flash 2, stop, edit frame, frame count]
+@export("rs_compile")
+pub fn compile(c: [f64], edit: [f64], mut plan: [f64]) -> i32 {
+    if c.len() != 11 || edit.len() != 6 || plan.len() < 12 || !finite(c) || !finite(edit) { return 1 }
+    if c[0] < -100.0 || c[1] > 100.0 || c[1] - c[0] < 10.0 || (c[3] - c[2]).abs() < 100.0 { return 2 }
+    if c[4] < -1000000.0 || c[5] > 1000000.0 || c[4] >= c[5] { return 2 }
+    for i in 2u64..6 {
+        if c[i].trunc() != c[i] || c[i] < c[4] || c[i] > c[5] { return 2 }
+    }
+    if c[6] < 100.0 || c[6] > 100000.0 || c[7] < 30.0 || c[7] > 500.0 || c[8] <= 0.0 || c[8] > 0.25 { return 2 }
+    if c[9] != 1.0 || c[10] != 1.0 { return 3 }
+    for j in 0u64..2 {
+        if edit[j] < c[0] || edit[j] > c[1] || edit[j].abs() > 58.0 { return 4 }
+    }
+    let start = map_steps(edit[0], c)
+    let end = map_steps(edit[1], c)
+    let y = map_board(end, c)
+    if (y - edit[1]).abs() > c[8] || (map_board(start, c) - edit[0]).abs() > c[8] { return 5 }
+    if start == end && edit[0] != edit[1] { return 5 }
+    let release = edit[2]
+    let duration = edit[5]
+    if release < 450.0 || release > 1200.0 || duration < release + 1500.0 || duration > 4000.0 { return 6 }
+    if edit[3] < 24.0 || edit[3] > 240.0 || edit[4] < 0.0 || edit[4] >= duration * 1000.0 { return 6 }
+    for k in 2u64..6 { if edit[k].trunc() != edit[k] { return 6 } }
+    // Start at +40 ms. Reserve two ramp margins, then a dwell before flash.
+    let slew = ((end - start).abs() * 1000.0 / c[6]).ceil() + 40.0
+    let ready = 40.0 + slew + c[7].ceil()
+    if ready > release - 100.0 { return 7 }
+    plan[0] = start
+    plan[1] = end
+    plan[2] = y
+    plan[3] = slew
+    plan[4] = ready
+    plan[5] = release - 80.0
+    plan[6] = release
+    plan[7] = release + 220.0
+    plan[8] = duration - 120.0
+    plan[9] = duration
+    plan[10] = frame(edit[4].to_i32(), edit[3].to_i32()).to_f64()
+    plan[11] = (duration * edit[3] / 1000.0).ceil()
+    0
+}
+
+test "portable edit preserves board coordinates when the axis is reversed" {
+    let a = [-58.0f64, 58.0, 0.0, 4640.0, 0.0, 4640.0, 8000.0, 75.0, 0.02, 1.0, 1.0]
+    let b = [-58.0f64, 58.0, 9280.0, 0.0, 0.0, 9280.0, 16000.0, 85.0, 0.02, 1.0, 1.0]
+    let edit = [31.0f64, 28.0, 600.0, 60.0, 1010000.0, 2400.0]
+    let p = Vec.filled(12, 0.0f64)
+    assert compile(a, edit, mut p) == 0
+    assert p[1] == 3440.0 && p[2] == 28.0
+    assert compile(b, edit, mut p) == 0
+    assert p[1] == 2400.0 && p[2] == 28.0
+    assert p[10] == 60.0 && p[11] == 144.0
+}
+
+test "reject out of travel, indistinguishable edits and missing interlock" {
+    let c = [-58.0f64, 58.0, 0.0, 4640.0, 0.0, 4640.0, 8000.0, 75.0, 0.02, 1.0, 1.0]
+    let edit = [31.0f64, 61.0, 600.0, 60.0, 1010000.0, 2400.0]
+    let p = Vec.filled(12, 0.0f64)
+    assert compile(c, edit, mut p) == 4
+    edit[1] = 31.001
+    assert compile(c, edit, mut p) == 5
+    edit[1] = -58.0
+    assert compile(c, edit, mut p) == 7
+    c[10] = 0.0
+    assert compile(c, edit, mut p) == 3
+}

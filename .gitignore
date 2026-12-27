@@ -1,0 +1,14 @@
+.local/
+.taste-skill/
+.venv/
+.build/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.cache/
+packs/
+.stackplus-review/
+*.log
+.DS_Store
