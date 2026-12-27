@@ -1,0 +1,18 @@
+pico_pin,signal,active_state,function
+GP2,STEP,rising,DRV8834 microstep command
+GP3,DIR,per profile,direction set before pulse train
+GP4,SLEEP,high awake,external 10k pulldown and guard enable
+GP5,SERVO_PWM,hardware dependent,release actuator via compatible 3.3 V logic input
+GP6,MIN_NC,low healthy,minimum travel NC to ground with 10k pullup to 3V3
+GP7,MAX_NC,low healthy,maximum travel NC to ground with 10k pullup to 3V3
+GP8,COVER_NC,low healthy,guard monitor independent of the physical power break
+GP9,ENTRY,falling,open collector with pullup to 3V3
+GP10,EXIT,falling,open collector with pullup to 3V3
+GP11,SYNC_LED,high,through 330 ohm resistor
+GP12,ARM,low pressed,manual momentary switch to ground and pullup
+GP13,FAULT,low,driver fault monitor per board datasheet
+GP14,ENC_A,edge,3.3 V position feedback or calibrated receiver
+GP15,ENC_B,edge,3.3 V quadrature B
+GP16,GATE_A,rising,optional classified optical gate pulse
+GP17,GATE_B,rising,optional classified optical gate pulse
+GND,reference,common,logic reference shared with separate actuator supply return

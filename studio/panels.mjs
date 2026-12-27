@@ -42,11 +42,20 @@ export function commandList(query=''){
 }
 
 export function dialogContent(key,app,escape,metrics,events){
-  const {d,forecast:f,rig,take,repeat}=app,p=f.plan;
+  const {d,forecast:f,rig,repeat}=app,p=f.plan,take=app.mode==='source'?null:app.take;
   switch(key){
+    case 'case':{
+      const c=app.selectedCase;
+      return ['Board '+c.id+' · recorded pair',
+        '<p>These two simulated releases are the first forward reversal in the randomized confirmation block. The full test recorded '+c.forward+' of 20 reversals.</p>'+
+        metrics([['Campaign',c.id.split('-')[0]],['Paired trial',c.pair],['Source release',c.samples[0].ordinal],['Edited release',c.samples[1].ordinal],['Source gate',labels[c.samples[0].gate]],['Edited gate',labels[c.samples[1].gate]]])+
+        '<a class="option btn" href="https://nazeeh111.github.io/Reshoot.blood/#case='+c.id+'" target="_blank" rel="noreferrer">'+icon('external')+'Open permanent case link</a>'+
+        option('catalog','list','Browse all failures')];
+    }
     case 'file':return ['Experiments',
       option('example','target','Grazing contact','Smallest passing edit on rig A · +1.25 mm','doc')+
       option('example','fork','Repeat on both rigs','Common passing edit · +1.75 mm','shared')+
+      option('catalog','stack','Browse confirmed failures','Replay 250 pairs from the public benchmark')+
       option('view','chip','Edit layout','Move the chute, post station or scoring line','setup')+
       option('import','open','Open experiment or take','Read a local Reshoot JSON file')+
       option('attach','video','Attach local video','Compare a calibrated, full-length clip with this simulation')+
@@ -88,7 +97,7 @@ export function dialogContent(key,app,escape,metrics,events){
       metrics([['Edit',sign(d.targetY-d.startY)+' mm'],['Reverse flips',repeat.reverse],['One-sided sign p',repeat.p.toPrecision(4)],['Lock',repeat.id.slice(0,12)]])+
       '<p class="note">One exploratory test. Repeating the search can inflate false positives.</p>'+
       table(['Pair','Order','Source','Edit'],repeat.pairs.map(([a,b],i)=>[i+1,repeat.frozen.order[i][0]?'Edit first':'Source first',labels[a],labels[b]]))+
-      option('repeat-json','download','Export all 40 readings')+'</div>'];
+      option('repeat-json','download','Export all 40 readings')+option('retest','repeat','Test again with fresh draws')+'</div>'];
     case 'evidence':return ['Grazing contact · simulation',evidence(app)];
     default:throw Error('Unknown dialog');
   }
@@ -122,6 +131,7 @@ function takesPage(app,escape){
     (hist.warning?'<p class="inline-alert">'+escape(hist.warning)+'</p>':'')+(hist.pending?option('lock','download','Unfinished prediction lock','Export this record before a new acquisition'):'')+
     (items.join('')||'<p>No local reruns yet. Lock the forecasts and run the edit to save your first take.</p><br>'+runBtn)+'</section></div>'+
     '<div><h3>Reference footage</h3>'+option('restore','lock','Grazing contact · rig A','Verify and replay the simulated failure','example')+
+    option('catalog','stack','Browse benchmark failures','Source and edit pairs on 250 layouts')+
     option('sheet','list','View the repeat evidence','Two simulated rigs and a 0.25 mm grid','evidence')+
     option('attach','video','Attach a reference video','Use a pre-aligned local clip for visual comparison')+
     '<p class="note">Use footage aligned to the same field of view, frame rate and time origin. Local video replaces the source image only. It cannot become a simulated measurement. Clips are never uploaded.</p></div></div>';
@@ -131,14 +141,17 @@ function searchPage(app,escape,metrics){
   let block='';
   if(result){
     const s=result.stats;
+    const controls=result.raw.filter(x=>x.stage==='control');
+    const matching=controls.filter(x=>x.readout.gate===result.frozen.predicted).length;
+    const guard=matching<8?matching+' of 8 source releases reached the expected gate. Start from a more stable position.':'All eight reached the expected gate, but the measured margin was too small relative to the spread. Try a source position farther from the gate boundary.';
     const data=features(app.e,d,s);
     const p=predictA(app.weights.models.drift.weights,data,Math.sign(d.targetY-d.chuteY));
     block='<section class="block"><h3>'+(result.reject?escape(result.reject):'Candidate '+sign(result.candidate-d.startY)+' mm')+'</h3>'+
       big([['Control drift',sign(s.drift)+' mm'],['Estimated spread',decimal(s.sigma)+' mm'],['Releases',result.raw.length]])+
       '<div class="columns"><div><h3>Probe results</h3>'+
-      (result.probes.length?table(['Move','Gate','Reversal'],result.probes.map(row=>[sign(row.delta)+' mm',labels[row.probe.gate],row.flip?'Yes':'No'])):'<p>Source stopped before probing.</p>')+
+      (result.probes.length?table(['Move','Gate','Reversal'],result.probes.map(row=>[sign(row.delta)+' mm',labels[row.probe.gate],row.flip?'Yes':'No'])):'<p>'+guard+'</p>')+
       metrics([['Release SD',decimal(s.releaseSD)+' ms'],['Carriage SD',s.positionSD.toFixed(3)+' mm'],['Exit SD',decimal(s.exitSD)+' mm']])+'</div>'+
-      '<div class="panel stack"><h3>Check against fresh rolls</h3><p>After eight source controls, the retrained model estimates '+(100*Math.max(p,1-p)).toFixed(1)+'% for gate '+(p>=.5?'A':'B')+'. This prediction stays separate from the two frozen forecasts.</p>'+
+      '<div class="panel stack"><h3>Calibrated prediction</h3><p>After eight source controls, the retrained model estimates '+(100*Math.max(p,1-p)).toFixed(1)+'% for gate '+(p>=.5?'A':'B')+'. This prediction stays separate from the two frozen forecasts.</p>'+
       (result.candidate!==undefined?'<div class="actions">'+action('repeat',app.repeat?'View repeat test':'Test 20 pairs','','primary','repeat')+action('edit','Inspect edit')+'</div>':'')+
       action('search-json','Export search record','','outline','download')+'</div></div></section>';
   }
@@ -164,7 +177,7 @@ function studyPage(app){
   const title=k=>policies[k]??({frozen:'Frozen ensemble',confirmedOnly:'Confirmed sites only'})[k];
   const rigRow=k=>[title(k),...['A','B'].map(id=>q(r.generalization[id][k].brier))];
   return head('Public benchmark','Simulated releases only · '+c.campaigns+' paired campaigns · '+c.transferLayouts+' unseen layouts',
-    action('metrics','Study JSON','','outline','download'))+
+    '<div class="actions">'+action('catalog','Browse failures','','primary','stack')+action('metrics','Study JSON','','outline','download')+'</div>')+
     big([['Trials per policy',fmt(best.total)],['Confirmed failures',best.confirmed],['Median move',best.medianMM.toFixed(2)+' mm']])+
     '<div class="columns block"><div><h3>Failures per 1,000 releases</h3><div class="bars">'+chart+'</div><p>Each layout can score once. The denominator includes control runs, unsuccessful probes, rejected sites and every confirmation shot.</p></div>'+
     '<div><h3>Equal-budget comparison</h3>'+table(['Policy','Flips','/1k','mm','Holm p'],all.map(methodRow))+
@@ -173,7 +186,7 @@ function studyPage(app){
     '<h3>Transfer to a second rig</h3><p>After eight control releases per layout, the model trained on Drift bracket data improved over the frozen ensemble on both builds. Its Brier loss was lower than the three standard collection methods on B, and higher on A. The B difference against uncertainty is inconclusive.</p>'+
     '<p class="note">Lower Brier loss means more accurate probabilities. Intervals resample layouts and hold the trained weights fixed. Both rigs are simulations.</p></div>'+
     '<div><h3>Held-out Brier loss</h3>'+table(['Training data','Rig A','Rig B'],transfer.map(rigRow))+'</div></div>'+
-    '<div class="block"><h3>Reproduce the study</h3><p>Use the public ledgers and the pinned Blood module to replay every release.</p><pre>node benchmark/verify.mjs benchmark/results --replay</pre><div class="actions">'+external('benchmark/PROTOCOL.md','Study protocol')+external('benchmark/results','Raw ledgers')+external('docs/research.md','Research notes')+'</div></div>';
+    '<div class="block"><h3>Reproduce the study</h3><p>Use the public ledgers and the pinned Blood module to replay every release.</p><pre>node benchmark/verify.mjs benchmark/results --replay</pre><div class="actions">'+external('benchmark/PROTOCOL.md','Study protocol')+external('benchmark/results/summary.json','Raw results')+external('docs/research.md','Research notes')+'</div></div>';
 }
 export function renderPage(app,escape,metrics){
   const render={setup:rigPage,trials:takesPage,discover:searchPage,study:studyPage}[app.view];

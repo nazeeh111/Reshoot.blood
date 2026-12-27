@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+Simulated rig A. The original marble bounces off the post and reaches gate A.
+
+00:00:03.600 --> 00:00:05.200
+Pause before contact.
+
+00:00:05.200 --> 00:00:07.000
+Move the post from 21.50 to 22.75 millimeters.
+
+00:00:07.000 --> 00:00:09.600
+Impulse and Transfer map both predict A.
+Their unchanged-outcome bounds exceed 99 percent.
+
+00:00:09.600 --> 00:00:10.600
+Lock the predictions. Reset the simulated rig.
+
+00:00:10.600 --> 00:00:15.250
+Watch the slow rerun. The marble drifts upward and misses the post.
+
+00:00:15.250 --> 00:00:18.000
+Gate B fires at 1,547 milliseconds. Both predictions missed.
+
+00:00:18.000 --> 00:00:22.300
+The result repeats on all 20 fresh randomized pairs on rig A.
+
+00:00:22.300 --> 00:00:26.000
+A 1.75 millimeter edit passes fresh tests on both simulated builds.

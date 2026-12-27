@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nazeeh111/Reshoot.blood/main/experiments/reshoot.schema.json",
+  "title": "Portable marble experiment",
+  "description": "Board-space edit in millimeters. See format.md for timing and geometry constraints enforced by the compiler.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format","title","postX","chuteY","splitY","acceleration","startY","targetY","releaseMs","durationMs","fps","cursorUs"],
+  "properties": {
+    "format": {"const":"reshoot/1"},
+    "title": {"type":"string","minLength":1,"maxLength":70,"pattern":"^(?!.*[\\u0000-\\u001F]).*\\S.*$"},
+    "postX": {"type":"number","minimum":175,"maximum":270},
+    "chuteY": {"type":"number","minimum":-12,"maximum":12},
+    "splitY": {"type":"number","minimum":-65,"maximum":65},
+    "acceleration": {"type":"number","minimum":700,"maximum":1100},
+    "startY": {"type":"number","minimum":-58,"maximum":58},
+    "targetY": {"type":"number","minimum":-58,"maximum":58},
+    "releaseMs": {"type":"integer","minimum":450,"maximum":1200},
+    "durationMs": {"type":"integer","minimum":1950,"maximum":4000},
+    "fps": {"type":"integer","minimum":24,"maximum":240},
+    "cursorUs": {"type":"integer","minimum":0,"maximum":3999999}
+  }
+}

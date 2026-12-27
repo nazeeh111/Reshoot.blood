@@ -10,9 +10,9 @@ let html=read('index.html');
 const style=read('theme.css').replaceAll(/url\((fonts\/[\w-]+\.ttf)\)/g,(_,f)=>'url('+url(f,'font/ttf')+')');
 html=html.replace('<link rel="stylesheet" href="theme.css">','<style>'+style+'</style>')
   .replaceAll('"mark.svg"','"'+url('mark.svg','image/svg+xml')+'"');
-const entries=shell?[]:['engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json',
+const entries=shell?[]:['engine.wasm','media/source.mp4','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
   ...['ball','chute','pin','plate','post'].map(x=>'media/'+x+'.webp')];
-const assets=Object.fromEntries(entries.map(f=>[f,url(f,f.endsWith('wasm')?'application/wasm':f.endsWith('webp')?'image/webp':'application/json')]));
+const assets=Object.fromEntries(entries.map(f=>[f,url(f,f.endsWith('wasm')?'application/wasm':f.endsWith('webp')?'image/webp':f.endsWith('mp4')?'video/mp4':'application/json')]));
 const sources={};
 function add(module){
   if(sources[module])return;

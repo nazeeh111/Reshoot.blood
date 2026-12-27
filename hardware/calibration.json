@@ -1,0 +1,20 @@
+{
+  "format": "m1-calibration/1",
+  "provenance": "synthetic fixture for the camera film",
+  "axis": {
+    "marks": [[-58,0],[58,4640]],
+    "witnesses": [[-42,640],[0,2320],[21.5,3180],[22.75,3230]],
+    "limits": [0,4640],
+    "stepsPerSecond": 8000,
+    "settleMs": 75,
+    "resolutionMM": 0.02
+  },
+  "camera": {
+    "size": [1578,816],
+    "marks": [[147,148.42,16,-94],[1419,148.42,440,-94],[1419,667.58,440,94],[147,667.58,16,94]],
+    "witnesses": [[789,408,230,0],[129,408,10,0]],
+    "plane": "board surface",
+    "pulseUs": [[520000,525000],[2280000,2285900]],
+    "sensorDelayUs": 800
+  }
+}

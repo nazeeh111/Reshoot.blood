@@ -1,0 +1,21 @@
+part,quantity,unit_usd_estimate,specification,source_or_substitute
+BASE,1,6,460 x 252 x 9 mm flat sealed plywood or MDF,offcut
+RAIL,2,2,460 x 12 x 20 mm straight stock,smooth inner face
+CATCH,1,2,208 x 12 x 20 mm bar plus felt,front face at x448
+MARBLE,1,1,18 mm glass marble with high contrast surface,measure every batch
+POST,1,2,34 mm diameter by 18 mm print with M3 clearance hole,printed or turned
+GUIDE,2,1,46 x 5 x 12 mm chute cheeks,printed or hardwood
+CARRIAGE,1,16,200 mm slide with 32 mm or shorter carriage and 116 mm useful travel,drawer slide or MGN12 with suitable block
+ARM,1,4,20 x 10 x 1.5 mm aluminium tube 220 mm long,rigid cantilever
+BELT,1,7,GT2 6 mm belt 20 tooth pulley idler and clamp,2 mm pitch
+MOTOR,1,8,200 step bipolar low current stepper and mount,match driver current limit
+DRIVER,1,10,DRV8834 low voltage carrier,Pololu 2134
+PICO,1,5,RP2040 Pico or equivalent with USB,3.3 V logic
+GATE,1,4,5 V micro servo linkage guide bushing and 5.2 mm pin,spring return with adjustable stroke
+BEAMS,2,3,3.3 V compatible modulated break beam pair,entry and exit
+SWITCH,3,1,normally closed microswitch,travel limits and cover
+POWER,1,12,regulated enclosed 5 V supply with current limiting fuse and physical cutoff,size for actual motors
+HARDWARE,1,8,M3 screws spacers cable clamps 100 uF capacitor resistor LED and wire,assorted
+COVER,1,7,clear polycarbonate guard and catch tray,fit over belt and bed
+FEEDBACK,1,7,independent carriage readout,calibrated scale and spare camera for offline checks
+CAMERA,1,0,existing phone or USB camera with fixed mount,exclude cost of host and camera
