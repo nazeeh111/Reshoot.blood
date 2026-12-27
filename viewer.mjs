@@ -83,7 +83,7 @@ export function drawCamera(state,assets,els){
   const dual=mode==='split',landscape=w/h>2.1;
   const slots=dual?2:1;
   const cw=dual&&landscape?w/2:w,ch=dual&&!landscape?h/2:h;
-  const ms=Math.round(us/1000);
+  const ms=Math.min(d.durationMs,Math.round(us/1000));
   const scale=Math.min(cw/526,ch/272)*(zoom?1.92:1);
   const px=1/scale;
   state.scale=scale;
@@ -99,7 +99,7 @@ export function drawCamera(state,assets,els){
     ctx.save();ctx.beginPath();ctx.rect(left,top,cw,ch);ctx.clip();
     ctx.translate(tx,ty);ctx.scale(scale,scale);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-    const video=orig&&state.video;
+    const video=orig&&state.ref;
     if(video&&video.readyState>=2)ctx.drawImage(video,0,0,526,272);
     else rawFrame(ctx,assets,recorded,ms,moving?{postOverride:y}:{});
     if(!orig){
@@ -135,7 +135,7 @@ export function drawCamera(state,assets,els){
         handle.style.width=handle.style.height=(43*scale)+'px';
         handle.setAttribute('aria-label','Deflector Y '+short(y)+' millimeters. Drag or press up and down arrows.');
         if(!dual&&w>=420){
-          editTag.textContent=(y>=d.startY?'+':'')+short(y-d.startY)+' mm';
+          editTag.textContent=(y>=d.startY?'+':'−')+Math.abs(y-d.startY).toFixed(2)+' mm';
           editTag.hidden=false;
           editTag.style.left=clamp(tx+cx*scale,65,w-65)+'px';
           const pos=ty+(cy+31)*scale;
@@ -155,7 +155,7 @@ export function drawCamera(state,assets,els){
     if(dual){
       ctx.fillStyle='#171719dd';ctx.fillRect(left+8,top+8,128,22);
       ctx.fillStyle=white;ctx.font='12px "IBM Plex Mono", monospace';
-      ctx.fillText(orig?(video?'Local video':'Original'):(take?'Rerun':'Proposed edit'),left+15,top+23);
+      ctx.fillText(orig?(state.video?'Local video':'Original'):(take?'Rerun':'Proposed edit'),left+15,top+23);
     }
   }
 }
@@ -165,7 +165,7 @@ export function drawTracks(state,assets,canvas){
   if(!frame)return;
   const {width:w,height:h,ctx}=frame;
   const {d,source,take,forecast}=state;
-  const clip=take??source;
+  const clip=state.mode==='source'?source:(take??source);
   const film=parseFloat(getComputedStyle(canvas).getPropertyValue('--film'));
   const ruler=30,row=(h-ruler-film)/3;
   const xp=ms=>w*ms/d.durationMs;

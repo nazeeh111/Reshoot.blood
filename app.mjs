@@ -1,3 +1,4 @@
+import {caseBrowser,replayCase} from './catalog.mjs';
 import {icon,mountIcons} from './icons.mjs';
 import {Engine,rigs,labels,validate,mix,round,shaHex,faultText} from './core.mjs';
 import {showcase} from './apparatus.mjs';
@@ -29,7 +30,8 @@ const app={
   repeat:null,search:null,history:journal(),past:[],future:[],demo:null,drag:false
 };
 const assets={};
-const active=()=>app.take??app.source;
+const active=()=>app.mode==='source'?app.source:(app.take??app.source);
+const referenceVideo=()=>app.video??(app.source===app.sourceReel?app.cameraClip:null);
 const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let toastTimer,anim=0;
@@ -58,7 +60,7 @@ async function exclusive(work){
   try{await work()}finally{lockUI(false);inspector()}
 }
 function currentSnapshot(){
-  return {doc:{...app.d},rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
+  return {doc:{...app.d},selectedCase:app.selectedCase,rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
 }
 function remember(){
   app.past.push(currentSnapshot());if(app.past.length>48)app.past.shift();
@@ -68,11 +70,12 @@ function restore(from,to){
   if(!from.length||app.busy)return;
   pause();to.push(currentSnapshot());const v=from.pop();
   detachVideo();
-  Object.assign(app,{d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
+  Object.assign(app,{selectedCase:v.selectedCase,d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
   updateForecast();mode('overlay');navigate('editor');undoState();
 }
 function updateForecast(){
   app.forecast=app.e.pair(app.d,app.rig,true);
+  $('properties').scrollTop=0;
   app.n=app.forecast.plan.frames;
   $('scrub').max=app.n-1;
   visibleText('title',app.d.title);
@@ -101,8 +104,12 @@ function clampIndex(i){return Math.min(app.n-1,Math.max(0,Math.round(i)))}
 function frameIndex(){return clampIndex(app.e.api.rs_frame(app.us,app.d.fps))}
 function paint(){
   if(!app.ready||app.view!=='editor')return;
-  if(app.video&&app.mode!=='overlay'&&!app.video.seeking&&Math.abs(app.video.currentTime-app.us/1e6)>.4/app.d.fps){
-    app.video.currentTime=app.us/1e6;
+  const ref=referenceVideo();
+  app.ref=ref;
+  if(ref&&app.mode!=='overlay'&&!ref.seeking){
+    // Place the seek inside the intended frame, away from the decode edge.
+    const target=(frameIndex()+.25)/app.d.fps;
+    if(Math.abs(ref.currentTime-target)>.35/app.d.fps)ref.currentTime=target;
   }
   drawCamera(app,assets,els);
   const n=frameIndex(),t=timecode(app.us);
@@ -115,11 +122,11 @@ function paint(){
   const result=!!app.take&&app.mode!=='source';
   const gate=app.us>=viewing.receipt.values.gate*1000&&viewing.receipt.values.choice;
   const input=!!app.video&&app.mode==='source';
-  const label=input?'Local footage':result?'Rerun':app.mode==='source'?'Source':'Source + edit';
+  const label=input?'Local reference':result?'Rerun':app.mode==='source'?(ref?'Recorded clip':'Source'):'Source + edit';
   visibleText('shotTag',app.mode==='split'?'':label+(input?'':' · '+(gate?'Gate '+labels[gate]:'Simulated')));
   if(app.panel==='signals')liveReadout();
-  if(app.take){
-    const complete=app.us>=app.take.receipt.values.gate*1000 || (!app.playing&&!app.demo);
+  if(app.take&&app.mode!=='source'){
+    const complete=app.us>=app.take.receipt.values.gate*1000;
     if(app.revealed!==complete){app.revealed=complete;inspector()}
   }
 }
@@ -138,7 +145,9 @@ function step(i){pause();seekUs(atFrame(frameIndex()+i))}
 function mode(key){
   app.mode=key;
   each('[data-mode]',b=>pressed(b,b.dataset.mode===key));
-  visibleText('actualKey',app.take?'Rerun':'Source');
+  each('[data-layer]',b=>b.disabled=key==='source');
+  visibleText('actualKey',app.take&&key!=='source'?'Rerun':'Source');
+  if(app.ready){inspector();drawTracks(app,assets,$('tracks'))}
   paint();
 }
 function panel(key){
@@ -162,7 +171,7 @@ function play(force=false){
       if(app.loop)position=0;
       else{
         pause();seekUs(atFrame(app.n-1));
-        if(app.take)say('Rerun complete. Recorded gate '+labels[app.take.receipt.readout.gate]);
+        if(app.take&&app.mode!=='source')say('Rerun complete. Recorded gate '+labels[app.take.receipt.readout.gate]);
         return;
       }
     }
@@ -178,7 +187,7 @@ function setTarget(value,save=true){
   if(d.targetY===app.d.targetY)return;
   app.e.compile(d,app.rig);
   pause();if(save)remember();
-  app.d=d;app.take=null;app.repeat=null;app.search=null;
+  app.d=d;app.take=null;app.repeat=null;app.search=null;app.selectedCase=null;
   updateForecast();if(app.mode==='source')mode('overlay');render();
 }
 function increment(n){
@@ -201,9 +210,11 @@ function inspector(){
   if(!app.ready)return;
   const {d,forecast:f,take}=app,plan=f.plan;
   visibleText('editState',take?'Locked':'Draft');
+  $('caseInfo').hidden=!app.selectedCase;
+  if(app.selectedCase)visibleText('caseInfo','Pair '+app.selectedCase.pair+' · '+app.selectedCase.forward+'/20 flips');
   visibleText('delta',signed(d.targetY-d.startY));
   visibleText('was','From '+fixed(d.startY)+' mm');
-  visibleText('actualKey',take?'Rerun':'Source');
+  visibleText('actualKey',take&&app.mode!=='source'?'Rerun':'Source');
   $('minus').disabled=app.busy||d.targetY-.25<app.lo;
   $('plus').disabled=app.busy||d.targetY+.25>app.hi;
   $('confirm').disabled=app.busy||!f.eligible||d.startY===d.targetY;
@@ -231,7 +242,7 @@ function inspector(){
   $('confirm').innerHTML=icon('repeat')+(app.repeat?app.repeat.forward+'/20 flips · View results':'Test 20 pairs');
   if(app.panel==='signals'){
     const t=active(),v=t.receipt.values;
-    $('signals').innerHTML='<div class="group"><h2>'+(take?'Rerun':'Source')+' measurements</h2><div class="metrics"><div>Marble X<span id="liveX" class="mono"></span></div><div>Marble Y<span id="liveY" class="mono"></span></div></div>'+
+    $('signals').innerHTML='<div class="group"><h2>'+(t===take?'Rerun':'Source')+' · simulated</h2><div class="metrics"><div>Marble X<span id="liveX" class="mono"></span></div><div>Marble Y<span id="liveY" class="mono"></span></div></div>'+
       metrics([['Post Y',fixed(v.post)+' mm'],['Approach Y',fixed(v.approach)+' mm'],['Exit Y',v.choice?fixed(v.y)+' mm':'—']])+
       '</div><div class="group"><h2>Sensor events</h2><p class="note">Corrected video times</p>'+eventList()+'</div>';
     liveReadout();
@@ -261,18 +272,18 @@ function pages(){
 function detachVideo(){
   if(app.video){URL.revokeObjectURL(app.video.src);app.video.removeAttribute('src');app.video=null}
 }
-async function loadDoc(doc,rig=app.rig,site=app.site,{take=null,save=true}={}){
+async function loadDoc(doc,rig=app.rig,site=app.site,{take=null,save=true,sourceOverride=null,selectedCase=null}={}){
   validate(doc);
   const d={...doc};app.e.pair(d,rig);
   const sourceDoc={...d,targetY:d.startY};
   const useReel=rig.id==='A'&&site.bank===showcase.bank&&site.kick===showcase.kick&&
     ['postX','startY','chuteY','splitY','acceleration','releaseMs','fps','durationMs'].every(k=>d[k]===app.reel.doc[k]);
-  const source=useReel?app.sourceReel:await capture(app.e,sourceDoc,rig,site,
-    mix('source',rig.id,site.bank,site.kick,d.startY,d.chuteY,d.postX,d.acceleration),app.hashes,app.history.persist);
-  if(!useReel)app.history.finish();
+  const source=sourceOverride??(useReel?app.sourceReel:await capture(app.e,sourceDoc,rig,site,
+    mix('source',rig.id,site.bank,site.kick,d.startY,d.chuteY,d.postX,d.acceleration),app.hashes,app.history.persist));
+  if(!useReel&&!sourceOverride)app.history.finish();
   if(save&&app.ready)remember();
   detachVideo();
-  Object.assign(app,{d,rig,site,source,take,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,search:null,repeat:null,revealed:true});
+  Object.assign(app,{d,rig,site,source,take,selectedCase,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,search:null,repeat:null,revealed:true});
   updateForecast();mode('overlay');navigate('editor');panel('edit');
 }
 function bindSettings(){
@@ -295,7 +306,7 @@ async function acquireEdit(){
     const d={...app.d};
     const entry=await capture(app.e,d,app.rig,app.site,randomInt(),app.hashes,app.history.persist);
     app.history.finish({receipt:entry.receipt,receiptHash:entry.receiptHash});
-    remember();app.take=entry;app.revealed=false;app.us=0;
+    remember();app.selectedCase=null;app.take=entry;app.revealed=false;app.us=0;
     navigate('editor');mode('overlay');panel('edit');
     if(!entry.receipt.control.ok){notify('Stopped. '+faultText[entry.receipt.control.fault],true);return}
     notify(app.history.warning||'Predictions locked · '+entry.receipt.id.slice(0,10));
@@ -314,11 +325,11 @@ async function confirm(){
 async function discover(){
   return exclusive(async()=>{
     const result=await searchEdit(app.e,app.d,app.rig,app.site,'studio/'+randomInt(),app.hashes,app.history.persist);
-    app.history.finish();app.search=result;
+    app.history.finish();
     if(result.candidate!==undefined){
-      remember();app.d={...app.d,targetY:result.candidate};app.take=null;app.repeat=null;updateForecast();
+      remember();app.selectedCase=null;app.d={...app.d,targetY:result.candidate};app.take=null;app.repeat=null;updateForecast();
     }
-    navigate('discover');
+    app.search=result;navigate('discover');
     say(result.reject||'Candidate at '+fixed(result.candidate)+' millimeters. Ready for confirmation.');
   });
 }
@@ -335,6 +346,24 @@ async function restoreTake(obj){
   await loadDoc(doc,rigs[rig],site,{take});
   notify('Replayed and verified · '+take.receipt.id.slice(0,10));
 }
+function catalogPanel(filter=-1,start=0){
+  pause();
+  app.filter=filter;
+  visibleText('sheetTitle',app.cases.entries.length+' confirmed failures');
+  $('sheetBody').innerHTML=caseBrowser(app.cases,filter,start);
+  if(!$('sheet').open)$('sheet').showModal();
+  $('sheet').scrollTop=0;
+  $('sheetBody').querySelector('[data-filter="'+filter+'"]')?.focus({preventScroll:true});
+}
+async function loadCase(id){
+  const row=app.cases.entries.find(c=>c.id===id);
+  if(!row)throw Error('This layout is absent from the published study.');
+  const {source,take}=await replayCase(app.e,row,app.hashes);
+  await loadDoc(row.doc,rigs.A,row.site,{take,sourceOverride:source,selectedCase:row});
+  app.us=atFrame(Math.floor((take.receipt.values.gate+60)*row.doc.fps/1000));
+  mode('overlay');
+  notify('Verified pair '+row.pair+' · '+row.forward+' of 20 flipped');
+}
 function openSheet(key){
   pause();
   const [title,body]=dialogContent(key,app,htmlText,metrics,eventList());
@@ -347,20 +376,30 @@ function openSheet(key){
     $('find').onkeydown=ev=>{if(ev.key==='Enter')$('commandList').querySelector('button')?.click()};
   }
 }
+function setDemoUI(on){
+  for(const sel of ['.transport','.tracks','.inspector','.legend','#handle','.monitor-head .modes','.zoom','#export','.history']){
+    document.querySelector(sel).inert=on;
+  }
+  if(on)$('demo').focus();
+}
 function closeDemo(){
   if(!app.demo)return;
   cancelAnimationFrame(anim);clearTimeout(app.demo.timer);app.demo=null;$('demoCaption').hidden=true;
   $('demo').innerHTML=icon('film')+'<span>Play demo</span>';$('demo').setAttribute('aria-label','Play demo');
-  $('editor').classList.remove('presenting');$('handle').disabled=false;lockUI(false);pause();render();
+  setDemoUI(false);$('editor').classList.remove('presenting');$('handle').disabled=false;lockUI(false);pause();render();
 }
 async function demo(){
   if(app.demo){closeDemo();return}
   if(app.busy)return;
-  pause();$('sheet').close();await loadDoc(app.reel.doc,rigs.A,showcase);
-  const rerun=await verifyTake(app.e,app.reel.shots.rerun,app.hashes);
+  pause();$('sheet').close();lockUI(true);
+  let rerun;
+  try{
+    await loadDoc(app.reel.doc,rigs.A,showcase);
+    rerun=await verifyTake(app.e,app.reel.shots.rerun,app.hashes);
+  }catch(err){lockUI(false);throw err}
   app.demo={};lockUI(true);$('demo').disabled=false;
   $('demo').innerHTML=icon('close')+'<span>Stop demo</span>';$('demo').setAttribute('aria-label','Stop demo');
-  $('editor').classList.add('presenting');$('demoCaption').hidden=false;
+  setDemoUI(true);$('editor').classList.add('presenting');$('demoCaption').hidden=false;
   const started=performance.now();
   let previous=-1;
   function run(now){
@@ -395,14 +434,17 @@ function focus(){
 function magnify(){app.zoom=!app.zoom;pressed($('magnify'),app.zoom);paint()}
 function toggleLoop(){app.loop=!app.loop;pressed($('loop'),app.loop)}
 function dispatch(action,value){
-  if(!app.ready||app.demo)return;
+  if(!app.ready||app.demo||app.busy)return;
   $('sheet').close();
   switch(action){
+    case 'case':return exclusive(()=>loadCase(value));
+    case 'catalog':return catalogPanel();
     case 'view':return navigate(value);
     case 'sheet':return openSheet(value);
     case 'run':return acquireEdit();
     case 'demo':return demo();
     case 'repeat':return confirm();
+    case 'retest':app.repeat=null;return confirm();
     case 'discover':return discover();
     case 'reset':return setTarget(app.d.startY);
     case 'edit':navigate('editor');return panel('edit');
@@ -486,6 +528,9 @@ function setupControls(){
     if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)ev.target.close();
   }};
   document.addEventListener('click',safe(event=>{
+    const filter=event.target.closest('[data-filter]'),page=event.target.closest('[data-page]');
+    if(filter)return catalogPanel(Number(filter.dataset.filter));
+    if(page&&!page.disabled)return catalogPanel(app.filter,Number(page.dataset.page));
     const b=event.target.closest('[data-action]');if(!b||b.disabled)return;
     return dispatch(b.dataset.action,b.dataset.value);
   }));
@@ -569,9 +614,10 @@ function setupControls(){
 }
 
 async function boot(){
-  const [wasm,reference,reel,study,weights]=await Promise.all(['engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json'].map(bytes));
+  const [wasm,reference,reel,study,weights,cases]=await Promise.all(['engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json'].map(bytes));
   app.hashes={engine:await shaHex(wasm),reference:await shaHex(reference)};
-  app.e=new Engine(wasm,parse(reference).table);app.reel=parse(reel);app.study=parse(study);app.weights=parse(weights);
+  app.e=new Engine(wasm,parse(reference).table);app.reel=parse(reel);app.study=parse(study);app.weights=parse(weights);app.cases=parse(cases);
+  if(app.cases.lockId!==app.study.lockId)throw Error('Study and case archive disagree');
   const images=['plate','post','ball','chute','pin'].map(async name=>{
     const image=new Image();image.src=asset('media/'+name+'.webp');await image.decode();assets[name]=image;
   });
@@ -580,8 +626,18 @@ async function boot(){
   await loadDoc(app.reel.doc,rigs.A,showcase,{save:false});
   setupControls();app.ready=true;$('loading').hidden=true;
   lockUI(false);render();
+  // Decode the raw clip for source and split views. The synchronized
+  // trajectory renderer remains available when H.264 cannot be decoded.
+  const movie=document.createElement('video');
+  movie.playsInline=true;movie.muted=true;movie.preload='auto';
+  movie.addEventListener('loadeddata',()=>{app.cameraClip=movie;paint()},{once:true});
+  movie.addEventListener('seeked',()=>{if(referenceVideo()===movie)paint()});
+  movie.src=asset('media/source.mp4');
   if(app.history.warning)notify(app.history.warning,true);
   if(app.history.pending)notify('A prior lock has no saved result. Inspect it in Takes. No automatic retry.',true);
+  if(location.hash.startsWith('#case=')){
+    try{await exclusive(()=>loadCase(location.hash.slice(6)))}catch(err){report(err)}
+  }
   if(location.hash==='#study')navigate('study');
   if(location.hash==='#demo'&&!reduced.matches)await demo();
 }
