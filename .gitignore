@@ -11,4 +11,4 @@ node_modules/
 packs/
 .stackplus-review/
 *.log
-.DS_Store
+.b2-link-*/

@@ -1,0 +1,891 @@
+{
+  "id": "833a2cb60fc7faedf4f686cd98d45b30925863715ae243a52dea7b0d87348d70",
+  "frozen": {
+    "format": "reshoot-lock/1",
+    "source": "simulation",
+    "hashes": {
+      "engine": "a5d3bd1ac9a357f024fc383a204494f1c1a2f6f46f9690c70bc092ffca659327",
+      "reference": "2d694447fcafe6cc153465863665f4a770d913152a6e7183e939034211cbd037"
+    },
+    "doc": {
+      "format": "reshoot/1",
+      "title": "Grazing contact",
+      "postX": 222,
+      "chuteY": 0,
+      "splitY": -29,
+      "acceleration": 840,
+      "startY": 21.5,
+      "targetY": 22.75,
+      "releaseMs": 600,
+      "durationMs": 2400,
+      "fps": 60,
+      "cursorUs": 1120000
+    },
+    "rig": "B",
+    "axis": [
+      -58,
+      58,
+      9280,
+      0,
+      0,
+      9280,
+      15400,
+      90,
+      0.02,
+      1,
+      1
+    ],
+    "plan": {
+      "startSteps": 2920,
+      "targetSteps": 2820,
+      "realizedY": 22.75,
+      "slewMs": 47,
+      "settledMs": 177,
+      "flashMs": 520,
+      "releaseMs": 600,
+      "closeMs": 820,
+      "tailMs": 2280,
+      "stopMs": 2400,
+      "editFrame": 67,
+      "frames": 144,
+      "values": [
+        2920,
+        2820,
+        22.75,
+        47,
+        177,
+        520,
+        600,
+        820,
+        2280,
+        2400,
+        67,
+        144
+      ]
+    },
+    "predicted": 1,
+    "eligible": true,
+    "models": [
+      {
+        "name": "Impulse",
+        "base": {
+          "name": "Impulse",
+          "pA": 0.9995735383747858,
+          "y": -49.52105877265143,
+          "gate": 1681.9843655765383,
+          "contact": 1246.1973170619506,
+          "hitX": 207.37980848278656,
+          "choice": 1
+        },
+        "edit": {
+          "name": "Impulse",
+          "pA": 0.9999999251187874,
+          "y": -68.5982970451571,
+          "gate": 1639.4007188777027,
+          "contact": 1249.9318721161799,
+          "hitX": 209.4128041248259,
+          "choice": 1
+        },
+        "same": 0.9995734634935731
+      },
+      {
+        "name": "Transfer map",
+        "base": {
+          "name": "Transfer map",
+          "pA": 0.9976220205608943,
+          "y": -53.98398029576692,
+          "gate": 1706.768336082804,
+          "contact": 1246.788278463377,
+          "hitX": 207.7007324062,
+          "choice": 1
+        },
+        "edit": {
+          "name": "Transfer map",
+          "pA": 0.9999809827009655,
+          "y": -70.68568143644569,
+          "gate": 1655.4025473689123,
+          "contact": 1250.662176437351,
+          "hitX": 209.8117324954,
+          "choice": 1
+        },
+        "same": 0.9976030032618599
+      }
+    ],
+    "order": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "namespace": "reproduction/B",
+    "site": {
+      "bank": -15.2,
+      "kick": -0.45
+    }
+  },
+  "raw": [
+    {
+      "pair": 0,
+      "arm": 0,
+      "key": 159679505,
+      "readout": {
+        "y": -2.409,
+        "ms": 1116,
+        "vy": -7.294,
+        "arrival": 1573,
+        "exitY": -70.758,
+        "gate": 1,
+        "position": 21.371,
+        "release": 603
+      }
+    },
+    {
+      "pair": 0,
+      "arm": 1,
+      "key": 142901886,
+      "readout": {
+        "y": -1.868,
+        "ms": 1115,
+        "vy": -6.943,
+        "arrival": 1555,
+        "exitY": -39.698,
+        "gate": 1,
+        "position": 22.695,
+        "release": 600
+      }
+    },
+    {
+      "pair": 1,
+      "arm": 0,
+      "key": 3820863142,
+      "readout": {
+        "y": -2.199,
+        "ms": 1111,
+        "vy": -7.449,
+        "arrival": 1568,
+        "exitY": -72.185,
+        "gate": 1,
+        "position": 21.427,
+        "release": 600
+      }
+    },
+    {
+      "pair": 1,
+      "arm": 1,
+      "key": 3837640761,
+      "readout": {
+        "y": -2.309,
+        "ms": 1112,
+        "vy": -7.359,
+        "arrival": 1541,
+        "exitY": -6.75,
+        "gate": 2,
+        "position": 22.63,
+        "release": 599
+      }
+    },
+    {
+      "pair": 2,
+      "arm": 1,
+      "key": 842454452,
+      "readout": {
+        "y": -1.752,
+        "ms": 1116,
+        "vy": -7.149,
+        "arrival": 1559,
+        "exitY": -45.563,
+        "gate": 1,
+        "position": 22.681,
+        "release": 600
+      }
+    },
+    {
+      "pair": 2,
+      "arm": 0,
+      "key": 859232071,
+      "readout": {
+        "y": -1.921,
+        "ms": 1115,
+        "vy": -7.129,
+        "arrival": 1589,
+        "exitY": -90.817,
+        "gate": 1,
+        "position": 21.5,
+        "release": 601
+      }
+    },
+    {
+      "pair": 3,
+      "arm": 1,
+      "key": 263014383,
+      "readout": {
+        "y": -2.146,
+        "ms": 1112,
+        "vy": -7.766,
+        "arrival": 1540,
+        "exitY": -6.567,
+        "gate": 2,
+        "position": 22.574,
+        "release": 600
+      }
+    },
+    {
+      "pair": 3,
+      "arm": 0,
+      "key": 246236764,
+      "readout": {
+        "y": -2.057,
+        "ms": 1116,
+        "vy": -6.659,
+        "arrival": 1591,
+        "exitY": -92.034,
+        "gate": 1,
+        "position": 21.402,
+        "release": 602
+      }
+    },
+    {
+      "pair": 4,
+      "arm": 0,
+      "key": 3029633605,
+      "readout": {
+        "y": -2.123,
+        "ms": 1116,
+        "vy": -6.716,
+        "arrival": 1586,
+        "exitY": -82.589,
+        "gate": 1,
+        "position": 21.198,
+        "release": 599
+      }
+    },
+    {
+      "pair": 4,
+      "arm": 1,
+      "key": 3012855986,
+      "readout": {
+        "y": -1.875,
+        "ms": 1117,
+        "vy": -8.235,
+        "arrival": 1545,
+        "exitY": -6.534,
+        "gate": 2,
+        "position": 22.574,
+        "release": 604
+      }
+    },
+    {
+      "pair": 5,
+      "arm": 1,
+      "key": 812421901,
+      "readout": {
+        "y": -2.147,
+        "ms": 1110,
+        "vy": -7.388,
+        "arrival": 1540,
+        "exitY": -6.422,
+        "gate": 2,
+        "position": 22.739,
+        "release": 596
+      }
+    },
+    {
+      "pair": 5,
+      "arm": 0,
+      "key": 795644282,
+      "readout": {
+        "y": -2.09,
+        "ms": 1110,
+        "vy": -7.244,
+        "arrival": 1572,
+        "exitY": -79.523,
+        "gate": 1,
+        "position": 21.52,
+        "release": 597
+      }
+    },
+    {
+      "pair": 6,
+      "arm": 0,
+      "key": 1586873819,
+      "readout": {
+        "y": -1.832,
+        "ms": 1115,
+        "vy": -6.984,
+        "arrival": 1583,
+        "exitY": -84.605,
+        "gate": 1,
+        "position": 21.502,
+        "release": 601
+      }
+    },
+    {
+      "pair": 6,
+      "arm": 1,
+      "key": 1570096200,
+      "readout": {
+        "y": -1.559,
+        "ms": 1114,
+        "vy": -7.597,
+        "arrival": 1549,
+        "exitY": -33.256,
+        "gate": 1,
+        "position": 22.8,
+        "release": 602
+      }
+    },
+    {
+      "pair": 7,
+      "arm": 1,
+      "key": 990656131,
+      "readout": {
+        "y": -1.443,
+        "ms": 1110,
+        "vy": -7.241,
+        "arrival": 1555,
+        "exitY": -52.523,
+        "gate": 1,
+        "position": 22.557,
+        "release": 597
+      }
+    },
+    {
+      "pair": 7,
+      "arm": 0,
+      "key": 973878512,
+      "readout": {
+        "y": -2.076,
+        "ms": 1111,
+        "vy": -7.129,
+        "arrival": 1572,
+        "exitY": -75.799,
+        "gate": 1,
+        "position": 21.52,
+        "release": 598
+      }
+    },
+    {
+      "pair": 8,
+      "arm": 1,
+      "key": 1593065670,
+      "readout": {
+        "y": -1.593,
+        "ms": 1116,
+        "vy": -6.955,
+        "arrival": 1561,
+        "exitY": -50.733,
+        "gate": 1,
+        "position": 22.68,
+        "release": 602
+      }
+    },
+    {
+      "pair": 8,
+      "arm": 0,
+      "key": 1609843289,
+      "readout": {
+        "y": -1.8,
+        "ms": 1113,
+        "vy": -7.164,
+        "arrival": 1576,
+        "exitY": -79.343,
+        "gate": 1,
+        "position": 21.658,
+        "release": 601
+      }
+    },
+    {
+      "pair": 9,
+      "arm": 0,
+      "key": 3686386734,
+      "readout": {
+        "y": -1.947,
+        "ms": 1111,
+        "vy": -7.592,
+        "arrival": 1578,
+        "exitY": -86.014,
+        "gate": 1,
+        "position": 21.494,
+        "release": 600
+      }
+    },
+    {
+      "pair": 9,
+      "arm": 1,
+      "key": 3703164353,
+      "readout": {
+        "y": -2.002,
+        "ms": 1115,
+        "vy": -6.903,
+        "arrival": 1547,
+        "exitY": -22.757,
+        "gate": 2,
+        "position": 22.649,
+        "release": 603
+      }
+    },
+    {
+      "pair": 10,
+      "arm": 1,
+      "key": 3162992791,
+      "readout": {
+        "y": -1.894,
+        "ms": 1118,
+        "vy": -7.322,
+        "arrival": 1558,
+        "exitY": -39.796,
+        "gate": 1,
+        "position": 22.553,
+        "release": 603
+      }
+    },
+    {
+      "pair": 10,
+      "arm": 0,
+      "key": 3146215172,
+      "readout": {
+        "y": -2,
+        "ms": 1112,
+        "vy": -7.153,
+        "arrival": 1580,
+        "exitY": -84.353,
+        "gate": 1,
+        "position": 21.404,
+        "release": 599
+      }
+    },
+    {
+      "pair": 11,
+      "arm": 0,
+      "key": 1085237199,
+      "readout": {
+        "y": -2.077,
+        "ms": 1113,
+        "vy": -6.841,
+        "arrival": 1576,
+        "exitY": -79.415,
+        "gate": 1,
+        "position": 21.401,
+        "release": 601
+      }
+    },
+    {
+      "pair": 11,
+      "arm": 1,
+      "key": 1068459580,
+      "readout": {
+        "y": -1.961,
+        "ms": 1114,
+        "vy": -6.605,
+        "arrival": 1544,
+        "exitY": -6.261,
+        "gate": 2,
+        "position": 22.89,
+        "release": 600
+      }
+    },
+    {
+      "pair": 12,
+      "arm": 0,
+      "key": 294007662,
+      "readout": {
+        "y": -1.755,
+        "ms": 1114,
+        "vy": -6.933,
+        "arrival": 1583,
+        "exitY": -82.444,
+        "gate": 1,
+        "position": 21.608,
+        "release": 598
+      }
+    },
+    {
+      "pair": 12,
+      "arm": 1,
+      "key": 310785281,
+      "readout": {
+        "y": -2.128,
+        "ms": 1114,
+        "vy": -7.108,
+        "arrival": 1544,
+        "exitY": -6.218,
+        "gate": 2,
+        "position": 22.714,
+        "release": 600
+      }
+    },
+    {
+      "pair": 13,
+      "arm": 1,
+      "key": 2495653894,
+      "readout": {
+        "y": -2.179,
+        "ms": 1117,
+        "vy": -7.052,
+        "arrival": 1547,
+        "exitY": -6.342,
+        "gate": 2,
+        "position": 22.61,
+        "release": 603
+      }
+    },
+    {
+      "pair": 13,
+      "arm": 0,
+      "key": 2512431513,
+      "readout": {
+        "y": -1.808,
+        "ms": 1118,
+        "vy": -6.612,
+        "arrival": 1593,
+        "exitY": -90.487,
+        "gate": 1,
+        "position": 21.37,
+        "release": 604
+      }
+    },
+    {
+      "pair": 14,
+      "arm": 0,
+      "key": 1721201976,
+      "readout": {
+        "y": -2.065,
+        "ms": 1112,
+        "vy": -7.351,
+        "arrival": 1576,
+        "exitY": -80.921,
+        "gate": 1,
+        "position": 21.509,
+        "release": 598
+      }
+    },
+    {
+      "pair": 14,
+      "arm": 1,
+      "key": 1737979595,
+      "readout": {
+        "y": -1.713,
+        "ms": 1113,
+        "vy": -7.631,
+        "arrival": 1557,
+        "exitY": -49.78,
+        "gate": 1,
+        "position": 22.519,
+        "release": 599
+      }
+    },
+    {
+      "pair": 15,
+      "arm": 0,
+      "key": 1818101827,
+      "readout": {
+        "y": -1.58,
+        "ms": 1115,
+        "vy": -7.152,
+        "arrival": 1598,
+        "exitY": -91.937,
+        "gate": 1,
+        "position": 21.187,
+        "release": 602
+      }
+    },
+    {
+      "pair": 15,
+      "arm": 1,
+      "key": 1801324208,
+      "readout": {
+        "y": -1.618,
+        "ms": 1116,
+        "vy": -7.814,
+        "arrival": 1553,
+        "exitY": -37.478,
+        "gate": 1,
+        "position": 22.629,
+        "release": 603
+      }
+    },
+    {
+      "pair": 16,
+      "arm": 0,
+      "key": 3169184642,
+      "readout": {
+        "y": -1.977,
+        "ms": 1119,
+        "vy": -7.429,
+        "arrival": 1588,
+        "exitY": -85.426,
+        "gate": 1,
+        "position": 21.302,
+        "release": 602
+      }
+    },
+    {
+      "pair": 16,
+      "arm": 1,
+      "key": 3185962261,
+      "readout": {
+        "y": -2.03,
+        "ms": 1116,
+        "vy": -7.673,
+        "arrival": 1544,
+        "exitY": -6.59,
+        "gate": 2,
+        "position": 22.793,
+        "release": 604
+      }
+    },
+    {
+      "pair": 17,
+      "arm": 1,
+      "key": 3765402330,
+      "readout": {
+        "y": -1.871,
+        "ms": 1113,
+        "vy": -6.764,
+        "arrival": 1550,
+        "exitY": -34.011,
+        "gate": 1,
+        "position": 22.613,
+        "release": 598
+      }
+    },
+    {
+      "pair": 17,
+      "arm": 0,
+      "key": 3782179949,
+      "readout": {
+        "y": -1.716,
+        "ms": 1113,
+        "vy": -7.31,
+        "arrival": 1588,
+        "exitY": -92.559,
+        "gate": 1,
+        "position": 21.395,
+        "release": 599
+      }
+    },
+    {
+      "pair": 18,
+      "arm": 1,
+      "key": 1165602607,
+      "readout": {
+        "y": -1.902,
+        "ms": 1116,
+        "vy": -6.576,
+        "arrival": 1549,
+        "exitY": -22.914,
+        "gate": 2,
+        "position": 22.707,
+        "release": 601
+      }
+    },
+    {
+      "pair": 18,
+      "arm": 0,
+      "key": 1148824988,
+      "readout": {
+        "y": -1.863,
+        "ms": 1113,
+        "vy": -6.594,
+        "arrival": 1587,
+        "exitY": -93.076,
+        "gate": 1,
+        "position": 21.313,
+        "release": 601
+      }
+    },
+    {
+      "pair": 19,
+      "arm": 1,
+      "key": 1745042676,
+      "readout": {
+        "y": -1.581,
+        "ms": 1115,
+        "vy": -7.147,
+        "arrival": 1561,
+        "exitY": -54.299,
+        "gate": 1,
+        "position": 22.511,
+        "release": 601
+      }
+    },
+    {
+      "pair": 19,
+      "arm": 0,
+      "key": 1761820295,
+      "readout": {
+        "y": -2.186,
+        "ms": 1112,
+        "vy": -7.821,
+        "arrival": 1572,
+        "exitY": -73.929,
+        "gate": 1,
+        "position": 21.528,
+        "release": 598
+      }
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "forward": 10,
+  "reverse": 0,
+  "n": 20,
+  "p": 0.0009765625,
+  "confirmed": false
+}

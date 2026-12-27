@@ -1,0 +1,288 @@
+{
+  "receipt": {
+    "id": "8748ff7c5acde87d80999d41b00e27022f4b40c0e2a3991b625df8d043b924ef",
+    "frozen": {
+      "format": "reshoot-lock/1",
+      "source": "simulation",
+      "hashes": {
+        "engine": "a5d3bd1ac9a357f024fc383a204494f1c1a2f6f46f9690c70bc092ffca659327",
+        "reference": "2d694447fcafe6cc153465863665f4a770d913152a6e7183e939034211cbd037"
+      },
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Grazing contact",
+        "postX": 222,
+        "chuteY": 0,
+        "splitY": -29,
+        "acceleration": 840,
+        "startY": 21.5,
+        "targetY": 21.5,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "rig": "A",
+      "axis": [
+        -58,
+        58,
+        0,
+        4640,
+        0,
+        4640,
+        8000,
+        75,
+        0.02,
+        1,
+        1
+      ],
+      "plan": {
+        "startSteps": 3180,
+        "targetSteps": 3180,
+        "realizedY": 21.5,
+        "slewMs": 40,
+        "settledMs": 155,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          3180,
+          3180,
+          21.5,
+          40,
+          155,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      },
+      "predicted": 1,
+      "eligible": true,
+      "models": [
+        {
+          "name": "Impulse",
+          "base": {
+            "name": "Impulse",
+            "pA": 0.9995735383747858,
+            "y": -49.52105877265143,
+            "gate": 1681.9843655765383,
+            "contact": 1246.1973170619506,
+            "hitX": 207.37980848278656,
+            "choice": 1
+          },
+          "edit": {
+            "name": "Impulse",
+            "pA": 0.9995735383747858,
+            "y": -49.52105877265143,
+            "gate": 1681.9843655765383,
+            "contact": 1246.1973170619506,
+            "hitX": 207.37980848278656,
+            "choice": 1
+          },
+          "same": 0.9991470767495716
+        },
+        {
+          "name": "Transfer map",
+          "base": {
+            "name": "Transfer map",
+            "pA": 0.9976220205608943,
+            "y": -53.98398029576692,
+            "gate": 1706.768336082804,
+            "contact": 1246.788278463377,
+            "hitX": 207.7007324062,
+            "choice": 1
+          },
+          "edit": {
+            "name": "Transfer map",
+            "pA": 0.9976220205608943,
+            "y": -53.98398029576692,
+            "gate": 1706.768336082804,
+            "contact": 1246.788278463377,
+            "hitX": 207.7007324062,
+            "choice": 1
+          },
+          "same": 0.9952440411217887
+        }
+      ],
+      "seed": 2239003078,
+      "site": {
+        "bank": -15.2,
+        "kick": -0.45
+      }
+    },
+    "readout": {
+      "y": -2.365,
+      "ms": 1118,
+      "vy": -8.108,
+      "arrival": 1580,
+      "exitY": -74.223,
+      "gate": 1,
+      "position": 21.53,
+      "release": 600
+    },
+    "clock": {
+      "anchors": [
+        [
+          520000,
+          525000
+        ],
+        [
+          2280000,
+          2285900
+        ]
+      ],
+      "events": [
+        {
+          "type": "record",
+          "controllerUs": 0,
+          "delay": 0,
+          "cameraUs": 4734,
+          "relativeUs": 0,
+          "frame": 0
+        },
+        {
+          "type": "move",
+          "controllerUs": 40000,
+          "delay": 0,
+          "cameraUs": 44755,
+          "relativeUs": 40021,
+          "frame": 2
+        },
+        {
+          "type": "flash",
+          "controllerUs": 520000,
+          "delay": 0,
+          "cameraUs": 525000,
+          "relativeUs": 520266,
+          "frame": 31
+        },
+        {
+          "type": "release",
+          "controllerUs": 600000,
+          "delay": 0,
+          "cameraUs": 605041,
+          "relativeUs": 600307,
+          "frame": 36
+        },
+        {
+          "type": "close",
+          "controllerUs": 820000,
+          "delay": 0,
+          "cameraUs": 825153,
+          "relativeUs": 820419,
+          "frame": 49
+        },
+        {
+          "type": "entry",
+          "controllerUs": 877800,
+          "delay": 800,
+          "cameraUs": 882183,
+          "relativeUs": 877449,
+          "frame": 52
+        },
+        {
+          "type": "approach",
+          "controllerUs": 1118000,
+          "delay": 0,
+          "cameraUs": 1123306,
+          "relativeUs": 1118572,
+          "frame": 67
+        },
+        {
+          "type": "contact",
+          "controllerUs": 1262000,
+          "delay": 0,
+          "cameraUs": 1267379,
+          "relativeUs": 1262645,
+          "frame": 75
+        },
+        {
+          "type": "A",
+          "controllerUs": 1580800,
+          "delay": 800,
+          "cameraUs": 1585542,
+          "relativeUs": 1580808,
+          "frame": 94
+        },
+        {
+          "type": "flash",
+          "controllerUs": 2280000,
+          "delay": 0,
+          "cameraUs": 2285900,
+          "relativeUs": 2281166,
+          "frame": 136
+        },
+        {
+          "type": "stop",
+          "controllerUs": 2400000,
+          "delay": 0,
+          "cameraUs": 2405961,
+          "relativeUs": 2401227,
+          "frame": 144
+        }
+      ]
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 1,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "values": {
+      "entry": 877,
+      "approach": -2.2806234246517625,
+      "contact": 1262,
+      "gate": 1580,
+      "y": -74.35735157266667,
+      "choice": 1,
+      "launch": 600,
+      "vx": 482.07141652883865,
+      "vy": -220.08386057153996,
+      "post": 21.549195945885934,
+      "hitX": 215.09707034181085,
+      "approachMs": 1118,
+      "hitY": -3.6158451629790314,
+      "approachVy": -8.12637663265325
+    }
+  },
+  "receiptHash": "7f070d370ef15c76c3025c83fb17e23f0bc1dc73840f1812fd9edd1a93446771"
+}

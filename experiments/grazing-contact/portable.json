@@ -1,0 +1,14 @@
+{
+  "format": "reshoot/1",
+  "title": "Grazing contact",
+  "postX": 222,
+  "chuteY": 0,
+  "splitY": -29,
+  "acceleration": 840,
+  "startY": 21.5,
+  "targetY": 23.25,
+  "releaseMs": 600,
+  "durationMs": 2400,
+  "fps": 60,
+  "cursorUs": 1120000
+}

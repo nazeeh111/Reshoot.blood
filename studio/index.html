@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171719">
+  <meta name="description" content="Pause a simulated marble run, move the deflector, freeze two predictions and replay the experiment. A local-first, open-source studio built in Blood.">
+  <title>Reshoot.blood · Experiment studio</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <a href="#editor" class="skip">Skip to editor</a>
+  <header id="mast">
+    <div class="brand"><img alt="" src="mark.svg" width="30" height="30"><span>Reshoot<span class="extension">.blood</span></span></div>
+    <span class="slash" aria-hidden="true">/</span>
+    <h1><button id="file" aria-haspopup="dialog"><span id="title">Grazing contact</span><i data-icon="down"></i></button></h1>
+    <div class="fill"></div>
+    <div class="history controls">
+      <button id="undo" aria-label="Undo edit" title="Undo edit (⌘ Z)" disabled><i data-icon="undo"></i></button>
+      <button id="redo" aria-label="Redo edit" title="Redo edit (⌘ ⇧ Z)" disabled><i data-icon="redo"></i></button>
+    </div>
+    <button id="rigButton" class="plain" title="Switch simulated rig"><i data-icon="chip"></i><span id="rigName">Rig A</span><span class="sim">Simulation</span><i data-icon="down"></i></button>
+    <button id="export" class="outline" aria-haspopup="dialog" aria-label="Export"><i data-icon="export"></i><span>Export</span></button>
+    <button id="run" class="primary" disabled><i data-icon="lock"></i><span>Lock &amp; run</span></button>
+  </header>
+  <div id="workspace">
+    <nav id="rail" aria-label="Workspace">
+      <button data-view="editor" aria-current="page" aria-label="Studio" title="Studio (1)"><i data-icon="edit"></i><span>Studio</span></button>
+      <button data-view="trials" aria-label="Takes" title="Takes (2)"><i data-icon="stack"></i><span>Takes</span></button>
+      <button data-view="discover" aria-label="Search" title="Search for a failure (3)"><i data-icon="search"></i><span>Search</span></button>
+      <button data-view="study" aria-label="Benchmark" title="Benchmark (4)"><i data-icon="chart"></i><span>Study</span></button>
+      <button data-view="setup" aria-label="Rig settings" title="Rig and layout (5)"><i data-icon="chip"></i><span>Rig</span></button>
+      <div class="fill"></div>
+      <button id="commands" aria-label="Command menu" title="Command menu (⌘ K)"><i data-icon="command"></i></button>
+      <button id="help" aria-label="Help and shortcuts" title="Help and shortcuts (?)"><i data-icon="help"></i></button>
+    </nav>
+    <main id="editor" tabindex="-1">
+      <section class="monitor" aria-label="Experiment viewer">
+        <div class="monitor-head">
+          <div class="modes controls" aria-label="Comparison view">
+            <button data-mode="source" aria-pressed="false">Source</button>
+            <button data-mode="overlay" aria-pressed="true">Overlay</button>
+            <button data-mode="split" aria-pressed="false"><i data-icon="split"></i>Split</button>
+          </div>
+          <div class="fill"></div>
+          <button class="plain" id="demo" title="Play the recorded demonstration"><i data-icon="film"></i><span>Play demo</span></button>
+          <div class="controls zoom">
+            <button id="magnify" aria-label="Magnify the contact zone" title="Magnify contact zone (Z)" aria-pressed="false"><i data-icon="zoom"></i></button>
+            <button id="focus" aria-label="Focus viewer" title="Focus viewer (F)" aria-pressed="false"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div id="stage">
+          <div id="loading" role="status">Preparing the experiment…</div>
+          <canvas id="camera" width="1400" height="720" aria-label="Calibrated simulation. Move the red deflector using the position slider or drag its handle." role="img"></canvas>
+          <button id="handle" aria-label="Deflector, drag or use up and down arrows" title="Drag vertically or use the arrow keys" hidden></button>
+          <div class="hud" id="shotTag"></div>
+          <div id="editTag" hidden></div>
+          <div id="demoCaption" hidden></div>
+        </div>
+        <div class="legend" aria-label="Visible trajectories">
+          <button class="legend-key" data-layer="actual" aria-pressed="true"><b class="line actual"></b><span id="actualKey">Source</span></button>
+          <button class="legend-key" data-layer="0" aria-pressed="true"><b class="line impulse"></b>Impulse</button>
+          <button class="legend-key" data-layer="1" aria-pressed="true"><b class="line transfer"></b>Transfer map</button>
+          <div class="fill"></div>
+          <span id="frameNo" class="mono"></span>
+        </div>
+      </section>
+      <aside class="inspector" aria-label="Experiment inspector">
+        <div class="modes controls" aria-label="Inspector view">
+          <button data-panel="edit" aria-pressed="true">Inspector</button>
+          <button data-panel="signals" aria-pressed="false">Signals</button>
+          <div class="fill"></div>
+          <button id="resetEdit" aria-label="Reset position to source" title="Reset position to source"><i data-icon="reset"></i></button>
+        </div>
+        <div class="scrollbox" id="properties">
+          <section class="group">
+            <div class="row"><h2><i data-icon="target"></i>Deflector</h2><span id="editState" class="note">Draft</span></div>
+            <div class="row delta">
+              <div><span id="delta" class="mono">—</span> <span>mm</span></div>
+              <div class="controls">
+                <button id="minus" class="square" aria-label="Decrease offset by 0.25 mm"><i data-icon="minus"></i></button>
+                <button id="plus" class="square" aria-label="Increase offset by 0.25 mm"><i data-icon="plus"></i></button>
+              </div>
+            </div>
+            <input type="range" id="offset" min="-8" max="8" step=".25" value="0" aria-label="Deflector offset in millimeters">
+            <div class="row position"><span id="was"></span><label>Target <input id="position" type="number" step="0.25" min="-58" max="58" aria-label="Target Y in millimeters"> mm</label></div>
+          </section>
+          <section class="group">
+            <div class="row"><h2><i data-icon="fork"></i>Predictions</h2><button id="aboutModels" aria-label="How the models predict"><i data-icon="info"></i></button></div>
+            <div id="predictions"></div>
+            <div id="agreement" class="note"></div>
+          </section>
+          <section class="group">
+            <div class="row"><h2><i data-icon="pulse"></i><span id="planTitle">Motion plan</span></h2><button id="details" aria-label="Show compiled commands"><i data-icon="right"></i></button></div>
+            <div id="plan"></div>
+          </section>
+          <div class="group" id="inspectFoot"><button id="confirm" class="outline wide"><i data-icon="repeat"></i>Test 20 pairs</button></div>
+        </div>
+        <div id="signals" class="scrollbox" hidden></div>
+      </aside>
+      <section class="timeline" aria-label="Synchronized timeline">
+        <div class="transport">
+          <div class="mono clock"><output id="current" aria-label="Current time">00:00.000</output><span>/</span><span id="end">00:02.400</span></div>
+          <div class="controls transport-keys">
+            <button id="home" title="First frame (Home)" aria-label="First frame"><i data-icon="home"></i></button>
+            <button id="previous" title="Previous frame (←)" aria-label="Previous frame"><i data-icon="previous"></i></button>
+            <button id="play" title="Play or pause (Space)" aria-label="Play"><i data-icon="play"></i></button>
+            <button id="next" title="Next frame (→)" aria-label="Next frame"><i data-icon="next"></i></button>
+            <button id="loop" title="Loop playback (L)" aria-label="Loop playback" aria-pressed="false"><i data-icon="repeat"></i></button>
+          </div>
+          <div class="row transport-right">
+            <select id="rate" aria-label="Playback speed">
+              <option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option>
+              <option value="1">1×</option><option value="2">2×</option>
+            </select>
+            <span id="fps" class="mono"></span>
+            <button id="snap" aria-label="Jump to edit frame" title="Jump to edit frame (M)"><i data-icon="marker"></i></button>
+          </div>
+        </div>
+        <div class="tracks">
+          <div class="labels">
+            <button id="trackMenu" aria-label="Timeline event list" title="Timeline event list"><i data-icon="list"></i><span>Tracks</span></button>
+            <div><i data-icon="video"></i><span>Camera</span></div>
+            <div><i data-icon="move"></i><span>Deflector</span></div>
+            <div><i data-icon="pulse"></i><span>Sensors</span></div>
+            <div><i data-icon="fork"></i><span>Forecasts</span></div>
+          </div>
+          <div id="strip">
+            <canvas id="tracks" width="1440" height="210" aria-hidden="true"></canvas>
+            <div id="playhead"></div>
+            <input type="range" min="0" max="143" step="1" value="67" id="scrub" aria-label="Seek video frame">
+            <div id="hoverTime" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="page" tabindex="-1" hidden></main>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-head"><h2 id="sheetTitle"></h2><button id="dismiss" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="sheetBody"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="screenReader" class="sr" aria-live="polite"></div>
+  <input type="file" id="openFile" hidden accept=".json,application/json">
+  <input type="file" id="videoFile" hidden accept="video/*">
+  <noscript>Enable JavaScript to run the local experiment studio.</noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
