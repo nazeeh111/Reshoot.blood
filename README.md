@@ -4,11 +4,11 @@ Pause a marble run, drag the red deflector and rerun the experiment. Two models 
 
 **Simulation edition.** The studio runs two virtual rigs. All recordings and measurements are synthetic. The hardware plans have not been physically tested.
 
-[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Download the offline studio](https://github.com/nazeeh111/Reshoot.blood/releases/latest/download/Reshoot.blood.html) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
+[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Download the offline studio](https://nazeeh111.github.io/Reshoot.blood/v0.1.0/) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
 
 [![Rendered simulation. Both predictions lead to A. The measured marble trajectory crosses the lower optical gate B.](docs/replay.png)](https://nazeeh111.github.io/Reshoot.blood/#demo)
 
-[Continuous replay, 26 seconds](experiments/grazing-contact/continuous-replay.mp4) · [Captions](experiments/grazing-contact/continuous-replay.vtt) · [Raw source](experiments/grazing-contact/source.mp4) · [Raw rerun](experiments/grazing-contact/rerun.mp4)
+[Continuous replay, 26 seconds](https://nazeeh111.github.io/Reshoot.blood/v0.1.0/continuous-replay.mp4) · [Captions](experiments/grazing-contact/continuous-replay.vtt) · [Raw source](experiments/grazing-contact/source.mp4) · [Raw rerun](experiments/grazing-contact/rerun.mp4)
 
 ## Try the studio
 
