@@ -2,9 +2,9 @@
 
 Pause a marble run, drag the red deflector and rerun the experiment. Two models commit to an outcome before each release. You can step through the result frame by frame, change rigs and test the same edit against fresh randomized controls.
 
-**Simulation edition.** The apparatus, recordings, measurements and benchmark results here are synthetic. No physical trial has been run.
+**Simulation edition.** Both builds, the camera recordings and all measurements are synthetic. The hardware plans have not been physically tested.
 
-[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
+[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Download the offline studio](https://github.com/nazeeh111/Reshoot.blood/releases/latest/download/Reshoot.blood.html) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
 
 [![Rendered simulation. Both predictions lead to A. The measured marble trajectory crosses the lower optical gate B.](docs/replay.png)](https://nazeeh111.github.io/Reshoot.blood/#demo)
 
@@ -12,7 +12,9 @@ Pause a marble run, drag the red deflector and rerun the experiment. Two models 
 
 ## Try the studio
 
-With Node.js 22 or newer, run the following from the repository root.
+The offline edition is a single HTML file. Save it, then open it in a current browser. To work from source, use the local server below.
+
+With Node.js 22 or newer, run this from the repository root.
 
 ```sh
 node tools/serve.mjs
@@ -82,5 +84,7 @@ node hardware/check.mjs
 Blood 0.0.25 implements the [timeline](src/timeline.blood), [compiler](src/compiler.blood), [controller](src/runtime.blood), [simulation](src/world.blood), [forecasts](src/forecast.blood) and [search score](src/search.blood). Browser and command-line tools share the compiled WebAssembly module. JavaScript handles the interface, recording, experiment orchestration and analysis. The camera assets come from an [original ray tracer](tools/scene/).
 
 To change the engine, install [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25), Clang with wasm32 support and `wasm-ld`. Run `sh tools/build.sh` from the root. Use `node --test tests/*.test.mjs` for the host checks. The benchmark lock intentionally detects changes to the original engine and protocol.
+
+[Verification report](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Report a problem](https://github.com/nazeeh111/Reshoot.blood/issues)
 
 Released under the [MIT License](LICENSE). See [notices](NOTICES.md) for the runtime and fonts.

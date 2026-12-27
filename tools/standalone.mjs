@@ -2,15 +2,14 @@
 // reference coefficients, study summary and the Blood module. No network.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
-const shell=process.argv.includes('--shell');
-const file=shell?'.local/shell.html':(process.argv[2]??'build/Reshoot.blood.html');
+const file=process.argv[2]??'build/Reshoot.blood.html';
 const read=name=>readFileSync('studio/'+name,'utf8');
 const url=(name,mime)=>'data:'+mime+';base64,'+readFileSync('studio/'+name).toString('base64');
 let html=read('index.html');
 const style=read('theme.css').replaceAll(/url\((fonts\/[\w-]+\.ttf)\)/g,(_,f)=>'url('+url(f,'font/ttf')+')');
 html=html.replace('<link rel="stylesheet" href="theme.css">','<style>'+style+'</style>')
   .replaceAll('"mark.svg"','"'+url('mark.svg','image/svg+xml')+'"');
-const entries=shell?[]:['engine.wasm','media/source.mp4','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
+const entries=['engine.wasm','media/source.mp4','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
   ...['ball','chute','pin','plate','post'].map(x=>'media/'+x+'.webp')];
 const assets=Object.fromEntries(entries.map(f=>[f,url(f,f.endsWith('wasm')?'application/wasm':f.endsWith('webp')?'image/webp':f.endsWith('mp4')?'video/mp4':'application/json')]));
 const sources={};

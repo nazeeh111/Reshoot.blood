@@ -75,3 +75,7 @@ Add a forecast to the model interface only after specifying its data cutoff, abs
 Run `node tools/reshoot.mjs minimum --seed 99` or use **Search → Check both rigs**. The audit evaluates candidates that satisfy the confidence criterion on both destination profiles. It checks shorter distances first and includes both signs at a tie. For each setting, it runs twenty randomized pairs on each rig. At the first passing distance it gives the first shared pass twenty additional fresh pairs per rig. It never substitutes a different winner after a failed final test. The cost is reported separately from the benchmark. If there is no eligible edit in the ±12 mm grid, change the source or geometry.
 
 The example's fixed CLI seed selects +1.75 mm with 880 simulated releases. The interactive studio draws a fresh seed each time. It may find a different reproducible boundary. The result file includes the full tested grid, frozen probabilities, orders, seeds and measured outcomes. A successful run also exports a portable experiment.
+
+## Prepare a local distribution
+
+On a clean, committed checkout run `python3 tools/package.py` using Python 3.10 or newer. The packager creates a new versioned folder under build. It uses tracked files only, plus the generated single-file studio, and refuses to overwrite the folder. It checks both zip archives and writes SHA256SUMS.txt. The M1 archive has the source and test fixture needed to run the controller rehearsal. Neither the packager nor the studio publishes anything.

@@ -5,7 +5,8 @@ import {engine,readJSON,sha} from '../benchmark/io.mjs';
 import {replayCase} from '../studio/catalog.mjs';
 import {minimum} from '../studio/minimum.mjs';
 import {showcase} from '../studio/apparatus.mjs';
-import {digest} from '../studio/core.mjs';
+import {capture,verifyRecording} from '../studio/experiment.mjs';
+import {rigs,digest} from '../studio/core.mjs';
 
 const hashes={engine:sha(readFileSync('studio/engine.wasm')),reference:sha(readFileSync('studio/reference.json'))};
 const doc=readJSON('experiments/grazing-contact/experiment.json');
@@ -53,4 +54,18 @@ test('case links preserve the paired gate and timing, including opposite directi
   }
   const bad=structuredClone(data.entries[0]);bad.samples[0].arrival++;
   await assert.rejects(replayCase(e,bad,hashes),/did not match/);
+});
+
+test('a branched recording must verify both independent takes and their shared geometry',async()=>{
+  const e=engine();
+  const prior=readJSON('experiments/grazing-contact/rerun.take.json');
+  const branch={...doc,startY:doc.targetY,targetY:doc.targetY+.25};
+  const {receipt,receiptHash}=await capture(e,branch,rigs.A,showcase,9357,hashes,async()=>{});
+  const file=JSON.parse(JSON.stringify({receipt,receiptHash,source:prior}));
+  const {source}=await verifyRecording(e,file,hashes);
+  assert.equal(source.receiptHash,prior.receiptHash);
+  file.source=readJSON('experiments/grazing-contact/source.take.json');
+  await assert.rejects(verifyRecording(e,file,hashes),/starting position/);
+  file.source.receipt.readout.exitY=0;
+  await assert.rejects(verifyRecording(e,file,hashes),/digest/);
 });

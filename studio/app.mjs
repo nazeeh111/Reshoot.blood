@@ -3,7 +3,7 @@ import {minimum} from './minimum.mjs';
 import {icon,mountIcons} from './icons.mjs';
 import {Engine,rigs,labels,validate,mix,round,shaHex,faultText} from './core.mjs';
 import {showcase} from './apparatus.mjs';
-import {capture,verifyTake,confirmEdit,searchEdit,samplesCSV} from './experiment.mjs';
+import {capture,verifyTake,verifyRecording,confirmEdit,searchEdit,samplesCSV} from './experiment.mjs';
 import {drawCamera,drawTracks,timecode,rawFrame} from './viewer.mjs';
 import {journal,download,clipPlayer} from './storage.mjs';
 import {renderPage,dialogContent,commandList} from './panels.mjs';
@@ -241,14 +241,18 @@ function inspector(){
     const desc=base.choice===edit.choice?'Unchanged gate':'Changed gate';
     return '<div class="prediction" title="'+desc+' probability lower bound"><div class="model"><b class="line '+(i?'transfer':'impulse')+'"></b>'+name+'</div><span class="mono">'+labels[base.choice]+' → '+labels[edit.choice]+'</span><span class="nums">'+pct(p).replace('›','&gt;')+'</span></div>';
   }).join('');
-  visibleText('agreement',f.eligible?'Both predict gate '+labels[f.predicted]+' will hold':'Below the joint 90% threshold');
+  const baseGate=app.source.receipt.readout.gate;
+  const agreement=baseGate===f.predicted?'Both predict gate '+labels[f.predicted]+' will hold':
+    'Both call '+labels[f.predicted]+' twice · source recorded '+labels[baseGate];
+  visibleText('agreement',f.eligible?agreement:'Below the joint 90% threshold');
   if(take){
     const r=take.receipt.readout,hit=take.receipt.control.ok;
     const reveal=app.revealed??true;
     visibleText('planTitle',!hit?'Stopped':reveal?'Recorded result':'Capturing');
     if(hit&&reveal){
       const failure=f.eligible&&r.gate!==f.predicted;
-      $('plan').innerHTML='<div class="result"><strong>'+labels[r.gate]+'</strong><span>'+(failure?'Both predictions missed':f.models.filter(m=>m.edit.choice===r.gate).length+' of 2 models matched')+'</span></div>'+
+      const missText=baseGate===r.gate?'No flip · both missed':'Both predictions missed';
+      $('plan').innerHTML='<div class="result"><strong>'+labels[r.gate]+'</strong><span>'+(failure?missText:f.models.filter(m=>m.edit.choice===r.gate).length+' of 2 models matched')+'</span></div>'+
         metrics([['Beam time',r.arrival+' ms'],['Prediction lock',take.receipt.id.slice(0,10)]]);
     }else $('plan').innerHTML=hit?'<p class="subtle">Waiting for the exit beam</p>':'<p class="bad">'+faultText[take.receipt.control.fault]+'</p>';
   }else{
@@ -389,15 +393,8 @@ async function branch(){
   notify('Rerun is now the source. Move the post to create a new edit.');
 }
 async function restoreTake(obj){
-  const take=await verifyTake(app.e,obj,app.hashes);
+  const {take,source:sourceOverride}=await verifyRecording(app.e,obj,app.hashes);
   const {doc,rig,site}=take.receipt.frozen;
-  const sourceOverride=obj.source?await verifyTake(app.e,obj.source,app.hashes):null;
-  if(sourceOverride){
-    const f=sourceOverride.receipt.frozen;
-    if(f.rig!==rig||f.doc.targetY!==doc.startY||f.site.bank!==site.bank||f.site.kick!==site.kick||
-      ['postX','chuteY','splitY','acceleration','releaseMs','fps','durationMs'].some(k=>f.doc[k]!==doc[k]))
-      throw Error('The attached source belongs to a different layout or calibration.');
-  }
   await loadDoc(doc,rigs[rig],site,{take,sourceOverride});
   notify('Replayed and verified · '+take.receipt.id.slice(0,10));
 }
@@ -439,7 +436,7 @@ function setDemoUI(on){
 }
 function closeDemo(){
   if(!app.demo)return;
-  cancelAnimationFrame(anim);clearTimeout(app.demo.timer);app.demo=null;$('demoCaption').hidden=true;
+  cancelAnimationFrame(anim);app.demo=null;$('demoCaption').hidden=true;
   $('demo').innerHTML=icon('film')+'<span>Play demo</span>';$('demo').setAttribute('aria-label','Play demo');
   setDemoUI(false);$('editor').classList.remove('presenting');$('handle').disabled=false;lockUI(false);pause();render();
 }
@@ -622,7 +619,7 @@ function setupControls(){
     const dist=(ev.clientY-drag.start)/(.92050485345*drag.scale);
     const target=drag.base+Math.round(dist*(ev.shiftKey?.2:1)*4)/4;
     const mm=Math.min(Math.floor(app.hi*4)/4,Math.max(Math.ceil(app.lo*4)/4,target));
-    if(mm!==drag.base||drag.saved){if(mm!==app.d.targetY){setTarget(mm,!drag.saved);drag.saved=true}}
+    if((mm!==drag.base||drag.saved)&&mm!==app.d.targetY){setTarget(mm,!drag.saved);drag.saved=true}
   });
   handle.onlostpointercapture=()=>drag=null;
   handle.onkeydown=ev=>{

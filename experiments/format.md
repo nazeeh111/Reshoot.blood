@@ -41,3 +41,7 @@ node tools/reshoot.mjs verify build/run-B-73/record.take.json
 ```
 
 The same +1.75 mm edit requests +70 steps on A and −140 steps on B. Position, duration and scoring rule stay in the document. A new build can have a different outcome. Keep the demonstration's specific crossfall and launch perturbations in the accompanying receipt when replaying the exact synthetic scene. The simple CLI uses that example's site by default.
+
+## Branched recordings
+
+Selecting **Use as source** preserves the completed recording and sets its target as the next starting position. A studio take export can include a top-level `source` object containing the previous receipt and hash. Both the importer and `node tools/reshoot.mjs verify` replay both records and require matching geometry, profile, disturbance settings and source position. Only one generation is included. The simple experiment JSON always stays independent of the recording.

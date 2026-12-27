@@ -7,7 +7,7 @@ import {parseArgs} from 'node:util';
 import {rigs,validate,labels,Engine,shaHex,digest,canonical} from '../studio/core.mjs';
 import {minimum} from '../studio/minimum.mjs';
 import {showcase} from '../studio/apparatus.mjs';
-import {confirmEdit,searchEdit,verifyTake,capture,samplesCSV,modelLock} from '../studio/experiment.mjs';
+import {confirmEdit,searchEdit,verifyTake,verifyRecording,capture,samplesCSV,modelLock} from '../studio/experiment.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const usage=`Reshoot.blood 0.1.0   •   simulation
@@ -54,8 +54,8 @@ async function main(){
   if(command==='doctor'||command==='verify'){
     if(command==='verify'&&!file)throw Error('Supply a take file');
     const obj=json(command==='doctor'?join(example,'rerun.take.json'):file);
-    const {receipt,receiptHash}=await verifyTake(engine,obj,hashes);
-    print({verified:true,hashes,source:receipt.frozen.source,rig:receipt.frozen.rig,
+    const {take:{receipt,receiptHash},source}=await verifyRecording(engine,obj,hashes);
+    print({verified:true,hashes,priorTake:source?.receiptHash,source:receipt.frozen.source,rig:receipt.frozen.rig,
       lock:receipt.id,take:receiptHash,gate:labels[receipt.readout.gate],controllerComplete:receipt.control.ok});
     return;
   }
