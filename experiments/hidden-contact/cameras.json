@@ -1,0 +1,680 @@
+[
+  {
+    "values": {
+      "entry": 860.2947036197158,
+      "approach": -0.08110481865897823,
+      "contact": 0,
+      "gate": 1494.615136750083,
+      "y": 3.456812447880429,
+      "choice": 2,
+      "launch": 600,
+      "vx": 0,
+      "vy": 0,
+      "post": 35.6840775802725,
+      "hitX": 0,
+      "approachMs": 1086.9668002684218,
+      "hitY": 0,
+      "approachVy": 6.810498827668008,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0,
+      "stop": 1528.2982821761416
+    },
+    "readout": {
+      "y": -0.034,
+      "ms": 1087,
+      "vy": 6.475,
+      "arrival": 1495,
+      "exitY": 3.542,
+      "gate": 2,
+      "position": 35.709,
+      "release": 600
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 2,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 35.75,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 1780,
+        "realizedY": 35.75,
+        "slewMs": 40,
+        "settledMs": 170,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          1780,
+          35.75,
+          40,
+          170,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  },
+  {
+    "values": {
+      "entry": 860.2947036197158,
+      "approach": -0.08110481865897823,
+      "contact": 0,
+      "gate": 1494.615136750083,
+      "y": 3.456812447880429,
+      "choice": 2,
+      "launch": 600,
+      "vx": 0,
+      "vy": 0,
+      "post": 35.6840775802725,
+      "hitX": 0,
+      "approachMs": 1086.9668002684218,
+      "hitY": 0,
+      "approachVy": 6.810498827668008,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0,
+      "stop": 1528.2982821761416
+    },
+    "readout": {
+      "y": -0.034,
+      "ms": 1087,
+      "vy": 6.475,
+      "arrival": 1495,
+      "exitY": 3.542,
+      "gate": 2,
+      "position": 35.709,
+      "release": 600
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 2,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 35.75,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 1780,
+        "realizedY": 35.75,
+        "slewMs": 40,
+        "settledMs": 170,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          1780,
+          35.75,
+          40,
+          170,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  },
+  {
+    "values": {
+      "entry": 860.1838792451333,
+      "approach": -0.17262397156289255,
+      "contact": 1231.9225328797775,
+      "gate": 1496.6845296616111,
+      "y": -10.493518034193364,
+      "choice": 2,
+      "launch": 600,
+      "vx": 589.5897459632686,
+      "vy": -44.27354169836414,
+      "post": 26.253091473851743,
+      "hitX": 220.7630092864163,
+      "approachMs": 1086.759466848526,
+      "hitY": 0.9163563583793691,
+      "approachVy": 6.770017372603857,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0.9792528499499238,
+      "stop": 1530.5664411631883
+    },
+    "readout": {
+      "y": -0.132,
+      "ms": 1087,
+      "vy": 6.822,
+      "arrival": 1497,
+      "exitY": -10.513,
+      "gate": 2,
+      "position": 26.238,
+      "release": 600
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 2,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 26.25,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 2540,
+        "realizedY": 26.25,
+        "slewMs": 90,
+        "settledMs": 220,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          2540,
+          26.25,
+          90,
+          220,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  },
+  {
+    "values": {
+      "entry": 860.1838792451333,
+      "approach": -0.17262397156289255,
+      "contact": 1220.6692766151546,
+      "gate": 1531.3302100401816,
+      "y": -83.64861094847265,
+      "choice": 1,
+      "launch": 600,
+      "vx": 483.74071795768674,
+      "vy": -273.29926774070077,
+      "post": 26.253091473851743,
+      "hitX": 214.09989924491668,
+      "approachMs": 1086.759466848526,
+      "hitY": 0.8251359523791062,
+      "approachVy": 6.770017372603857,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0.8963806149825237,
+      "stop": 1567.822336437027
+    },
+    "readout": {
+      "y": -0.132,
+      "ms": 1087,
+      "vy": 6.822,
+      "arrival": 1531,
+      "exitY": -83.668,
+      "gate": 1,
+      "position": 26.238,
+      "release": 600
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 1,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 26.25,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 2540,
+        "realizedY": 26.25,
+        "slewMs": 90,
+        "settledMs": 220,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          2540,
+          26.25,
+          90,
+          220,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  },
+  {
+    "values": {
+      "entry": 861.340644171741,
+      "approach": 0.0824008314685567,
+      "contact": 0,
+      "gate": 1495.7730312929255,
+      "y": 3.773640209460995,
+      "choice": 2,
+      "launch": 601,
+      "vx": 0,
+      "vy": 0,
+      "post": 26.965979674901437,
+      "hitX": 0,
+      "approachMs": 1088.0527471713406,
+      "hitY": 0,
+      "approachVy": 7.123861436658989,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0,
+      "stop": 1529.4621216048126
+    },
+    "readout": {
+      "y": 0.141,
+      "ms": 1088,
+      "vy": 7.317,
+      "arrival": 1496,
+      "exitY": 3.73,
+      "gate": 2,
+      "position": 26.939,
+      "release": 601
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 2,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 27,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 2480,
+        "realizedY": 27,
+        "slewMs": 86,
+        "settledMs": 216,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          2480,
+          27,
+          86,
+          216,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  },
+  {
+    "values": {
+      "entry": 861.340644171741,
+      "approach": 0.0824008314685567,
+      "contact": 1224.3510441569626,
+      "gate": 1520.857373800209,
+      "y": -67.00799837637689,
+      "choice": 1,
+      "launch": 601,
+      "vx": 516.1306645322466,
+      "vy": -231.20039966707617,
+      "post": 26.965979674901437,
+      "hitX": 215.4557848123309,
+      "approachMs": 1088.0527471713406,
+      "hitY": 1.1492370612504796,
+      "approachVy": 7.123861436658989,
+      "wall": 0,
+      "wallX": 0,
+      "energy": 0.9229793056563748,
+      "stop": 1556.5297162739666
+    },
+    "readout": {
+      "y": 0.141,
+      "ms": 1088,
+      "vy": 7.317,
+      "arrival": 1521,
+      "exitY": -67.052,
+      "gate": 1,
+      "position": 26.939,
+      "release": 601
+    },
+    "control": {
+      "cmd": 32,
+      "phase": 7,
+      "choice": 1,
+      "fault": 0,
+      "events": [
+        {
+          "ms": 0,
+          "type": "record"
+        },
+        {
+          "ms": 40,
+          "type": "move"
+        },
+        {
+          "ms": 520,
+          "type": "flash"
+        },
+        {
+          "ms": 600,
+          "type": "release"
+        },
+        {
+          "ms": 820,
+          "type": "close"
+        },
+        {
+          "ms": 2280,
+          "type": "flash"
+        },
+        {
+          "ms": 2400,
+          "type": "stop"
+        }
+      ],
+      "ok": true
+    },
+    "frozen": {
+      "doc": {
+        "format": "reshoot/1",
+        "title": "Hidden contact",
+        "postX": 222,
+        "chuteY": -2,
+        "splitY": -26,
+        "acceleration": 931,
+        "startY": 35.75,
+        "targetY": 27,
+        "releaseMs": 600,
+        "durationMs": 2400,
+        "fps": 60,
+        "cursorUs": 1120000
+      },
+      "plan": {
+        "startSteps": 1780,
+        "targetSteps": 2480,
+        "realizedY": 27,
+        "slewMs": 86,
+        "settledMs": 216,
+        "flashMs": 520,
+        "releaseMs": 600,
+        "closeMs": 820,
+        "tailMs": 2280,
+        "stopMs": 2400,
+        "editFrame": 67,
+        "frames": 144,
+        "values": [
+          1780,
+          2480,
+          27,
+          86,
+          216,
+          520,
+          600,
+          820,
+          2280,
+          2400,
+          67,
+          144
+        ]
+      }
+    }
+  }
+]

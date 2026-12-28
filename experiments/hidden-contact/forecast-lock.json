@@ -1,0 +1,71 @@
+{
+  "id": "313fef24a1496346ff28d22be411c492ad8a599cd05abc133f0069a2153007a1",
+  "frozen": {
+    "format": "reshoot-twin/1",
+    "source": "simulation",
+    "index": 28,
+    "doc": {
+      "format": "reshoot/1",
+      "title": "Hidden contact",
+      "postX": 222,
+      "chuteY": -2,
+      "splitY": -26,
+      "acceleration": 931,
+      "startY": 35.75,
+      "targetY": 35.75,
+      "releaseMs": 600,
+      "durationMs": 2400,
+      "fps": 60,
+      "cursorUs": 1120000
+    },
+    "stamp": {
+      "study": "771886fe081de2987501859318426e127f31feab142a0d60e3c4522d8c878e51",
+      "model": "655de00ad1cc6e029ed84fed5b262662ed9eb5ee3bee7a01f8e171f674c19d38",
+      "engine": {
+        "engine": "a5d3bd1ac9a357f024fc383a204494f1c1a2f6f46f9690c70bc092ffca659327",
+        "reference": "2d694447fcafe6cc153465863665f4a770d913152a6e7183e939034211cbd037",
+        "laboratory": "105bfe0ff93a333551d230936fba9320f37e3e3969972a56dcd56941df4b71bb"
+      }
+    },
+    "probe": "e22fc99ca37a07ead0aff6ffb2a62eb67f0901400d27b48c748bee585f089ad2",
+    "target": 27,
+    "rep": 0,
+    "predicted": 2,
+    "original": [
+      [
+        0.00001088,
+        0.00001088,
+        0.99997824
+      ],
+      [
+        0.0008590504,
+        0.0008590504,
+        0.9982818992
+      ]
+    ],
+    "predictions": [
+      {
+        "p": 0.000788129,
+        "path": [
+          1.215,
+          1.4066,
+          1.5901,
+          1.7696,
+          1.8828,
+          1.8485
+        ]
+      },
+      {
+        "p": 0.976676127,
+        "path": [
+          -0.9523,
+          -13.318,
+          -24.4837,
+          -34.7412,
+          -44.2726,
+          -53.3979
+        ]
+      }
+    ]
+  }
+}

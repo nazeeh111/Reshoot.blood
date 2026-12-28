@@ -1,0 +1,374 @@
+{
+  "lock": "dae7e6551334cde9755cbfea5c2c0d45e60884a0595b08e13b471c80457c65d4",
+  "smoke": false,
+  "receipt": {
+    "file": "repeat.jsonl.gz",
+    "lines": 139460,
+    "head": "c13b34c8dcaaf275b4ae940237bd7316d2a946045b1af00ce10c328ebfefb7f5",
+    "rawSha256": "c3906d27abbcf34230165ef37aaa094511114d18ad4d8a53743868e70b2ee522"
+  },
+  "charged": 134400,
+  "unique": 66922,
+  "methods": {
+    "drift": {
+      "confirmed": 246,
+      "total": 15360,
+      "per1000": 16.0156,
+      "withReferencePer1000": 15.118,
+      "medianMM": 8.25,
+      "meanMM": 7.3902,
+      "attempted": 256,
+      "campaigns": [
+        25,
+        25,
+        26,
+        25,
+        24,
+        25,
+        24,
+        25,
+        24,
+        23
+      ],
+      "yieldDiff": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "permutationP": 1
+    },
+    "random": {
+      "confirmed": 120,
+      "total": 15360,
+      "per1000": 7.8125,
+      "withReferencePer1000": 7.3746,
+      "medianMM": 8.25,
+      "meanMM": 7.1375,
+      "attempted": 131,
+      "campaigns": [
+        12,
+        12,
+        14,
+        11,
+        10,
+        12,
+        9,
+        17,
+        11,
+        12
+      ],
+      "yieldDiff": 8.2031,
+      "ci95": [
+        7.3567708,
+        8.8541667
+      ],
+      "permutationP": 0.001953125,
+      "holmP": 0.005859375
+    },
+    "uncertainty": {
+      "confirmed": 219,
+      "total": 15360,
+      "per1000": 14.2578,
+      "withReferencePer1000": 13.4587,
+      "medianMM": 8.75,
+      "meanMM": 7.9909,
+      "attempted": 227,
+      "campaigns": [
+        24,
+        20,
+        23,
+        22,
+        22,
+        21,
+        21,
+        21,
+        22,
+        23
+      ],
+      "yieldDiff": 1.7578,
+      "ci95": [
+        1.171875,
+        2.34375
+      ],
+      "permutationP": 0.00390625,
+      "holmP": 0.005859375
+    },
+    "disagreement": {
+      "confirmed": 194,
+      "total": 15360,
+      "per1000": 12.6302,
+      "withReferencePer1000": 11.9223,
+      "medianMM": 8.5,
+      "meanMM": 7.8879,
+      "attempted": 204,
+      "campaigns": [
+        21,
+        19,
+        20,
+        19,
+        21,
+        17,
+        18,
+        19,
+        19,
+        21
+      ],
+      "yieldDiff": 3.3854,
+      "ci95": [
+        2.6692708,
+        4.0364583
+      ],
+      "permutationP": 0.001953125,
+      "holmP": 0.005859375
+    },
+    "nearest": {
+      "confirmed": 0,
+      "total": 15360,
+      "per1000": 0,
+      "withReferencePer1000": 0,
+      "medianMM": null,
+      "meanMM": null,
+      "attempted": 1,
+      "campaigns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "yieldDiff": 16.0156,
+      "ci95": [
+        15.6901042,
+        16.3411458
+      ],
+      "permutationP": 0.001953125
+    },
+    "pilot": {
+      "confirmed": 250,
+      "total": 15360,
+      "per1000": 16.276,
+      "withReferencePer1000": 15.3638,
+      "medianMM": 8.875,
+      "meanMM": 8.07,
+      "attempted": 256,
+      "campaigns": [
+        27,
+        25,
+        25,
+        25,
+        24,
+        25,
+        24,
+        25,
+        24,
+        26
+      ],
+      "yieldDiff": -0.2604,
+      "ci95": [
+        -0.78125,
+        0.1302083
+      ],
+      "permutationP": 0.5
+    },
+    "full": {
+      "confirmed": 227,
+      "total": 15360,
+      "per1000": 14.7786,
+      "withReferencePer1000": 13.9503,
+      "medianMM": 8.25,
+      "meanMM": 7.4207,
+      "attempted": 237,
+      "campaigns": [
+        23,
+        22,
+        24,
+        23,
+        23,
+        23,
+        21,
+        23,
+        23,
+        22
+      ],
+      "yieldDiff": 1.237,
+      "ci95": [
+        0.9765625,
+        1.5625
+      ],
+      "permutationP": 0.001953125
+    }
+  },
+  "generalization": {
+    "A": {
+      "frozen": {
+        "brier": 0.0959731,
+        "accuracy": 0.9026042,
+        "brierSaved": 0.0854751,
+        "ci95": [
+          0.069101,
+          0.1030495
+        ]
+      },
+      "drift": {
+        "brier": 0.010498,
+        "accuracy": 0.9873264,
+        "brierSaved": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "confirmedOnly": {
+        "brier": 0.0112542,
+        "accuracy": 0.9854167,
+        "brierSaved": 0.0007562,
+        "ci95": [
+          -0.0002225,
+          0.0018786
+        ]
+      },
+      "random": {
+        "brier": 0.0093706,
+        "accuracy": 0.9877604,
+        "brierSaved": -0.0011274,
+        "ci95": [
+          -0.0020922,
+          -0.0002883
+        ]
+      },
+      "uncertainty": {
+        "brier": 0.0118025,
+        "accuracy": 0.9840278,
+        "brierSaved": 0.0013045,
+        "ci95": [
+          -0.0001038,
+          0.0028275
+        ]
+      },
+      "disagreement": {
+        "brier": 0.0116445,
+        "accuracy": 0.9847222,
+        "brierSaved": 0.0011465,
+        "ci95": [
+          -0.0000932,
+          0.0025063
+        ]
+      },
+      "nearest": {
+        "brier": 0.0130697,
+        "accuracy": 0.9822049,
+        "brierSaved": 0.0025717,
+        "ci95": [
+          0.0001845,
+          0.0051576
+        ]
+      },
+      "pilot": {
+        "brier": 0.0112576,
+        "accuracy": 0.9853299,
+        "brierSaved": 0.0007596,
+        "ci95": [
+          -0.0003983,
+          0.0019078
+        ]
+      },
+      "full": {
+        "brier": 0.0114067,
+        "accuracy": 0.9858507,
+        "brierSaved": 0.0009087,
+        "ci95": [
+          0.0004961,
+          0.0014125
+        ]
+      }
+    },
+    "B": {
+      "frozen": {
+        "brier": 0.0820912,
+        "accuracy": 0.9166667,
+        "brierSaved": 0.0690235,
+        "ci95": [
+          0.0550783,
+          0.0839756
+        ]
+      },
+      "drift": {
+        "brier": 0.0130677,
+        "accuracy": 0.9827257,
+        "brierSaved": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "confirmedOnly": {
+        "brier": 0.0135305,
+        "accuracy": 0.9826389,
+        "brierSaved": 0.0004628,
+        "ci95": [
+          -0.0003576,
+          0.001347
+        ]
+      },
+      "random": {
+        "brier": 0.0126881,
+        "accuracy": 0.9833333,
+        "brierSaved": -0.0003796,
+        "ci95": [
+          -0.0012214,
+          0.0004646
+        ]
+      },
+      "uncertainty": {
+        "brier": 0.0144196,
+        "accuracy": 0.9807292,
+        "brierSaved": 0.001352,
+        "ci95": [
+          0.0002827,
+          0.0025683
+        ]
+      },
+      "disagreement": {
+        "brier": 0.0144874,
+        "accuracy": 0.9811632,
+        "brierSaved": 0.0014197,
+        "ci95": [
+          0.0004292,
+          0.0024622
+        ]
+      },
+      "nearest": {
+        "brier": 0.0154942,
+        "accuracy": 0.9799479,
+        "brierSaved": 0.0024265,
+        "ci95": [
+          0.0004464,
+          0.004651
+        ]
+      },
+      "pilot": {
+        "brier": 0.013807,
+        "accuracy": 0.9815972,
+        "brierSaved": 0.0007393,
+        "ci95": [
+          -0.00016,
+          0.0016808
+        ]
+      },
+      "full": {
+        "brier": 0.0139078,
+        "accuracy": 0.9813368,
+        "brierSaved": 0.0008401,
+        "ci95": [
+          0.0004453,
+          0.0013029
+        ]
+      }
+    }
+  }
+}
