@@ -16,6 +16,11 @@
     <span class="slash" aria-hidden="true">/</span>
     <h1><button id="file" aria-haspopup="dialog"><span id="title">Grazing contact</span><i data-icon="down"></i></button></h1>
     <div class="fill"></div>
+    <div id="labTools" class="controls" hidden>
+      <span class="sim">Simulated C2</span>
+      <button class="outline" data-action="import" title="Open a saved result" aria-label="Open saved record"><i data-icon="open"></i></button>
+      <button class="outline" data-action="view" data-value="editor"><i data-icon="edit"></i>Editor</button>
+    </div>
     <div class="history controls">
       <button id="undo" aria-label="Undo edit" title="Undo edit (⌘ Z)" disabled><i data-icon="undo"></i></button>
       <button id="redo" aria-label="Redo edit" title="Redo edit (⌘ ⇧ Z)" disabled><i data-icon="redo"></i></button>
@@ -27,6 +32,7 @@
   <div id="workspace">
     <nav id="rail" aria-label="Workspace">
       <button data-view="editor" aria-current="page" aria-label="Studio" title="Studio (1)"><i data-icon="edit"></i><span>Studio</span></button>
+      <button data-view="twins" aria-label="Twin lab" title="Twin lab (6)"><i data-icon="fork"></i><span>Lab</span></button>
       <button data-view="trials" aria-label="Takes" title="Takes (2)"><i data-icon="stack"></i><span>Takes</span></button>
       <button data-view="discover" aria-label="Search" title="Search for a failure (3)"><i data-icon="search"></i><span>Search</span></button>
       <button data-view="study" aria-label="Benchmark" title="Benchmark (4)"><i data-icon="chart"></i><span>Study</span></button>
@@ -44,6 +50,7 @@
             <button data-mode="split" aria-pressed="false"><i data-icon="split"></i>Split</button>
           </div>
           <div class="fill"></div>
+          <button class="plain" id="labEntry" title="Run a diagnostic edit on two matching worlds" aria-label="Open twin lab" data-action="view" data-value="twins"><i data-icon="fork"></i><span>Twin lab</span></button>
           <button class="plain" id="caseInfo" data-action="sheet" data-value="case" hidden></button>
           <button class="plain" id="demo" title="Play the recorded demonstration" aria-label="Play demo"><i data-icon="film"></i><span>Play demo</span></button>
           <div class="controls zoom">

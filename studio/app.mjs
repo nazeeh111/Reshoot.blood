@@ -1,3 +1,7 @@
+import {Laboratory} from './surface.mjs';
+import {twinState,installTwins} from './labview.mjs';
+import {replayTwin} from './twins.mjs';
+import {certify,verifyBound} from './certificate.mjs';
 import {caseBrowser,replayCase} from './catalog.mjs';
 import {minimum} from './minimum.mjs';
 import {icon,mountIcons} from './icons.mjs';
@@ -34,7 +38,9 @@ const assets={};
 const initialHash=location.hash;
 function syncLocation(){
   if(!app.ready||!['http:','https:'].includes(location.protocol))return;
-  const section=app.view==='study'?'#study':app.view==='editor'&&app.selectedCase?'#case='+app.selectedCase.id:'';
+  const pair=app.twin?.t.index;
+  const section=app.view==='twins'?(pair===28||pair===undefined?'#lab':'#twin='+(pair+1)):
+    app.view==='editor'?(app.selectedCase?'#case='+app.selectedCase.id:''):'#'+app.view;
   if(location.hash!==section)history.replaceState(null,'',location.pathname+location.search+section);
 }
 function toFile(take){
@@ -66,6 +72,7 @@ function undoState(){
 function lockUI(active){
   app.busy=active;
   for(const id of ['run','confirm','file','rigButton','demo','resetEdit','position','offset','minus','plus','handle'])$(id).disabled=active;
+  $('labEntry').disabled=active;$('labTools').inert=active;
   $('branch').disabled=active;$('rail').inert=active;$('page').inert=active;
   undoState();
 }
@@ -75,7 +82,7 @@ async function exclusive(work){
   try{await work()}finally{lockUI(false);inspector()}
 }
 function currentSnapshot(){
-  return {doc:{...app.d},audit:app.audit,selectedCase:app.selectedCase,rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
+  return {doc:{...app.d},bound:app.bound,audit:app.audit,selectedCase:app.selectedCase,rig:app.rig,site:app.site,source:app.source,take:app.take,repeat:app.repeat,search:app.search,us:app.us};
 }
 function remember(){
   app.past.push(currentSnapshot());if(app.past.length>48)app.past.shift();
@@ -85,7 +92,7 @@ function restore(from,to){
   if(!from.length||app.busy)return;
   pause();to.push(currentSnapshot());const v=from.pop();
   detachVideo();
-  Object.assign(app,{audit:v.audit,selectedCase:v.selectedCase,d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
+  Object.assign(app,{bound:v.bound,detailRow:null,audit:v.audit,selectedCase:v.selectedCase,d:v.doc,rig:v.rig,source:v.source,take:v.take,site:v.site,repeat:v.repeat,search:v.search,us:v.us});
   updateForecast();mode('overlay');navigate('editor');undoState();
 }
 function updateForecast(){
@@ -276,7 +283,16 @@ function navigate(view){
   if(!app.ready)return;
   pause();$('sheet').close();
   const prev=app.view;app.view=view;
-  each('[data-view]',b=>{if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  unmount();
+  const isTwin=view==='twins',pageOnly=['twins','bound','study','original'].includes(view);
+  $('mast').classList.toggle('lab-mast',pageOnly);
+  $('labTools').hidden=!pageOnly;
+  $('labTools').querySelector('.sim').textContent=isTwin?'Simulated C2':'Simulation';
+  $('page').classList.toggle('lab-screen',isTwin);
+  const home=view==='bound'?'discover':view==='original'?'study':view;
+  visibleText('title',pageOnly?({twins:'Twin lab',bound:'Repeatability',study:'Twin study',original:'Original study'})[view]:app.d.title);
+  document.querySelector('.skip').href=view==='editor'?'#editor':'#page';
+  each('[data-view]',b=>{if(b.dataset.view===home)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('editor').hidden=view!=='editor';$('page').hidden=view==='editor';
   if(prev!==view){
     $('page').scrollTop=0;
@@ -285,9 +301,55 @@ function navigate(view){
   }
   render();
 }
+let disposePage=null;
+function unmount(){
+  if(disposePage)disposePage();
+  disposePage=null;
+}
+function refresh(focusId){
+  syncLocation();pages();
+  if(focusId)requestAnimationFrame(()=>$(focusId)?.focus({preventScroll:true}));
+}
 function pages(){
+  unmount();
+  if(app.view==='twins'){
+    disposePage=installTwins($('page'),app,{assets,notify,say,safe,exclusive,refresh,reduced,
+      send:doc=>exclusive(async()=>{await loadDoc(doc,rigs.A,showcase);notify('Geometry copied to A. Its simulated surface is different.');})});
+    return;
+  }
   $('page').innerHTML=renderPage(app,htmlText,metrics);
   if(app.view==='setup')bindSettings();
+  if(app.view==='bound')$('boundBudget').onchange=ev=>app.boundBudget=Number(ev.target.value);
+}
+async function auditProbability(){
+  return exclusive(async()=>{
+    const progress=async({index,total,releases})=>{
+      const node=$('boundProgress');
+      if(node)node.textContent='Setting '+(index+1)+' of '+total+' · '+releases+' simulated releases';
+      await new Promise(resolve=>setTimeout(resolve,0));
+    };
+    app.bound=await certify(app.e,app.lab,{doc:app.d,site:app.site,namespace:randomInt(),hashes:app.labHashes,
+      budget:app.boundBudget??4800},app.history.persist,progress);
+    app.history.finish();app.detailRow=null;refresh();
+    const r=app.bound;
+    say('Audit finished after '+r.releases+' releases. '+(r.lower?'Lower endpoint '+r.lower+' millimeters. ':'No reliable edit found. ')+(r.upper?'Upper endpoint '+r.upper+' millimeters.':''));
+  });
+}
+function selectStudy(key,value){
+  app[key]=value;refresh();
+  const name=key==='cross'?'cross':key==='profile'?'dataset':'row';
+  document.querySelector('[data-action="'+name+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function routeLab(hash) {
+  if(hash==='#lab'||hash.startsWith('#twin=')){
+    const number=hash==='#lab'?29:Number(hash.slice(6));
+    const index=Number.isInteger(number)&&number>0&&number<=app.twins.count?number-1:28;
+    app.twin=twinState(app,index);navigate('twins');return true;
+  }
+  if(['#bound','#study','#original','#discover','#setup','#trials'].includes(hash)){
+    navigate(hash.slice(1));return true;
+  }
+  return false;
 }
 function detachVideo(){
   if(app.video){URL.revokeObjectURL(app.video.src);app.video.removeAttribute('src');app.video=null}
@@ -299,11 +361,11 @@ async function loadDoc(doc,rig=app.rig,site=app.site,{take=null,save=true,source
   const useReel=rig.id==='A'&&site.bank===showcase.bank&&site.kick===showcase.kick&&
     ['postX','startY','chuteY','splitY','acceleration','releaseMs','fps','durationMs'].every(k=>d[k]===app.reel.doc[k]);
   const source=sourceOverride??(useReel?app.sourceReel:await capture(app.e,sourceDoc,rig,site,
-    mix('source',rig.id,site.bank,site.kick,d.startY,d.chuteY,d.postX,d.acceleration),app.hashes,app.history.persist));
+    mix('source',rig.id,site.bank,site.kick,d.startY,d.chuteY,d.postX,d.acceleration),app.hashes,app.history.persist,true));
   if(!useReel&&!sourceOverride)app.history.finish();
   if(save&&app.ready)remember();
   detachVideo();
-  Object.assign(app,{d,rig,site,source,take,selectedCase,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,audit:null,search:null,repeat:null,revealed:true});
+  Object.assign(app,{d,rig,site,source,take,selectedCase,us:take?app.e.api.rs_pts(take.receipt.frozen.plan.frames-1,d.fps):doc.cursorUs,audit:null,search:null,repeat:null,revealed:true,bound:null,detailRow:null});
   updateForecast();mode('overlay');navigate('editor');panel('edit');
 }
 function bindSettings(){
@@ -324,7 +386,7 @@ function bindSettings(){
 async function acquireEdit(){
   return exclusive(async()=>{
     const d={...app.d};
-    const entry=await capture(app.e,d,app.rig,app.site,randomInt(),app.hashes,app.history.persist);
+    const entry=await capture(app.e,d,app.rig,app.site,randomInt(),app.hashes,app.history.persist,true);
     app.history.finish({...toFile(entry),source:toFile(app.source)});
     remember();app.selectedCase=null;app.take=entry;app.revealed=false;app.us=0;
     navigate('editor');mode('overlay');panel('edit');
@@ -338,13 +400,13 @@ async function acquireEdit(){
 async function confirm(){
   if(app.repeat)return openSheet('repeat');
   return exclusive(async()=>{
-    const task=confirmEdit(app.e,app.d,app.rig,app.site,'studio/'+randomInt(),app.hashes,app.history.persist);
+    const task=confirmEdit(app.e,app.d,app.rig,app.site,'studio/'+randomInt(),app.hashes,app.history.persist,undefined,true);
     app.repeat=await task;app.history.finish();openSheet('repeat');
   });
 }
 async function discover(){
   return exclusive(async()=>{
-    const result=await searchEdit(app.e,app.d,app.rig,app.site,'studio/'+randomInt(),app.hashes,app.history.persist);
+    const result=await searchEdit(app.e,app.d,app.rig,app.site,'studio/'+randomInt(),app.hashes,app.history.persist,true);
     app.history.finish();
     if(result.candidate!==undefined){
       remember();app.selectedCase=null;app.d={...app.d,targetY:result.candidate};app.take=null;app.repeat=null;updateForecast();
@@ -380,9 +442,18 @@ function useMinimum(){
 }
 async function importJSON(file){
   if(!file)return;
-  if(file.size>1000000)throw Error('Choose a Reshoot document under one megabyte');
+  if(file.size>8000000)throw Error('Choose a Reshoot document under eight megabytes');
   let obj;try{obj=JSON.parse(await file.text())}catch{throw Error('This file is not valid JSON')}
-  if(obj.receipt)return restoreTake(obj);
+  if(obj?.format==='reshoot-twin-record/1'){
+    const restored=await replayTwin(app.e,app.lab,app.twins,obj);
+    app.twin=twinState(app,restored.t.index,restored);
+    navigate('twins');notify('Both twins and prediction locks verified');return;
+  }
+  if(obj?.frozen?.format==='reshoot-bound/1'){
+    app.bound=await verifyBound(app.e,app.lab,obj,app.labHashes);
+    app.detailRow=null;navigate('bound');notify('Verified every randomized pair');return;
+  }
+  if(obj?.receipt)return restoreTake(obj);
   await loadDoc(obj);notify('Experiment loaded on '+app.rig.label);
 }
 async function branch(){
@@ -489,6 +560,17 @@ function dispatch(action,value){
   if(!app.ready||app.demo||app.busy)return;
   $('sheet').close();
   switch(action){
+    case 'certify':return auditProbability();
+    case 'row':return selectStudy('detailRow',+value);
+    case 'dataset':return selectStudy('profile',value);
+    case 'cross':return selectStudy('cross',value);
+    case 'frontier-json':return download('reshoot.research.json',app.frontier);
+    case 'bound-json':return download('reshoot.certificate.json',JSON.stringify(app.bound??app.exampleBound));
+    case 'bound-example':app.bound=null;app.detailRow=null;return refresh();
+    case 'apply-bound':{
+      const b=app.bound??app.exampleBound;
+      return exclusive(()=>loadDoc({...b.frozen.doc,targetY:b.frozen.candidates.find(c=>c.delta===b.accepted).target},app.rig,b.frozen.site));
+    }
     case 'minimum':return auditMinimum();
     case 'minimum-json':return download('reshoot.minimum.json',app.audit);
     case 'apply-minimum':return useMinimum();
@@ -645,7 +727,7 @@ function setupControls(){
     if(mod&&key==='z'){ev.preventDefault();(ev.shiftKey?mapping.redo:mapping.undo)();return}
     if(mod||ev.altKey)return;
     if(key==='?'){ev.preventDefault();openSheet('help');return}
-    if(/^[1-5]$/.test(key)){navigate(['editor','trials','discover','study','setup'][Number(key)-1]);return}
+    if(/^[1-6]$/.test(key)){navigate(['editor','trials','discover','study','setup','twins'][Number(key)-1]);return}
     if(key==='escape'){
       if(app.view!=='editor')navigate('editor');else if($('editor').classList.contains('focused'))focus();
       else if(app.zoom)magnify();
@@ -669,8 +751,16 @@ function setupControls(){
 }
 
 async function boot(){
-  const [wasm,reference,reel,study,weights,cases]=await Promise.all(['engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json'].map(bytes));
+  const [wasm,reference,reel,study,weights,cases,laboratory,catalog,second,example]=await Promise.all([
+    'engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
+    'lab.wasm','data/twins.json','data/frontier.json','data/grazing.json'].map(bytes));
   app.hashes={engine:await shaHex(wasm),reference:await shaHex(reference)};
+  app.labHashes={...app.hashes,laboratory:await shaHex(laboratory)};
+  app.lab=new Laboratory(laboratory);app.twins=parse(catalog);app.frontier=parse(second);app.exampleBound=parse(example);
+  if(app.frontier.study.lock!==app.twins.lock||app.frontier.study.weightsHash!==app.twins.modelHash||
+     app.exampleBound.receipt!==app.frontier.study.audit.example.receipt||
+     Object.entries(app.labHashes).some(([k,v])=>app.twins.hashes[k]!==v))
+    throw Error('Inconsistent study or module version');
   app.e=new Engine(wasm,parse(reference).table);app.reel=parse(reel);app.study=parse(study);app.weights=parse(weights);app.cases=parse(cases);
   if(app.cases.lockId!==app.study.lockId)throw Error('Study and case archive disagree');
   const images=['plate','post','ball','chute','pin'].map(async name=>{
@@ -693,7 +783,7 @@ async function boot(){
   if(initialHash.startsWith('#case=')){
     try{await exclusive(()=>loadCase(initialHash.slice(6)))}catch(err){report(err)}
   }
-  if(initialHash==='#study')navigate('study');
+  routeLab(initialHash);
   if(initialHash==='#demo'){
     if(reduced.matches)openSheet('evidence');else await demo();
   }
@@ -701,7 +791,7 @@ async function boot(){
     if(app.busy)return;
     const hash=location.hash;
     if(hash.startsWith('#case='))await exclusive(()=>loadCase(hash.slice(6)));
-    else if(hash==='#study')navigate('study');
+    else if(routeLab(hash))return;
     else if(hash==='#demo'){if(reduced.matches)openSheet('evidence');else await demo()}
     else if(hash==='#editor')navigate('editor');
   }));

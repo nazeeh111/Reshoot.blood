@@ -1,3 +1,4 @@
+import {correction,startBound,researchPage,boundPage} from './resultsview.mjs';
 import {icon} from './icons.mjs';
 import {rigs,labels,round,vector} from './core.mjs';
 import {policies} from './search.mjs';
@@ -31,6 +32,8 @@ const evidence=app=>{
 };
 
 const commands=[
+  ['view','fork','Open the twin lab','twins'],['view','pulse','Audit the minimum repeatable edit','bound'],
+  ['view','chart','Original benchmark and replication','original'],
   ['view','edit','Return to studio','editor'],['run','lock','Lock predictions and run'],['demo','film','Play demonstration'],
   ['view','search','Search for a failure','discover'],['view','stack','Open takes','trials'],['view','chart','View benchmark','study'],
   ['view','chip','Change rig or layout','setup'],['sheet','target','Read the example evidence','evidence'],
@@ -53,6 +56,7 @@ export function dialogContent(key,app,escape,metrics,events){
         option('catalog','list','Browse all failures')];
     }
     case 'file':return ['Experiments',
+      option('view','fork','Twin lab','Compare the hidden responses on two matching worlds','twins')+
       option('example','target','Grazing contact','Smallest passing edit on rig A · +1.25 mm','doc')+
       option('example','fork','Repeat on both rigs','Common passing edit · +1.75 mm','shared')+
       option('catalog','stack','Browse confirmed failures','Replay 250 pairs from the public benchmark')+
@@ -77,7 +81,7 @@ export function dialogContent(key,app,escape,metrics,events){
     case 'help':return ['Using Reshoot.blood',
       '<div class="stack"><p>Pause at a frame. Drag the red post up or down, or change the offset in 0.25 mm steps. The lines show where two models expect the edited marble to go.</p>'+
       '<p><strong>Lock &amp; run</strong> saves both forecasts before a new simulated take. Each edit resets the rig and moves the post before release. Test 20 pairs to check whether the change repeats.</p>'+
-      '<div class="keys">'+[['Space','Play or pause'],['←  →','Step a frame'],['Shift + ←  →','Step 10 frames'],['[  ]','Move the post'],['Z  /  F','Magnify or focus'],['R','Lock and run'],['M','Go to the edit'],['⌘ / Ctrl + K','Command menu'],['1 – 5','Change workspace'],['Esc','Close or stop demo']].map(([k,t])=>'<div class="row"><span>'+t+'</span><kbd>'+k+'</kbd></div>').join('')+'</div></div>'+
+      '<div class="keys">'+[['Space','Play or pause'],['←  →','Step a frame'],['Shift + ←  →','Step 10 frames'],['[  ]','Move the post'],['Z  /  F','Magnify or focus'],['R','Lock and run'],['M','Go to the edit'],['⌘ / Ctrl + K','Command menu'],['1 – 5','Change workspace'],['6','Twin lab'],['Esc','Close or stop demo']].map(([k,t])=>'<div class="row"><span>'+t+'</span><kbd>'+k+'</kbd></div>').join('')+'</div></div>'+
       option('demo','film','Play the demonstration')+option('sheet','list','View commands','','commands')+external('README.md','Documentation on GitHub')];
     case 'commandsPlan':return ['Compiled motion',
       '<p>'+rig.label+' · Simulation only. The edit is anchored to frame '+(p.editFrame+1)+'. The carriage moves before the new release.</p>'+
@@ -178,7 +182,7 @@ function searchPage(app,escape,metrics){
       action('search-json','Export search record','','outline','download')+'</div></div></section>';
   }
   return head('Failure search','Find a small move that changes the gate while both models expect it to hold.',
-    action('discover',result?'Search again':'Start search','','primary','search'))+block+
+    action('discover',result?'Search again':'Start search','','primary','search'))+startBound(app)+block+
     '<div class="columns block"><div class="stack"><h3>Drift bracket</h3>'+
     '<p>Record eight control shots. Estimate how far the incoming marble drifts before impact, then try edits that should still flip the gate across that variation.</p>'+
     '<p>The search narrows the first observed reversal and requires two additional screening flips. Confirmation uses 20 new randomized pairs. This is a local search, so a smaller edit may exist.</p>'+
@@ -198,9 +202,9 @@ function studyPage(app){
   const transfer=['frozen','drift','confirmedOnly','uncertainty','disagreement','random','pilot','full','nearest'];
   const title=k=>policies[k]??({frozen:'Frozen ensemble',confirmedOnly:'Confirmed sites only'})[k];
   const rigRow=k=>[title(k),...['A','B'].map(id=>q(r.generalization[id][k].brier))];
-  return head('Public benchmark','Simulated releases only · '+c.campaigns+' paired campaigns · '+c.transferLayouts+' unseen layouts',
+  return head('Original benchmark','Simulated releases only · '+c.campaigns+' paired campaigns · '+c.transferLayouts+' unseen layouts',
     '<div class="actions">'+action('catalog','Browse failures','','primary','stack')+action('metrics','Study JSON','','outline','download')+'</div>')+
-    big([['Trials per policy',fmt(best.total)],['Confirmed failures',best.confirmed],['Median move',best.medianMM.toFixed(2)+' mm']])+
+    correction(app)+big([['Trials per policy',fmt(best.total)],['Confirmed failures',best.confirmed],['Median move',best.medianMM.toFixed(2)+' mm']])+
     '<div class="columns block"><div><h3>Failures per 1,000 releases</h3><div class="bars">'+chart+'</div><p>Each layout can score once. The denominator includes control runs, unsuccessful probes, rejected sites and every confirmation shot.</p></div>'+
     '<div><h3>Equal-budget comparison</h3>'+table(['Policy','Flips','/1k','mm','Holm p'],all.map(methodRow))+
     '<p class="note">Median move in mm. Only the three planned comparisons have adjusted p-values. All methods use 912 common calibration releases in addition to acquisition.</p></div></div>'+
@@ -211,6 +215,8 @@ function studyPage(app){
     '<div class="block"><h3>Reproduce the study</h3><p>Use the public ledgers and the pinned Blood module to replay every release.</p><pre>node benchmark/verify.mjs benchmark/results --replay</pre><div class="actions">'+external('benchmark/PROTOCOL.md','Study protocol')+external('benchmark/results/summary.json','Raw results')+external('docs/research.md','Research notes')+'</div></div>';
 }
 export function renderPage(app,escape,metrics){
-  const render={setup:rigPage,trials:takesPage,discover:searchPage,study:studyPage}[app.view];
+  if(app.view==='study'&&app.frontier)return researchPage(app);
+  if(app.view==='bound')return boundPage(app);
+  const render={setup:rigPage,trials:takesPage,discover:searchPage,study:studyPage,original:studyPage}[app.view];
   return '<div class="inside">'+render(app,escape,metrics)+'</div>';
 }

@@ -1,6 +1,6 @@
 {
   "name": "reshoot-blood",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Simulate, edit, freeze and rerun portable marble experiments",
@@ -13,6 +13,12 @@
     "offline": "node tools/standalone.mjs",
     "audit": "node benchmark/verify.mjs benchmark/results",
     "replay": "node benchmark/verify.mjs benchmark/results --replay",
-    "build:engine": "sh tools/build.sh"
+    "build:engine": "sh tools/build.sh",
+    "build:lab": "sh tools/build-lab.sh",
+    "lab:catalog": "node tools/twin-data.mjs",
+    "lab:audit": "node frontier/verify.mjs frontier/results",
+    "lab:replay": "node frontier/verify.mjs frontier/results --replay",
+    "lab:replication": "node frontier/replication.mjs frontier/replication --verify",
+    "lab:challenge": "node tools/challenge.mjs --help"
   }
 }

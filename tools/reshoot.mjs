@@ -10,7 +10,7 @@ import {showcase} from '../studio/apparatus.mjs';
 import {confirmEdit,searchEdit,verifyTake,verifyRecording,capture,samplesCSV,modelLock} from '../studio/experiment.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const usage=`Reshoot.blood 0.1.0   •   simulation
+const usage=`Reshoot.blood 0.2.0   •   simulation
 Usage   node tools/reshoot.mjs COMMAND [FILE] [--rig A|B] [--out DIR] [--seed UINT32]
 
   doctor     Verify the installed Blood module and recorded take
@@ -85,7 +85,7 @@ async function main(){
     if(row.id!==check.id||await digest(check.frozen)!==row.id)throw Error('Prediction lock did not persist');
   };
   if(command==='run'){
-    const result=await capture(engine,doc,rig,showcase,seed,hashes,persist);
+    const result=await capture(engine,doc,rig,showcase,seed,hashes,persist,true);
     const {receipt,receiptHash}=result;
     save(join(out,'record.take.json'),{receipt,receiptHash});
     save(join(out,'samples.csv'),samplesCSV(engine,result));
@@ -101,8 +101,8 @@ async function main(){
       releases:result.releases,deltaMM:result.fresh?.delta,
       repeats:result.fresh?.trials.map(t=>[t.rig,t.forward]),confirmed:result.confirmed});
   }else{
-    const fn=command==='discover'?searchEdit:confirmEdit;
-    const result=await fn(engine,doc,rig,showcase,'cli/'+command+'/'+seed,hashes,persist);
+    const args=[engine,doc,rig,showcase,'cli/'+command+'/'+seed,hashes,persist];
+    const result=command==='discover'?await searchEdit(...args,true):await confirmEdit(...args,undefined,true);
     save(join(out,'result.json'),result);
     if(result.candidate!==undefined)save(join(out,'experiment.json'),{...doc,targetY:result.candidate});
     print({source:'simulation',out,seed,lock:result.id,releases:result.raw.length,
