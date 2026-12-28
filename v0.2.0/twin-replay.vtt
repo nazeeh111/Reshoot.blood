@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+Simulated layout 29. Eight controls match exactly.
+Neither marble hits the post.
+
+00:00:04.800 --> 00:00:07.600
+Move both posts to 26.25 millimeters.
+This is the one diagnostic action.
+
+00:00:07.600 --> 00:00:13.200
+The first marble continues to B.
+The second strikes the post and reaches A.
+
+00:00:13.200 --> 00:00:17.600
+Lock new predictions at 27 millimeters.
+Both original models still expect B.
+
+00:00:17.600 --> 00:00:22.400
+Colored points show the calibrated forecasts.
+White tracks show measured movement.
+
+00:00:22.400 --> 00:00:25.600
+The paths diverge. A new pair of releases
+uses the same disturbances on both twins.
+
+00:00:25.600 --> 00:00:30.000
+Twin 1 reached B. Twin 2 reached A.
+One probe revealed a hidden difference.

@@ -34,6 +34,7 @@ export function readerMarkup(entries,state){
     '<div class="controls">'+action('scan','Measure pixels','target','primary wide')+action('cancel','Stop','close')+'</div>'+
     '<div id="scanProgress" role="status" aria-live="polite"></div>'+
     '<div class="actions" id="pixelActions">'+action('json','Report','download')+action('csv','CSV','download')+action('draft','Edit setup','edit')+'</div></div></div>'+
+    '<div class="optical-to-study"><button data-action="transfer" data-value="#video-study" class="plain">'+icon('chart')+'How did this reader do on 96 videos?</button></div>'+
     '<details class="twin-proof"><summary>Calibration and limits</summary><div class="columns block">'+
     '<div><h3>What the reader knows</h3><p>One image of the stationary bearing supplies the template. The reader follows its appearance, measures the red post and looks for two white sync flashes. No simulator trajectory is an input.</p><p>The original check uses fixed light thresholds. Measure pixels times the brightness change and separately checks the color of the final signal. It compares both readers on exactly the same frames.</p>'+
     '<p>With the gate split supplied, it checks the measured crossing at X = 410 mm against the lit exit indicator. Weak, missing or inconsistent evidence stays unresolved.</p></div>'+
