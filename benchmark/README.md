@@ -1,5 +1,7 @@
 # Reading the benchmark
 
+**Randomness correction for version 0.1.** All original logs replay exactly. Distinct release keys still shared 275 of 1,869,644 internal random-number positions beyond the intended pairing. Twenty overlaps crossed acquisition and evaluation. This weakens the independence assumption. See the [overlap audit](../frontier/legacy-overlaps.json) and [replication design](../frontier/PLAN.md).
+
 The unit of discovery is one layout where a small edit **repeatedly changes which gate the marble reaches**. All releases are simulated. The two gates are outcomes. The two rigs are different simulated builds that can each produce either outcome.
 
 ## Why one wrong prediction is insufficient

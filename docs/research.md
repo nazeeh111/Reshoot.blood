@@ -1,5 +1,7 @@
 # Which apparently harmless edits expose a shared failure?
 
+**Randomness correction for version 0.1.** All original logs replay exactly. Distinct release keys still shared 275 of 1,869,644 internal random-number positions beyond the intended pairing. Twenty overlaps crossed acquisition and evaluation. This weakens the independence assumption. See the [overlap audit](../frontier/legacy-overlaps.json) and [replication design](../frontier/PLAN.md).
+
 A marble just grazes a cylindrical post. Two predictors expect a small motion of the post to preserve the exit. A sideways drift of only a few millimeters can remove the collision altogether. The prediction error is easy to localize, easy to measure and expensive to verify if every measurement needs another release.
 
 Reshoot studies this question in a **simulation**. It has no physical data and makes no performance claim about a named foundation model. The results concern its two small, deliberately interpretable forecasters, a specified family of layout perturbations and a separate numerical simulator. This document explains the design choices. The [analysis plan](../benchmark/PROTOCOL.md) and [code fingerprints](../benchmark/results/lock.json) were frozen before the held-out run.

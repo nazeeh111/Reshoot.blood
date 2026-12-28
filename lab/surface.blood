@@ -1,0 +1,181 @@
+namespace laboratory
+
+// Independent forward model for the twin experiment. Distances in mm,
+// times in seconds, +Y toward the lower rail. Accelerations are piecewise
+// constant. Integrate between events, not on the display or sensor clock.
+@derive(Copy)
+priv struct Arc {
+    x: f64
+    y: f64
+    u: f64
+    v: f64
+    ax: f64
+    ay: f64
+    t: f64
+}
+
+priv fn after(a: Arc, dt: f64) -> Arc {
+    Arc { x: a.x + dt * (a.u + 0.5 * a.ax * dt),
+        y: a.y + dt * (a.v + 0.5 * a.ay * dt),
+        u: a.u + dt * a.ax, v: a.v + dt * a.ay,
+        ax: a.ax, ay: a.ay, t: a.t + dt }
+}
+
+priv fn to_x(a: Arc, x: f64) -> f64 {
+    2.0 * (x - a.x) / (a.u + (a.u * a.u + 2.0 * a.ax * (x - a.x)).sqrt())
+}
+
+priv fn to_wall(a: Arc, sign: f64) -> f64 {
+    let gap = 95.0 - sign * a.y
+    let v = sign * a.v
+    let accel = sign * a.ay
+    let det = v * v + 2.0 * gap * accel
+    if det <= 0.0 || gap < 0.0000001 { return 10.0 }
+    let div = v + det.sqrt()
+    if div <= 0.0 { return 10.0 }
+    2.0 * gap / div
+}
+
+priv fn clearance(a: Arc, x: f64, y: f64, r: f64) -> f64 {
+    (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y) - r * r
+}
+
+// The squared gap is strictly convex through the post window on the
+// study's bounded approach. First locate its stationary point. A negative
+// minimum brackets the incoming root even if both endpoints are outside.
+priv fn collision(a: Arc, x: f64, y: f64, r: f64) -> f64 {
+    let begin = to_x(a, x - r)
+    let left = begin
+    let right = to_x(a, x + r)
+    for i in 0..35 {
+        let mid = (left + right) / 2.0
+        let m = after(a, mid)
+        if (m.x - x) * m.u + (m.y - y) * m.v < 0.0 { left = mid }
+        else { right = mid }
+    }
+    if clearance(after(a, right), x, y, r) >= 0.0 { return -1.0 }
+    left = begin
+    for i in 0..35 {
+        let mid = (left + right) / 2.0
+        if clearance(after(a, mid), x, y, r) > 0.0 { left = mid }
+        else { right = mid }
+    }
+    right
+}
+
+// p = [postX, chuteY, measuredPostY, splitY, acceleration, releaseMs,
+// launchYError, lateralSpeed, crossSlope, extraSlopeFrom156, effectiveR,
+// restitution, slidingFriction, railRestitution, rotationalSurfaceSpeed].
+// out = [entryMs, approachY, contactMs, arrivalMs, exitY, gate,
+// releaseMs, outgoingU, outgoingV, postY, hitX, approachMs, hitY,
+// approachV, railMs, railX, energyRatio, stopMs].
+// Optional XY trace samples each whole ms from 0 through 2400.
+@export("lab_flight")
+pub fn flight(p: [f64], mut out: [f64], mut trace: [f64]) -> i32 {
+    if p.len() != 15 || out.len() != 18 || (!trace.is_empty() && trace.len() != 4802) { return 1 }
+    for value in p { if !value.is_finite() { return 1 } }
+    if p[0] < 202.0 || p[0] > 256.0 || p[1].abs() > 10.0 || p[2].abs() > 58.5 ||
+        (p[2] - p[1]).abs() < 25.5 || p[3].abs() > 65.0 || p[4] < 740.0 || p[4] > 1080.0 ||
+        p[5] < 450.0 || p[5] > 680.0 || p[6].abs() > 0.5 || p[7].abs() > 2.0 ||
+        p[8].abs() > 16.0 || p[9].abs() > 8.0 || p[10] < 24.0 || p[10] > 28.0 ||
+        p[11] < 0.1 || p[11] > 0.95 || p[12] < 0.0 || p[12] > 0.25 ||
+        p[13] < 0.1 || p[13] > 0.8 || p[14].abs() > 50.0 { return 2 }
+    for j in 0u64..18 { out[j] = 0.0 }
+    let start = Arc { x: 32.0, y: p[1] + p[6], u: 0.0, v: p[7],
+        ax: p[4], ay: p[8], t: 0.0 }
+    let seen = after(start, to_x(start, 144.0))
+    let late = after(start, to_x(start, 156.0))
+    late.ay += p[9]
+    out[0] = p[5] + 1000.0 * to_x(start, 64.0)
+    out[1] = seen.y
+    out[6] = p[5]
+    out[9] = p[2]
+    out[11] = p[5] + 1000.0 * seen.t
+    out[13] = seen.v
+    let bounced = late
+    let dt = collision(late, p[0], p[2], p[10])
+    if dt >= 0.0 {
+        let b = after(late, dt)
+        let nx = (b.x - p[0]) / p[10]
+        let ny = (b.y - p[2]) / p[10]
+        let vn = b.u * nx + b.v * ny
+        if vn > 0.0 { return 3 }
+        let push = -(1.0 + p[11]) * vn
+        let slip = -ny * b.u + nx * b.v - p[14]
+        let drag = std.num.clamp(slip * (2.0 / 7.0), -p[12] * push, p[12] * push)
+        bounced = b
+        bounced.u += nx * push + ny * drag
+        bounced.v += ny * push - nx * drag
+        if bounced.u <= 0.0 { return 4 }
+        out[2] = p[5] + b.t * 1000.0
+        out[7] = bounced.u
+        out[8] = bounced.v
+        out[10] = b.x
+        out[12] = b.y
+        out[16] = (bounced.u * bounced.u + bounced.v * bounced.v) / (b.u * b.u + b.v * b.v)
+    }
+    let tail = bounced
+    let wall = std.num.min(to_wall(bounced, -1.0), to_wall(bounced, 1.0))
+    if wall < to_x(bounced, 439.0) {
+        tail = after(bounced, wall)
+        tail.v *= -p[13]
+        out[14] = p[5] + tail.t * 1000.0
+        out[15] = tail.x
+    }
+    let scoring = if tail.x > 410.0 { bounced } else { tail }
+    let gate = after(scoring, to_x(scoring, 410.0))
+    let finish = tail.t + to_x(tail, 439.0)
+    // The declared domain permits one impact and at most one rail.
+    // Reject a trajectory which would violate the rail assumption.
+    let end = after(tail, finish - tail.t)
+    if end.y.abs() > 95.000001 || gate.y.abs() > 95.000001 { return 5 }
+    out[3] = p[5] + 1000.0 * gate.t
+    out[4] = gate.y
+    if out[3] <= 2400.0 { out[5] = if gate.y < p[3] { 1.0 } else { 2.0 } }
+    out[17] = p[5] + 1000.0 * finish
+    if trace.is_empty() { return 0 }
+    for j in 0u64..=2400 {
+        let t = std.num.clamp((j.to_f64() - p[5]) * 0.001, 0.0, finish)
+        let segment = if t >= tail.t { tail } else if t >= bounced.t { bounced }
+            else if t >= late.t { late } else { start }
+        let here = after(segment, t - segment.t)
+        trace[2 * j] = here.x
+        trace[2 * j + 1] = here.y
+    }
+    0
+}
+
+test "free run and a switch after the measurement" {
+    let p = [230.0f64, 0.0, 36.0, -30.0, 900.0, 600.0, 0.0, 0.0, 0.0, 0.0, 26.0, 0.6, 0.06, 0.5, 0.0]
+    let out = Vec.filled(18, 0.0f64)
+    let trace = Vec.filled(4802, 0.0f64)
+    assert flight(p, mut out, mut trace) == 0
+    assert (out[3] - (600.0 + 1000.0 * (756.0f64 / 900.0).sqrt())).abs() < 0.000001
+    assert out[1] == 0.0 && out[4] == 0.0 && out[5] == 2.0
+    p[9] = 6.0
+    assert flight(p, mut out, mut trace) == 0
+    assert out[1] == 0.0 && out[4] > 0.0 && out[2] == 0.0
+}
+
+test "short grazing event, first root, conserved mirror and bounded energy" {
+    let p = [234.0f64, 0.0, 25.99999999, -21.0, 875.0, 600.0, 0.0, 0.0, 0.0, 0.0, 26.0, 0.7, 0.07, 0.5, 0.0]
+    let out = Vec.filled(18, 0.0f64)
+    let trace = Vec.filled(0, 0.0f64)
+    assert flight(p, mut out, mut trace) == 0 && out[2] > 0.0 && out[10] < p[0]
+    p[2] = 27.0
+    p[8] = 13.0
+    assert flight(p, mut out, mut trace) == 0
+    assert out[2] > out[11] && out[16] < 1.0
+    let y = out[4]
+    p[2] = -27.0
+    p[8] = -13.0
+    p[3] = 21.0
+    assert flight(p, mut out, mut trace) == 0 && (out[4] + y).abs() < 0.0000001
+}
+
+test "reject inputs outside the independent solver envelope" {
+    let p = [200.0f64, 0.0, 36.0, -30.0, 900.0, 600.0, 0.0, 0.0, 0.0, 0.0, 26.0, 0.6, 0.06, 0.5, 0.0]
+    let out = Vec.filled(18, 0.0f64)
+    let trace = Vec.filled(0, 0.0f64)
+    assert flight(p, mut out, mut trace) == 2
+}

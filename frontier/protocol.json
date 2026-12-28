@@ -1,0 +1,21 @@
+{
+  "format": "twin-study/1",
+  "source": "simulation",
+  "policies": ["contrast", "binary", "median", "random", "uncertainty", "disagreement", "drift", "repeat"],
+  "development": [0, 1, 2],
+  "trainDomain": 9,
+  "testDomain": 13,
+  "externalDomain": 14,
+  "trainLayouts": 256,
+  "testLayouts": 240,
+  "blocks": 16,
+  "controls": 8,
+  "confirmationPairs": 24,
+  "requiredForward": 23,
+  "supportShots": 3,
+  "testReplicates": 3,
+  "certificateCases": 48,
+  "caseNamespace": 4103,
+  "exampleNamespace": 4250,
+  "auditBudget": 4800
+}

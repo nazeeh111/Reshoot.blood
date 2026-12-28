@@ -1,0 +1,707 @@
+{
+  "unique": 66773,
+  "values": 1869644,
+  "distinct": 1869369,
+  "duplicates": 275,
+  "pairs": 41,
+  "trainTestPairs": 20,
+  "overlaps": [
+    {
+      "a": {
+        "key": 1309283636,
+        "role": "confirm",
+        "where": "drift/6-15"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3618730409,
+        "role": "confirm",
+        "where": "drift/6-77"
+      },
+      "second": "dynamics",
+      "otherStart": 11,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 1455751693,
+        "role": "control",
+        "where": "drift/9-50"
+      },
+      "first": "dynamics",
+      "start": 13,
+      "b": {
+        "key": 3791270782,
+        "role": "probe",
+        "where": "random/1-16"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 7
+    },
+    {
+      "a": {
+        "key": 610372191,
+        "role": "confirm",
+        "where": "drift/2-7"
+      },
+      "first": "dynamics",
+      "start": 1,
+      "b": {
+        "key": 2881892199,
+        "role": "probe",
+        "where": "random/6-120"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 4130194208,
+        "role": "probe",
+        "where": "random/5-68"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3117008301,
+        "role": "control",
+        "where": "random/8-118"
+      },
+      "second": "dynamics",
+      "otherStart": 18,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 2290341271,
+        "role": "probe",
+        "where": "drift/0-24"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 1434888008,
+        "role": "probe",
+        "where": "uncertainty/7-23"
+      },
+      "second": "dynamics",
+      "otherStart": 4,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 3559577684,
+        "role": "confirm",
+        "where": "drift/9-30"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 1521431523,
+        "role": "probe",
+        "where": "uncertainty/8-61"
+      },
+      "second": "dynamics",
+      "otherStart": 15,
+      "count": 5
+    },
+    {
+      "a": {
+        "key": 4014719219,
+        "role": "confirm",
+        "where": "disagreement/4-34"
+      },
+      "first": "camera",
+      "start": 1,
+      "b": {
+        "key": 547167168,
+        "role": "confirm",
+        "where": "disagreement/7-81"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 7
+    },
+    {
+      "a": {
+        "key": 2231645487,
+        "role": "confirm",
+        "where": "drift/3-12"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3515924810,
+        "role": "confirm",
+        "where": "disagreement/9-50"
+      },
+      "second": "camera",
+      "otherStart": 6,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 851619722,
+        "role": "confirm",
+        "where": "random/6-103"
+      },
+      "first": "dynamics",
+      "start": 19,
+      "b": {
+        "key": 136992730,
+        "role": "control",
+        "where": "nearest/3-168"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 1
+    },
+    {
+      "a": {
+        "key": 1329688686,
+        "role": "confirm",
+        "where": "random/1-100"
+      },
+      "first": "dynamics",
+      "start": 3,
+      "b": {
+        "key": 2529418829,
+        "role": "probe",
+        "where": "nearest/4-95"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 17
+    },
+    {
+      "a": {
+        "key": 3029173185,
+        "role": "probe",
+        "where": "nearest/3-9"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 311613376,
+        "role": "probe",
+        "where": "nearest/6-142"
+      },
+      "second": "camera",
+      "otherStart": 2,
+      "count": 6
+    },
+    {
+      "a": {
+        "key": 3896037039,
+        "role": "confirm",
+        "where": "drift/0-16"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3616810885,
+        "role": "control",
+        "where": "nearest/7-104"
+      },
+      "second": "dynamics",
+      "otherStart": 12,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 2927671300,
+        "role": "probe",
+        "where": "nearest/4-18"
+      },
+      "first": "dynamics",
+      "start": 18,
+      "b": {
+        "key": 1536117566,
+        "role": "control",
+        "where": "nearest/8-132"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 2228755056,
+        "role": "confirm",
+        "where": "drift/1-38"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 1069849160,
+        "role": "probe",
+        "where": "nearest/9-150"
+      },
+      "second": "camera",
+      "otherStart": 4,
+      "count": 4
+    },
+    {
+      "a": {
+        "key": 702023380,
+        "role": "probe",
+        "where": "nearest/7-23"
+      },
+      "first": "dynamics",
+      "start": 3,
+      "b": {
+        "key": 2321327365,
+        "role": "test-edit",
+        "where": "A/0-56"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 3012042783,
+        "role": "probe",
+        "where": "disagreement/7-70"
+      },
+      "first": "camera",
+      "start": 2,
+      "b": {
+        "key": 1651273094,
+        "role": "test-edit",
+        "where": "A/0-57"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 6
+    },
+    {
+      "a": {
+        "key": 1417438688,
+        "role": "confirm",
+        "where": "drift/5-20"
+      },
+      "first": "dynamics",
+      "start": 6,
+      "b": {
+        "key": 3816898974,
+        "role": "test-edit",
+        "where": "A/0-151"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 14
+    },
+    {
+      "a": {
+        "key": 2683662960,
+        "role": "control",
+        "where": "random/7-37"
+      },
+      "first": "dynamics",
+      "start": 6,
+      "b": {
+        "key": 2890465272,
+        "role": "test-edit",
+        "where": "A/0-159"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 2614083072,
+        "role": "probe",
+        "where": "uncertainty/5-13"
+      },
+      "first": "dynamics",
+      "start": 0,
+      "b": {
+        "key": 2678024269,
+        "role": "test-edit",
+        "where": "A/0-239"
+      },
+      "second": "dynamics",
+      "otherStart": 7,
+      "count": 13
+    },
+    {
+      "a": {
+        "key": 3609926353,
+        "role": "control",
+        "where": "drift/4-6"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 1216648639,
+        "role": "test-edit",
+        "where": "A/0-250"
+      },
+      "second": "dynamics",
+      "otherStart": 14,
+      "count": 6
+    },
+    {
+      "a": {
+        "key": 4247578899,
+        "role": "confirm",
+        "where": "drift/7-42"
+      },
+      "first": "dynamics",
+      "start": 17,
+      "b": {
+        "key": 7818335,
+        "role": "test-edit",
+        "where": "A/0-260"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 3
+    },
+    {
+      "a": {
+        "key": 3377126267,
+        "role": "confirm",
+        "where": "random/3-88"
+      },
+      "first": "camera",
+      "start": 2,
+      "b": {
+        "key": 2833193069,
+        "role": "test-control",
+        "where": "A/0-301"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 6
+    },
+    {
+      "a": {
+        "key": 3836047797,
+        "role": "test-edit",
+        "where": "A/0-137"
+      },
+      "first": "dynamics",
+      "start": 12,
+      "b": {
+        "key": 4190172811,
+        "role": "test-edit",
+        "where": "A/0-302"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 2548157522,
+        "role": "test-edit",
+        "where": "A/0-260"
+      },
+      "first": "camera",
+      "start": 4,
+      "b": {
+        "key": 3631084026,
+        "role": "test-edit",
+        "where": "A/0-304"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 4
+    },
+    {
+      "a": {
+        "key": 4187511581,
+        "role": "control",
+        "where": "drift/6-77"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3523892252,
+        "role": "test-edit",
+        "where": "B/0-24"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 2623051801,
+        "role": "confirm",
+        "where": "drift/1-66"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 2168215603,
+        "role": "test-edit",
+        "where": "B/0-38"
+      },
+      "second": "camera",
+      "otherStart": 6,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 1271187585,
+        "role": "test-edit",
+        "where": "A/0-143"
+      },
+      "first": "dynamics",
+      "start": 6,
+      "b": {
+        "key": 3107775727,
+        "role": "test-edit",
+        "where": "B/0-71"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 1108817460,
+        "role": "test-edit",
+        "where": "A/0-205"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 4072665647,
+        "role": "test-control",
+        "where": "B/0-109"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 2002807099,
+        "role": "control",
+        "where": "drift/0-19"
+      },
+      "first": "dynamics",
+      "start": 18,
+      "b": {
+        "key": 611253365,
+        "role": "test-edit",
+        "where": "B/0-139"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 1117639974,
+        "role": "confirm",
+        "where": "random/7-2"
+      },
+      "first": "camera",
+      "start": 3,
+      "b": {
+        "key": 540279514,
+        "role": "test-edit",
+        "where": "B/0-142"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 5
+    },
+    {
+      "a": {
+        "key": 4005279645,
+        "role": "confirm",
+        "where": "random/8-91"
+      },
+      "first": "dynamics",
+      "start": 14,
+      "b": {
+        "key": 3953231789,
+        "role": "test-control",
+        "where": "B/0-150"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 6
+    },
+    {
+      "a": {
+        "key": 4110627490,
+        "role": "confirm",
+        "where": "drift/7-8"
+      },
+      "first": "dynamics",
+      "start": 11,
+      "b": {
+        "key": 1585404449,
+        "role": "test-edit",
+        "where": "B/0-162"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 193009528,
+        "role": "screen",
+        "where": "uncertainty/1-23"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 2720136632,
+        "role": "test-control",
+        "where": "B/0-173"
+      },
+      "second": "dynamics",
+      "otherStart": 16,
+      "count": 4
+    },
+    {
+      "a": {
+        "key": 3041503012,
+        "role": "probe",
+        "where": "nearest/3-101"
+      },
+      "first": "dynamics",
+      "start": 7,
+      "b": {
+        "key": 3569909289,
+        "role": "test-edit",
+        "where": "B/0-188"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 1511493759,
+        "role": "test-edit",
+        "where": "A/0-7"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 720834360,
+        "role": "test-control",
+        "where": "B/0-190"
+      },
+      "second": "dynamics",
+      "otherStart": 18,
+      "count": 2
+    },
+    {
+      "a": {
+        "key": 194301586,
+        "role": "probe",
+        "where": "random/2-29"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 737611979,
+        "role": "test-control",
+        "where": "B/0-190"
+      },
+      "second": "dynamics",
+      "otherStart": 15,
+      "count": 5
+    },
+    {
+      "a": {
+        "key": 2094176201,
+        "role": "test-edit",
+        "where": "B/0-46"
+      },
+      "first": "dynamics",
+      "start": 6,
+      "b": {
+        "key": 876071434,
+        "role": "test-edit",
+        "where": "B/0-197"
+      },
+      "second": "camera",
+      "otherStart": 0,
+      "count": 8
+    },
+    {
+      "a": {
+        "key": 1044355576,
+        "role": "probe",
+        "where": "nearest/8-124"
+      },
+      "first": "dynamics",
+      "start": 7,
+      "b": {
+        "key": 980414379,
+        "role": "test-edit",
+        "where": "B/0-208"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 13
+    },
+    {
+      "a": {
+        "key": 2531540032,
+        "role": "confirm",
+        "where": "drift/4-25"
+      },
+      "first": "dynamics",
+      "start": 1,
+      "b": {
+        "key": 68138549,
+        "role": "test-edit",
+        "where": "B/0-208"
+      },
+      "second": "dynamics",
+      "otherStart": 0,
+      "count": 19
+    },
+    {
+      "a": {
+        "key": 4244708627,
+        "role": "confirm",
+        "where": "drift/3-72"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 2171102316,
+        "role": "test-edit",
+        "where": "B/0-221"
+      },
+      "second": "dynamics",
+      "otherStart": 15,
+      "count": 5
+    },
+    {
+      "a": {
+        "key": 3985207388,
+        "role": "test-edit",
+        "where": "A/0-16"
+      },
+      "first": "camera",
+      "start": 0,
+      "b": {
+        "key": 3057910368,
+        "role": "test-edit",
+        "where": "B/0-276"
+      },
+      "second": "camera",
+      "otherStart": 5,
+      "count": 3
+    }
+  ]
+}

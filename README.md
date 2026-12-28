@@ -2,6 +2,8 @@
 
 Pause a marble run, drag the red deflector and rerun the experiment. Two models commit to an outcome before each release. You can step through the result frame by frame, change rigs and test the same edit against fresh randomized controls.
 
+**Randomness correction for version 0.1.** All original logs replay exactly. Distinct release keys still shared 275 of 1,869,644 internal random-number positions beyond the intended pairing. Twenty overlaps crossed acquisition and evaluation. This weakens the independence assumption. See the [overlap audit](frontier/legacy-overlaps.json) and [replication design](frontier/PLAN.md).
+
 **Simulation edition.** The studio runs two virtual rigs. All recordings and measurements are synthetic. The hardware plans have not been physically tested.
 
 [**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Download the offline studio](https://nazeeh111.github.io/Reshoot.blood/v0.1.0/) · [Play the guided example](https://nazeeh111.github.io/Reshoot.blood/#demo) · [Browse the benchmark](https://nazeeh111.github.io/Reshoot.blood/#study) · [Build the rig](hardware/README.md)
