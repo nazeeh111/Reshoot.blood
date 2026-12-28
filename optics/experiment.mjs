@@ -37,7 +37,7 @@ function acquire(index,sleeve,phase,y,j){
 export function menus(){
   // Reserve a fresh geometry for every new layout. Previous training and
   // evaluation share no scene or release address with domain seven.
-  const expected='655de00ad1cc6e029ed84fed5b262662ed9eb5ee7a01f8e171f674c19d38';
+  const expected='655de00ad1cc6e029ed84fed5b262662ed9eb5ee3bee7a01f8e171f674c19d38';
   assert.equal(readJSON('frontier/results/summary.json').weightsHash,expected);
   assert.equal(sha(readFileSync('frontier/results/models.json')),expected);
   const seen=new Set();
