@@ -25,8 +25,8 @@ def archive(path, members, stamp, prefix):
         assert set(check.namelist())=={prefix+"/"+k for k in members}
 
 def main():
-    if git("status","--porcelain","--untracked-files=no"):
-        raise SystemExit("Commit or set aside changes to tracked files before packaging.")
+    if git("status","--porcelain"):
+        raise SystemExit("Commit or set aside all project changes before packaging.")
     version=json.loads((ROOT/"package.json").read_text())["version"]
     folder=ROOT/"build"/("v"+version)
     if len(sys.argv)>1:
@@ -48,16 +48,20 @@ def main():
                 "tests/runtime.test.mjs","experiments/grazing-contact/experiment.json"]
     hardware={k:v for k,v in files.items() if k.startswith(("hardware/","src/")) or k in essentials}
     archive(folder/("Reshoot-M1-"+version+".zip"),hardware,stamp,"Reshoot-M1")
-    for ext in ("mp4","vtt"):
-        name="continuous-replay."+ext
-        shutil.copyfile(ROOT/"experiments/grazing-contact"/name,folder/name)
+    for source,title in (("grazing-contact","continuous-replay"),("hidden-contact","twin-replay")):
+        for ext in ("mp4","vtt"):
+            name=title+"."+ext
+            shutil.copyfile(ROOT/"experiments"/source/name,folder/name)
+    if len(list(folder.iterdir()))!=7:
+        raise ValueError("Expected seven downloadable files")
     manifest="".join(sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(folder.iterdir()))
     (folder/"SHA256SUMS.txt").write_text(manifest)
     # The downloads page lives in a versioned folder directly under the studio.
     page=(ROOT/"tools/downloads.html").read_text().replace("@version@",version)
     assets={"studio":html.name,"project":"Reshoot.blood-"+version+".zip",
             "rig":"Reshoot-M1-"+version+".zip","video":"continuous-replay.mp4",
-            "captions":"continuous-replay.vtt","sums":"SHA256SUMS.txt"}
+            "captions":"continuous-replay.vtt","twin":"twin-replay.mp4",
+            "transcript":"twin-replay.vtt","sums":"SHA256SUMS.txt"}
     for key,name in assets.items():
         size=(folder/name).stat().st_size
         amount=(f"{size/1e6:.1f} MB" if size>=1e6 else
@@ -65,8 +69,15 @@ def main():
         page=page.replace("@"+key+"@",amount)
         if f'href="{name}"' not in page:
             raise ValueError("Missing download link for "+name)
+    if any("@"+name+"@" in page for name in ("version",*assets)):
+        raise ValueError("Unresolved template field")
     (folder/"index.html").write_text(page)
-    shutil.copyfile(ROOT/"docs/replay.png",folder/"replay.png")
+    for image in ["replay.png","twins.png"]:
+        shutil.copyfile(ROOT/"docs"/image,folder/image)
+    for line in manifest.splitlines():
+        fingerprint,name=line.split("  ",1)
+        if sha256((folder/name).read_bytes()).hexdigest()!=fingerprint:
+            raise ValueError("Packaged file changed "+name)
     print("Source",git("rev-parse","HEAD"))
     print(manifest,end="")
 

@@ -1,25 +1,41 @@
-# Release checks
+# What was verified
 
-The simulation edition was checked on Apple Silicon with Node 24.14.0 and Blood 0.0.25. Its executable and study are reproducible without a camera. There has been no physical build, motor test, second laboratory or validation of a foundation model.
+The released measurements come from simulation. There has been no fabrication, motor test, real camera experiment, independent laboratory replication or validation of a foundation model.
 
-| Check | Observation |
+## Simulation and build
+
+The reference environment was Apple Silicon, Node.js 24.14.0 and Blood 0.0.25 with wasm-ld. The studio itself has no npm dependencies. See the [command guide](development.md) for reproduction.
+
+| Check | Evidence |
 | --- | --- |
-| Fresh GitHub clone | Doctor, discovery, confirmation, hardware replay, standalone build and ledger audit completed |
-| Clean compiler cache | All 9 Blood tests executed. Type check and lint passed. Rebuilt WebAssembly matched the published SHA-256 |
-| Entire study replay | Regenerated 107,520 charged acquisition releases and 26,880 evaluation releases, including predictions, fitted weights, orders and measured outcomes |
-| Camera decoding | Both source and rerun have 144 frames at 60 fps. Exit indicators first appear 3 ms and 2 ms after their sensor edges respectively |
-| Continuous demonstration | Decoded 780 frames at 30 fps. Compared 13 frames to generated scene samples. [Caption track](../experiments/grazing-contact/continuous-replay.vtt) |
-| Case archive | 250 confirmed layouts. Reconstructed a verified matched pair for each against 500 individual sensor records |
-| Electronics boundary | Simulated input log. Confirmed one release and delayed pin return. Faults include unsafe feedback, unverified home, contradictory beams, stale sampling and missed position |
-| Comparators | Random, uncertainty, disagreement, smallest-first and the two pilot ablations all share the same cost limit |
-| Interface | Inspected the public editor at 390, 768, 1280 and 1440 pixels. Exercised the decoded source, frame seeking, dragging and undo, rig switching, locks, randomized repeats, case browsing, branching, JSON export and reimport |
+| Three clean Blood builds | 9 engine, 4 laboratory and 2 optical tests executed. Check and lint passed for each. The rebuilt WebAssembly binaries matched byte for byte. Each package had a fresh database. |
+| First benchmark | Regenerated 107,520 acquisition and 26,880 evaluation releases with every prediction, fitted weight, sample and randomized order. The [legacy overlap audit](../frontier/legacy-overlaps.json) describes the independence issue. |
+| Corrected replication | Replayed 134,400 charged releases after assigning separate generator positions. The full [results](../frontier/replication/summary.json) retain both stronger and weaker comparators. |
+| Learning and transfer | Replayed 245,760 training and 37,440 held-out releases, 48 paired probability audits and the example certificate. [Study](../frontier/README.md) |
+| Challenge | The reference JSON submission reproduced 0.018477 Brier loss and 97.50% accuracy on the 240 public layouts at a cost of 21,600. [Exchange](../frontier/CHALLENGE.md) |
+| Diagnostic comparison | Verified the full forecast commitment, 2,400 simulated releases and all 100 randomized blocks. Recounted the joint event directly from the records. [Selected setup](../experiments/probe-choice/README.md) |
+| Case browser | 250 historical layouts. Reconstructed a source and an edited take for each from the 500 corresponding sensor records. |
+| Controller | Replayed one release and delayed pin return from the simulated log. Tests cover unsafe feedback, unknown home, contradictory beams, stale sampling and missed position. |
 
-The [research protocol](../benchmark/PROTOCOL.md) remains the authority on sampling, eligible sites and inference. [The score discussion](research.md) explains why counting failures and improving a model are separate outcomes. The software verification can be repeated from [the command guide](development.md).
+The recorded probability audit bounds the minimum conditional on accepted inputs and the sampling assumptions. A passing screen is a selection rule. Repeating it until a favorable result appears invalidates the stated interpretation.
 
-## Interface decisions
+## Camera and recordings
 
-A dark, precision-oriented editing surface keeps attention on the machined plate, the post and the trajectory split. Public Sans carries the controls. IBM Plex Mono keeps timecode, sensor readings and probabilities vertically aligned. The post’s red marks selection and the playhead. Lines use distinct patterns as well as color.
+- The original raw source and rerun each have 144 exposures at 60 Hz. Exit lights first appear 3 ms and 2 ms after the corresponding simulated sensor edges. The 26-second [continuous replay](../experiments/grazing-contact/continuous-replay.mp4) decodes to 780 frames at 30 Hz. Thirteen checkpoints were compared with the renderer.
+- The twin replay has 900 frames. Six synchronized clips each have 144 frames. All 1,764 frames decoded. A total of 89 checkpoints were compared with the original scene. The two source movies are byte-identical. [Replay and captions](../experiments/hidden-contact/)
+- The [original detector](../optics/README.md) resolved all six unique demo validation clips. It abstained on four deliberate corruptions. It then abstained on all 48 new stressed clips despite tracking the sphere throughout. The failure is part of the archive.
+- In a second, [prospective study](../optics/transfer/README.md), two fresh builds matched all 96 compressed movies and feature series. After predictions were made public, the test generated 1,728 new target releases. Independent recounts from the recorded outcomes checked the exact forecasts, 480 altered feature series, each layout and every aggregate.
 
-The editor asks where the edited roll would go. Takes preserves what ran. Search estimates the smallest stable reversal. The benchmark compares confirmed layouts at equal cost. Rig settings translate board geometry to a particular build. The studio uses simulated measurements throughout, including both example builds. An attached local clip is a visual reference only.
+Local checksums protect integrity and allow replay. Neither a file hash nor a public commit proves the origin of a video or provides independent custody. The two clean acquisitions are deterministic rebuilds with shared code.
 
-Keyboard and visual inspection do not constitute a formal accessibility conformance audit. The mechanical drawing is a parametric reference. Its hole pattern and the printable mesh topology were checked programmatically. The OpenSCAD assembly was not rendered or fabricated.
+## Interaction and accessibility
+
+The first editor was exercised at 390, 768, 1,280 and 1,440 pixels with decoded footage, frame seeking, dragging, undo, rig selection, randomized pairs, case replay, branching, export and reimport.
+
+The extended studio was checked with keyboard, pointer and accessibility-tree interaction. Tests included dragging a proposal from 26.25 to 27.75 mm, magnifying contact, stepping the paired views, locking and replaying both tests, reopening the custom replay at 320 pixels and verifying that its complete record matched. The 390-pixel view showed the vertically stacked cameras. The exported default twin receipt matched the repository copy exactly, and the studio verified it after import. The 100-block chart reached its final column with the End key. Public block links 1 and 11 were checked against their stored forecasts.
+
+A browser scan of the original clip read all 144 frames. Opening the recovered setup and increasing the post by 0.25 mm compiled to ten motor steps on A. A single simulated reversal in that session passed only 10 of 20 randomized pairs. The studio withheld confirmation. A fresh scan of compressed clip 02 recovered B and preserved the earlier unresolved verdict for comparison. The single-file edition performed the same scan. This is a functional check, not a formal accessibility audit.
+
+## Hardware boundary
+
+The M1 plans include the [mechanical layout, calibration guide and controller rehearsal](../hardware/README.md). The printable meshes and hole spacing were checked programmatically. The OpenSCAD assembly has not been rendered or fabricated. The cost estimate excludes the camera and host and is subject to availability. The native control port operates on supplied feedback. Physical release needs an independently commissioned interlock, local watchdog and a validated driver.

@@ -69,31 +69,48 @@ footer p{max-width:56ch}
     <section aria-labelledby="title">
       <div class="edition">v@version@ · Simulation edition</div>
       <h1 id="title">Take the studio offline</h1>
-      <p>Save one file and open it in your browser. Edit a marble run, lock two predictions and replay any of 250 confirmed failures.</p>
+      <p>Save one file and open it in your browser. Edit a marble run, compare two hidden surfaces or measure the recorded exit from video. The studio and all three Blood modules run locally.</p>
       <a class="primary" href="Reshoot.blood.html" download><svg aria-hidden="true"><use href="#save"/></svg>Download studio</a>
       <small>HTML · @studio@ · No installation</small>
     </section>
     <figure>
-      <video controls playsinline preload="metadata" poster="replay.png" aria-label="A 1.25 millimeter edit changes the simulated exit from A to B">
-        <source src="continuous-replay.mp4" type="video/mp4">
-        <track default kind="captions" srclang="en" label="English" src="continuous-replay.vtt">
-        <a href="continuous-replay.mp4">Play the experiment</a>
+      <video controls playsinline preload="metadata" poster="twins.png" aria-label="Identical source footage, one probe and two different simulated exits">
+        <source src="twin-replay.mp4" type="video/mp4">
+        <track default kind="captions" srclang="en" label="English" src="twin-replay.vtt">
+        <a href="twin-replay.mp4">Play the twin experiment</a>
       </video>
-      <figcaption><span>Grazing contact · 26 seconds</span><a href="https://nazeeh111.github.io/Reshoot.blood/#demo">Try the edit ↗</a></figcaption>
+      <figcaption><span>Hidden contact · 30 seconds</span><a href="https://nazeeh111.github.io/Reshoot.blood/#lab">Run the probe ↗</a></figcaption>
     </figure>
   </div>
   <section aria-labelledby="files">
     <h2 id="files">Experiment files</h2>
     <a class="file" download href="Reshoot.blood-@version@.zip"><strong>Complete project</strong><span>Studio, source, raw clips, measurements and benchmark logs</span><code>ZIP · @project@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
     <a class="file" download href="Reshoot-M1-@version@.zip"><strong>M1 hardware plans</strong><span>Parts list, drawings, printable parts and controller rehearsal</span><code>ZIP · @rig@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
-    <a class="file" download href="continuous-replay.mp4"><strong>Continuous replay</strong><span>Prediction lock, simulated rerun and randomized repeat results</span><code>MP4 · @video@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
-    <a class="file" download href="continuous-replay.vtt"><strong>English captions</strong><span>Place alongside the video for offline playback</span><code>VTT · @captions@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
-    <a class="file" download href="SHA256SUMS.txt"><strong>File checksums</strong><span>Check the five downloads against their SHA-256 fingerprints</span><code>TXT · @sums@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+    <a class="file" download href="twin-replay.mp4"><strong>Hidden contact</strong><span>One matching source and two different simulated test outcomes</span><code>MP4 · @twin@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+    <a class="file" download href="twin-replay.vtt"><strong>Twin captions</strong><span>English subtitles for Hidden contact</span><code>VTT · @transcript@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+    <a class="file" download href="continuous-replay.mp4"><strong>Grazing contact</strong><span>Prediction lock, simulated rerun and randomized repeat results</span><code>MP4 · @video@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+    <a class="file" download href="continuous-replay.vtt"><strong>Marble captions</strong><span>English subtitles for Grazing contact</span><code>VTT · @captions@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+    <a class="file" download href="SHA256SUMS.txt"><strong>File checksums</strong><span>Check the seven downloads against their SHA-256 fingerprints</span><code>TXT · @sums@</code><svg aria-hidden="true"><use href="#save"/></svg></a>
+  </section>
+  <section class="hero" aria-labelledby="failure">
+    <div>
+      <h2 id="failure">Both models expected A</h2>
+      <p>Watch a 1.25 mm edit send the marble to B. Reopen the recording to check its exit from the pixels, then try another position.</p>
+      <a class="primary" href="../#clip=rerun">Check the rerun ↗</a>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" poster="replay.png" aria-label="A 1.25 millimeter edit changes the simulated exit from A to B">
+        <source src="continuous-replay.mp4" type="video/mp4">
+        <track default kind="captions" srclang="en" label="English" src="continuous-replay.vtt">
+        <a href="continuous-replay.mp4">Play the experiment</a>
+      </video>
+      <figcaption><span>Grazing contact · 26 seconds</span><a href="../#demo">Try the edit ↗</a></figcaption>
+    </figure>
   </section>
 </main>
 <footer>
-  <p>The recordings and data come from two simulated builds. The hardware design has yet to be tested on a physical rig.</p>
-  <div class="links"><a href="https://github.com/nazeeh111/Reshoot.blood/tree/v@version@">Source</a><a href="https://github.com/nazeeh111/Reshoot.blood/blob/v@version@/docs/research.md">Research</a><a href="https://github.com/nazeeh111/Reshoot.blood/blob/v@version@/LICENSE">MIT license</a></div>
+  <p>All films and data come from simulations. The hardware design has yet to be tested on a physical rig.</p>
+  <div class="links"><a href="https://github.com/nazeeh111/Reshoot.blood/tree/v@version@">Source</a><a href="https://github.com/nazeeh111/Reshoot.blood/blob/v@version@/frontier/README.md">Research</a><a href="https://github.com/nazeeh111/Reshoot.blood/blob/v@version@/LICENSE">MIT license</a></div>
 </footer>
 </body>
 </html>

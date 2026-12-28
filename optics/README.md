@@ -2,6 +2,8 @@
 
 [Open Camera check](https://nazeeh111.github.io/Reshoot.blood/#optics) · [Input videos](clips/) · [Measured tracks](results/tracks.jsonl.gz) · [Per-take error and decisions](results/scores.json)
 
+**Follow-up.** The [newly frozen camera study](transfer/README.md) tests revised marker logic on different layouts and publishes the forecasts before running the scored positions. It preserves the original result below.
+
 The experiment puts a separate observer between recorded pixels and a claimed outcome. It gets the calibrated M1 projection, an encoded clip and the gate boundary in millimeters. It cannot read the simulator, intended motion, sensor log or forecast. A second program regenerates the model trajectory after measurements are on disk. Both programs still share a synthetic camera design. This is a check on the measurement process within simulation.
 
 ## A failure that tracking accuracy hid

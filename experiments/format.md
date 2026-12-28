@@ -45,3 +45,21 @@ The same +1.75 mm edit requests +70 steps on A and −140 steps on B. Position, 
 ## Branched recordings
 
 Selecting **Use as source** preserves the completed recording and sets its target as the next starting position. A studio take export can include a top-level `source` object containing the previous receipt and hash. Both the importer and `node tools/reshoot.mjs verify` replay both records and require matching geometry, profile, disturbance settings and source position. Only one generation is included. The simple experiment JSON always stays independent of the recording.
+
+## Versioned records
+
+The command format stays at `reshoot/1`. Simulation records are separate artifacts. Avoid merging a receipt or a camera calibration into a portable command.
+
+| Record | What it preserves | How to check it |
+| --- | --- | --- |
+| Single or branched take | Controller settings, forecasts, observation, trace identity and optional parent | `node tools/reshoot.mjs verify FILE` |
+| `reshoot-twin-record/1` | Matched controls, diagnostic lock, measured responses, target lock, test and loss | `node tools/twins.mjs verify FILE` |
+| `reshoot-bound/1` in the frozen section | Candidate grid, audit, evidence updates and randomized recheck | `node tools/certify.mjs --verify FILE` |
+| `reshoot-choice-block/1` | Both eight-control histories, diagnostics, scored pairs, four forecasts and a full-block digest | Open saved record in the studio |
+| `reshoot-optical/1` or `reshoot-optical/2` | Frame measurements, calibrated split, clock and lamp checks, decision and file digests | `node tools/verify-clip.mjs FILE MOVIE` |
+
+New simulation captures identify their sampling as `splitmix-blocks/1`. A saved capture without that field replays the legacy stream to preserve historical evidence. Replaying an archive and performing a fresh trial are separate actions. The [overlap disclosure and rerun](../frontier/README.md) explain the change.
+
+Measured video records expose any missing coordinates as null. `choice` is zero for unresolved, one for gate A and two for gate B. `gate` holds the interpolated crossing. `trajectory` is the geometric gate and `gateLight` is the lamp-based gate. The revised reader uses brightness for timing and a separate `colorGate` for the end latch. `levels` records off values and detection thresholds. `sha256.clip` binds the original video bytes. Coordinates are millimeters, `ms` is milliseconds and frame indices start at zero. The row named `light` measures the white synchronization patch. `upper` and `lower` are green minus red at the two indicator positions.
+
+The browser can load a recorded experiment, twin record, comparison block or repeatability certificate with its file menu. Optical reports are measurement evidence. To edit a scene derived from a movie, open the movie in **Camera check**, set its boundary and use **Measure pixels** followed by **Edit setup**. A local reference clip remains separate from any simulated result.

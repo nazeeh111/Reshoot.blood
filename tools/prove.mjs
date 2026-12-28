@@ -2,7 +2,7 @@
 // Offline verification. All commands are read-only. The test runner creates
 // its own scratch files and removes them after use.
 import {execFileSync} from 'node:child_process';
-import {readdirSync,readFileSync,existsSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -54,9 +54,7 @@ if(v.all){
   check('C1 learning and C2 transfer','frontier/verify.mjs','frontier/results','--replay');
   result.discovery=Object.fromEntries(Object.entries(load('frontier/replication/summary.json').methods).map(([k,row])=>[k,{confirmed:row.confirmed,cost:row.total}]));
   result.twinStudy=load('frontier/results/summary.json').lock;
-  if(existsSync('optics/transfer/report.json')){
-    check('measured probe forecasts and scored targets','optics/experiment.mjs','verify','optics/transfer');
-    result.videoStudy=load('optics/transfer/report.json').forecast;
-  }
+  check('measured probe forecasts and scored targets','optics/experiment.mjs','verify','optics/transfer');
+  result.videoStudy=load('optics/transfer/report.json').forecast;
 }
 console.log(v.json?JSON.stringify(result):JSON.stringify(result,null,2));
