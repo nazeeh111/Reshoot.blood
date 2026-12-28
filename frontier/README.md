@@ -10,6 +10,8 @@ All measurements come from simulation. The camera films render measured trajecto
 
 Two follow-ups test different weaknesses. [The diagnostic comparison](../experiments/probe-choice/README.md) repeats a learned-model failure after changing only the diagnostic command on a selected setup. [The optical transfer study](../optics/transfer/README.md) supplies probe observations from compressed movies before forecasting untried commands. Their measurements and costs are separate from the comparisons below.
 
+[A subsequent transfer study](../adapt/README.md) corrected for diagnostic motion and estimated population spread from calibration setups. It lowered squared probability loss on a fresh B sample while making more confident mistakes than random. It is a separate evaluation and does not replace these results.
+
 ## What is identified
 
 The [protocol](PLAN.md) and implementation were tagged [before the full run](https://github.com/nazeeh111/Reshoot.blood/commit/442bf875af476c49f09970d160eb88ee7b648310). The [weight file](results/models.json) was saved and hashed before the transfer evaluation. The [lock](results/lock.json) binds the files. Public Git history provides an inspectable sequence of versions. These are not blinded third-party tests.

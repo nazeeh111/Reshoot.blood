@@ -83,7 +83,7 @@ export function researchPage(app){
   const controls=names=>'<div class="study-tabs controls">'+names+'</div>';
   const list=data.holdout.C2.models;
   return '<div class="inside research">'+header('Twin study','One paid diagnostic release per twin · 240 unseen layouts · simulation only',
-    go('Original study','original','outline')+go('Try the twin lab','twins','primary','fork'))+
+    go('Original study','original','plain')+go('Transfer tests','transfer','outline')+go('Try the twin lab','twins','primary','fork'))+
     '<div class="study-mast">'+kpis([['C2 gate accuracy',dec(100*list.contrast.accuracy,1)+'%'],['C2 probability error',loss(list.contrast.brier)],['Identical-input floor',loss(twins.sourceFloor)],['Path error',mm(list.contrast.rmse)]])+'</div>'+
     '<p>'+fmt(twins.discordant)+' of '+fmt(twins.pairs)+' matched pairs reached different gates despite identical source tracks. A forecast forced to stay the same across each pair incurs at least a quarter of this disagreement rate in squared error.</p>'+
     '<section class="block"><div class="row study-options"><h3>Forecasts on unseen layouts</h3>'+

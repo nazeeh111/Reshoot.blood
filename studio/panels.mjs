@@ -33,6 +33,7 @@ const evidence=app=>{
 
 const commands=[
   ['view','fork','Open the twin lab','twins'],['view','pulse','Audit the minimum repeatable edit','bound'],
+  ['transfer','chart','Second-rig transfer tests','#transfer'],['transfer','video','Video evidence and optical benchmarks','#video-study'],
   ['view','pulse','Compare probes across 100 fresh repeats','choice'],
   ['view','video','Camera check · measure video pixels','optics'],
   ['view','chart','Original benchmark and replication','original'],
@@ -58,6 +59,7 @@ export function dialogContent(key,app,escape,metrics,events){
         option('catalog','list','Browse all failures')];
     }
     case 'file':return ['Experiments',
+      option('transfer','chart','Transfer tests','Compare fresh rig and video evidence','#transfer')+
       option('view','pulse','Probe choice','Inspect all 100 randomized blocks from layout 29','choice')+
       option('view','video','Camera check','Track a recording and estimate an editable setup','optics')+
       option('view','fork','Twin lab','Compare the hidden responses on two matching worlds','twins')+

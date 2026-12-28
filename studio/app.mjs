@@ -1,4 +1,5 @@
 import {verifyBlockFile} from './proof.mjs';
+import {installTransfer} from './transferview.mjs';
 import {installChoice} from './choiceview.mjs';
 import {installReader} from './readerview.mjs';
 import {Laboratory} from './surface.mjs';
@@ -43,7 +44,9 @@ const initialHash=location.hash;
 function syncLocation(){
   if(!app.ready||!['http:','https:'].includes(location.protocol))return;
   const pair=app.twin?.t.index;
-  const section=app.view==='choice'?'#choice='+((app.choiceState?.i??0)+1)+(app.choiceState?.side===0?',1':''):
+  const section=app.view==='transfer'?(app.transferState?.lens==='optical'?'#video-study':
+      '#transfer'+(app.transferState?.rig==='C2'?'=C2':'')):
+    app.view==='choice'?'#choice='+((app.choiceState?.i??0)+1)+(app.choiceState?.side===0?',1':''):
     app.view==='twins'&&app.twin?.result?twinHash(app.twin.result.record):
     app.view==='twins'?(pair===28||pair===undefined?'#lab':'#twin='+(pair+1)):
     app.view==='optics'&&app.optical&&!['local','source'].includes(app.optical.name)?'#clip='+app.optical.name:
@@ -291,13 +294,13 @@ function navigate(view){
   pause();$('sheet').close();
   const prev=app.view;app.view=view;
   unmount();
-  const isTwin=view==='twins',pageOnly=['twins','bound','study','original','optics','choice'].includes(view);
+  const isTwin=view==='twins',pageOnly=['twins','bound','study','original','optics','choice','transfer'].includes(view);
   $('mast').classList.toggle('lab-mast',pageOnly);
   $('labTools').hidden=!pageOnly;
   $('labTools').querySelector('.sim').textContent=isTwin||view==='choice'?'Simulated C2':view==='optics'?'Video analysis':'Simulation';
   $('page').classList.toggle('lab-screen',isTwin||view==='optics'||view==='choice');
-  const home=view==='choice'?'twins':view==='bound'?'discover':view==='original'?'study':view;
-  visibleText('title',pageOnly?({twins:'Twin lab',bound:'Repeatability',study:'Twin study',original:'Original study',optics:'Camera check',choice:'Probe choice'})[view]:app.d.title);
+  const home=view==='choice'?'twins':view==='bound'?'discover':view==='original'||view==='transfer'?'study':view;
+  visibleText('title',pageOnly?({twins:'Twin lab',bound:'Repeatability',study:'Twin study',original:'Original study',optics:'Camera check',choice:'Probe choice',transfer:'Transfer tests'})[view]:app.d.title);
   document.querySelector('.skip').href=view==='editor'?'#editor':'#page';
   each('[data-view]',b=>{if(b.dataset.view===home)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('editor').hidden=view!=='editor';$('page').hidden=view==='editor';
@@ -319,6 +322,10 @@ function refresh(focusId){
 }
 function pages(){
   unmount();
+  if(app.view==='transfer'){
+    disposePage=installTransfer($('page'),app,{say,refresh});
+    return;
+  }
   if(app.view==='choice'){
     disposePage=installChoice($('page'),app,{assets,safe,say,sync:syncLocation});
     return;
@@ -381,6 +388,10 @@ async function verifyLinkedTake(hash){
   });
 }
 function routeLab(hash) {
+  if(['#video-study','#transfer','#transfer=C2'].includes(hash)){
+    app.transferState={lens:hash==='#video-study'?'optical':'transfer',rig:hash==='#transfer=C2'?'C2':'B',mode:'matched'};
+    navigate('transfer');return true;
+  }
   if(hash==='#choice'||hash.startsWith('#choice=')){
     const [number,side]=hash.slice(8).split(',').map(Number);
     const i=Number.isInteger(number)&&number>0&&number<=100?number-1:0;
@@ -630,6 +641,7 @@ function dispatch(action,value){
     case 'apply-minimum':return useMinimum();
     case 'case':return exclusive(()=>loadCase(value));
     case 'catalog':return catalogPanel();
+    case 'transfer':return routeLab(value==='#video-study'?value:'#transfer');
     case 'camera-clip':return openCamera(value);
     case 'view':return navigate(value);
     case 'sheet':return openSheet(value);
@@ -806,10 +818,11 @@ function setupControls(){
 }
 
 async function boot(){
-  const [wasm,reference,reel,study,weights,cases,laboratory,catalog,second,example,reader,calibration,cameras,repeats]=await Promise.all([
+  const [wasm,reference,reel,study,weights,cases,laboratory,catalog,second,example,reader,calibration,cameras,repeats,transfer]=await Promise.all([
     'engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
     'lab.wasm','data/twins.json','data/frontier.json','data/grazing.json',
-    'reader.wasm','data/optics.json','data/cameras.json','data/choice.json'].map(bytes));
+    'reader.wasm','data/optics.json','data/cameras.json','data/choice.json','data/transfer.json'].map(bytes));
+  app.transfer=parse(transfer);
   app.choice=parse(repeats);
   app.readerBytes=reader;app.calibration=parse(calibration);app.opticalData=parse(cameras);
   if(app.opticalData.reader!==await shaHex(reader)||app.opticalData.calibration!==await shaHex(calibration)||

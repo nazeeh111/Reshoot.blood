@@ -56,5 +56,7 @@ if(v.all){
   result.twinStudy=load('frontier/results/summary.json').lock;
   check('measured probe forecasts and scored targets','optics/experiment.mjs','verify','optics/transfer');
   result.videoStudy=load('optics/transfer/report.json').forecast;
+  check('population fit and fresh shift comparison','adapt/run.mjs','verify','adapt/results');
+  result.transfer=load('adapt/results/summary.json').forecast;
 }
 console.log(v.json?JSON.stringify(result):JSON.stringify(result,null,2));

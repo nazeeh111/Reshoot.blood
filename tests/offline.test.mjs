@@ -16,7 +16,7 @@ test('offline edition bundles the entire import graph and each binary input byte
     const payload=url=>Buffer.from(url.split(',')[1],'base64');
     const required=new Set(['reader.wasm','engine.wasm','lab.wasm','reference.json','data/grazing.json',
       'data/cases.json','data/twins.json','data/study.json','data/reel.json','data/frontier.json','data/weights.json',
-      'data/optics.json','data/cameras.json','data/choice.json',...['ball','plate','post','pin','chute'].map(f=>'media/'+f+'.webp'),
+      'data/optics.json','data/cameras.json','data/choice.json','data/transfer.json',...['ball','plate','post','pin','chute'].map(f=>'media/'+f+'.webp'),
       ...JSON.parse(readFileSync('studio/data/cameras.json')).entries.map(x=>x.asset)]);
     for(const k of required)assert.ok(assets[k],k);
     for(const [k,url] of Object.entries(assets)){

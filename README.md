@@ -2,13 +2,13 @@
 
 **Pause a recording. Drag the deflector. Run the edit.** Reshoot compiles the new position into a reset, calibrated motion, release and sensor schedule. Two models commit to their forecasts before the marble moves. Watch the next take beside the original, then check whether the change survives fresh randomized repeats.
 
-[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Twin lab](https://nazeeh111.github.io/Reshoot.blood/#lab) · [Check footage](https://nazeeh111.github.io/Reshoot.blood/#optics) · [Download the studio](https://nazeeh111.github.io/Reshoot.blood/offline.html) · [Benchmark](frontier/README.md) · [Hardware plans](hardware/README.md)
+[**Open the studio**](https://nazeeh111.github.io/Reshoot.blood/) · [Twin lab](https://nazeeh111.github.io/Reshoot.blood/#lab) · [Check footage](https://nazeeh111.github.io/Reshoot.blood/#optics) · [Download the studio](https://nazeeh111.github.io/Reshoot.blood/v0.2.0/) · [Transfer results](adapt/README.md) · [Benchmark](frontier/README.md) · [Hardware plans](hardware/README.md)
 
 **Simulation edition.** All published recordings, measurements and results are synthetic. The [Blood controller](src/runtime.blood) runs against feedback and rejects unsafe or incomplete sequences. The M1 plans and timing assumptions have yet to be validated on a physical build. No motor is energized by this software.
 
 [![Two identical-looking setups get the same test command. The first bearing reaches B, the second A. Rendered simulation.](docs/twins.png)](https://nazeeh111.github.io/Reshoot.blood/#lab)
 
-[30-second replay](experiments/hidden-contact/twin-replay.mp4) · [English captions](experiments/hidden-contact/twin-replay.vtt) · [Raw camera streams and synchronized evidence](experiments/hidden-contact/) · [Replay the original failure](https://nazeeh111.github.io/Reshoot.blood/#demo)
+[30-second replay](https://nazeeh111.github.io/Reshoot.blood/v0.2.0/twin-replay.mp4) · [English captions](experiments/hidden-contact/twin-replay.vtt) · [Raw camera streams and synchronized evidence](experiments/hidden-contact/) · [Replay the original failure](https://nazeeh111.github.io/Reshoot.blood/#demo)
 
 ## Three things to try
 
@@ -55,6 +55,8 @@ The proposed search beat the three requested baselines on this simulation. The s
 
 **Learning was sensitive to the destination.** After a paid probe on each held-out C2 setup, the Contrast model had 97.50% accuracy and a Brier loss of 0.01848. Brier loss is squared probability error. Lower is better. Random collection scored 0.05800. On the original B simulator, Contrast lost to random, 0.03755 versus 0.03052. The [interactive comparison](https://nazeeh111.github.io/Reshoot.blood/#study) separates the effect of training data from the information the model receives at test time. These predictors are purpose-built for the experiment. This is not a test of a foundation model.
 
+**Fresh transfer test.** A revised estimator corrects for the launch and measured post offset on each probe. It also estimates response variation from 64 separate calibration setups. On [320 new layouts per apparatus](adapt/README.md), Contrast beat the three requested comparisons on probability error. On B its Brier loss was 0.02464 versus 0.03049 for random and 0.02982 for uncertainty or disagreement. Random had slightly higher accuracy and just 2 confident misses to Contrast’s 38. [Inspect the comparisons](https://nazeeh111.github.io/Reshoot.blood/#transfer) and [recount the 23,040 targets](adapt/recount.py).
+
 **Version 0.1 correction.** The [original archive](benchmark/README.md) replays exactly. It reused 275 of 1,869,644 random-number positions beyond intended pairing, including 20 overlapping pairs across acquisition and evaluation. This weakens its independence assumption. We preserved every original record and [repeated the experiment with separate generator blocks](frontier/README.md). The [250-case visual catalog](https://nazeeh111.github.io/Reshoot.blood/#case=9-27) is the historical archive.
 
 ## Run from source
@@ -67,7 +69,7 @@ cd Reshoot.blood
 node tools/serve.mjs
 ```
 
-Visit [the local studio](http://127.0.0.1:8731/). Press **⌘ / Ctrl K** for commands and **?** for shortcuts. For a self-contained file, run `node tools/standalone.mjs` and open `build/Reshoot.blood.html`.
+Visit [the local studio](http://127.0.0.1:8731/). Press **⌘ / Ctrl K** for commands and **?** for shortcuts. Download the [single-file edition](https://nazeeh111.github.io/Reshoot.blood/offline.html) or build your own. Run `node tools/standalone.mjs` and open `build/Reshoot.blood.html`.
 
 ```sh
 node tools/prove.mjs

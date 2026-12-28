@@ -12,6 +12,8 @@
     "test": "node --test tests/*.test.mjs",
     "verify": "node tools/prove.mjs",
     "verify:all": "node tools/prove.mjs --all",
+    "transfer:verify": "node adapt/run.mjs verify adapt/results",
+    "optics:transfer": "node optics/experiment.mjs verify optics/transfer",
     "choice:verify": "node tools/counterexample.mjs verify experiments/probe-choice/results",
     "offline": "node tools/standalone.mjs",
     "audit": "node benchmark/verify.mjs benchmark/results",

@@ -70,6 +70,10 @@ node tools/certify.mjs --seed 4250 --budget 4800 --out build/probability-audit
 
 A generated twin record can be opened in Twin Lab. A copied replay URL encodes the layout, diagnostic and target positions, repetition and complete receipt fingerprint. It regenerates the saved simulation before displaying the result. `node tools/twin-data.mjs`, `node tools/pack-choice.mjs` and `node tools/pack-vision.mjs` rebuild the UI catalogs from the archived measurements. Use a development checkout for catalog generation.
 
+### Transfer with calibration on a population
+
+The [new transfer study](../adapt/README.md) fixes its three fitted coefficients before receiving a destination measurement. To recount its 23,040 scored outcomes directly use `python3 -B adapt/recount.py`. The full command `node adapt/run.mjs verify adapt/results` additionally verifies the original training ledger, refits each model, reconstructs the forecasts and reruns all target commands and statistics. Use `node tools/pack-results.mjs` to rebuild the browser score table after an audit. The [two-rig comparison](https://nazeeh111.github.io/Reshoot.blood/#transfer) and [camera results](https://nazeeh111.github.io/Reshoot.blood/#video-study) share that table.
+
 ### Camera observation
 
 Choose **Camera check** or press **7**. Archived readings use the original thresholds. **Measure pixels** re-reads the footage in the browser with the revised detector. It keeps the 144 raw measurements and shows the original decision as a comparison. **Edit setup** estimates the stationary launch position, longitudinal acceleration, lateral acceleration and kick from pre-contact frames. It uses the settled deflector center for the next starting position. It does not recover a unique material. The original and the inferred run can differ even at zero offset.

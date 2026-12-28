@@ -9,9 +9,11 @@ The reference environment was Apple Silicon, Node.js 24.14.0 and Blood 0.0.25 wi
 | Check | Evidence |
 | --- | --- |
 | Three clean Blood builds | 9 engine, 4 laboratory and 2 optical tests executed. Check and lint passed for each. The rebuilt WebAssembly binaries matched byte for byte. Each package had a fresh database. |
+| Host tests | 63 tests passed across editing, storage, motor feedback, study design, camera processing, study archives, forecasts, file round trips and the standalone bundle. |
 | First benchmark | Regenerated 107,520 acquisition and 26,880 evaluation releases with every prediction, fitted weight, sample and randomized order. The [legacy overlap audit](../frontier/legacy-overlaps.json) describes the independence issue. |
 | Corrected replication | Replayed 134,400 charged releases after assigning separate generator positions. The full [results](../frontier/replication/summary.json) retain both stronger and weaker comparators. |
 | Learning and transfer | Replayed 245,760 training and 37,440 held-out releases, 48 paired probability audits and the example certificate. [Study](../frontier/README.md) |
+| Fresh transfer test | Replayed the entire study after publishing the model and prediction commitments. An independent Python implementation recounted 32,757 distinct releases, 23,040 scored labels and all six adjusted comparisons. [Measurement and scope](../adapt/README.md) |
 | Challenge | The reference JSON submission reproduced 0.018477 Brier loss and 97.50% accuracy on the 240 public layouts at a cost of 21,600. [Exchange](../frontier/CHALLENGE.md) |
 | Diagnostic comparison | Verified the full forecast commitment, 2,400 simulated releases and all 100 randomized blocks. Recounted the joint event directly from the records. [Selected setup](../experiments/probe-choice/README.md) |
 | Case browser | 250 historical layouts. Reconstructed a source and an edited take for each from the 500 corresponding sensor records. |
