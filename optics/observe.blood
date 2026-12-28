@@ -1,0 +1,130 @@
+namespace optics
+
+// The reader knows the calibrated image size, not the flight equations.
+// The image is packed RGBA at 2 pixels per millimeter projected in X.
+priv fn pixel(x: i32, y: i32) -> u64 {
+    ((1052 * y + x) * 4).to_u64()
+}
+
+priv fn light(frame: [u8], x: i32, y: i32) -> f64 {
+    let k = pixel(x, y)
+    frame[k].to_f64() * 0.25 + frame[k + 1].to_f64() * 0.50 + frame[k + 2].to_f64() * 0.25
+}
+
+// The calibration patch has zero mean and unit L2 norm. Normalizing
+// each candidate independently removes a uniform gain and brightness.
+priv fn correlation(frame: [u8], patch: [f64], x: i32, y: i32) -> f64 {
+    let sum = 0.0f64
+    let norm = 0.0f64
+    let dot = 0.0f64
+    let j = 0u64
+    for row in 0i32..11 {
+        let dy = (row - 5) * 3
+        for col in 0i32..11 {
+            let dx = (col - 5) * 3
+            let value = light(frame, x + dx, y + dy)
+            sum += value
+            norm += value * value
+            dot += patch[j] * value
+            j += 1
+        }
+    }
+    let v = norm - sum * sum / 121.0
+    if v < 121.0 * 100.0 { return -1.0 }
+    dot / v.sqrt()
+}
+
+priv fn peak(a: f64, b: f64, c: f64) -> f64 {
+    let h = 2.0 * b - a - c
+    if h < 0.0001 { return 0.0 }
+    std.num.clamp(0.5 * (c - a) / h, -0.5, 0.5)
+}
+
+priv fn green(frame: [u8], cy: i32) -> f64 {
+    let s = 0.0f64
+    for dy in -2i32..=2 {
+        for dx in -2i32..=2 {
+            let k = pixel(894 + dx, cy + dy)
+            s += frame[k + 1].to_f64() - frame[k].to_f64()
+        }
+    }
+    s / 25.0
+}
+
+// bounds = inclusive [left,top,right,bottom]. Search every other pixel,
+// refine at pixel scale and fit a local parabola. Output is marble U,V,
+// correlation, red centroid U,V, support, flash and both exit indicators.
+@export("camera_scan")
+pub fn scan(frame: [u8], patch: [f64], bounds: [i32], mut out: [f64]) -> i32 {
+    if frame.len() != 2289152 || patch.len() != 121 || bounds.len() != 4 || out.len() != 9 { return 1 }
+    if bounds[0] < 20 || bounds[1] < 20 || bounds[2] > 1031 || bounds[3] > 523 ||
+       bounds[2] < bounds[0] || bounds[3] < bounds[1] ||
+       bounds[2] - bounds[0] > 240 || bounds[3] - bounds[1] > 380 { return 2 }
+    let bx = bounds[0]
+    let by = bounds[1]
+    let best = -2.0f64
+    let xmax = (bounds[2] - bounds[0]) / 2
+    let ymax = (bounds[3] - bounds[1]) / 2
+    for j in 0i32..=ymax {
+        let y = bounds[1] + 2 * j
+        for i in 0i32..=xmax {
+            let x = bounds[0] + 2 * i
+            let v = correlation(frame, patch, x, y)
+            if v > best { bx = x; by = y; best = v }
+        }
+    }
+    let xx = bx
+    let yy = by
+    for row in -2i32..=2 {
+        for col in -2i32..=2 {
+            let x = xx + col
+            let y = yy + row
+            let v = correlation(frame, patch, x, y)
+            if v > best { bx = x; by = y; best = v }
+        }
+    }
+    out[0] = bx.to_f64() + peak(correlation(frame, patch, bx - 1, by), best, correlation(frame, patch, bx + 1, by))
+    out[1] = by.to_f64() + peak(correlation(frame, patch, bx, by - 1), best, correlation(frame, patch, bx, by + 1))
+    out[2] = best
+    let xsum = 0.0f64
+    let ysum = 0.0f64
+    let weights = 0.0f64
+    for y in 64i32..475 {
+        for x in 362i32..652 {
+            let k = pixel(x, y)
+            let r = frame[k].to_i32()
+            let g = frame[k + 1].to_i32()
+            let b = frame[k + 2].to_i32()
+            if r > 125 && r > g + 60 && r > b + 60 {
+                let w = (r - g).to_f64()
+                weights += w
+                xsum += w * x.to_f64()
+                ysum += w * y.to_f64()
+            }
+        }
+    }
+    out[3] = xsum / std.num.max(1.0, weights)
+    out[4] = ysum / std.num.max(1.0, weights)
+    out[5] = weights
+    let flash = 0.0f64
+    for y in 104i32..109 {
+        for x in 50i32..55 { flash += light(frame, x, y) }
+    }
+    out[6] = flash / 25.0
+    out[7] = green(frame, 56)
+    out[8] = green(frame, 458)
+    0
+}
+
+test "peak interpolation is centered and bounded at a weak shoulder" {
+    assert peak(0.3, 1.0, 0.3) == 0.0
+    assert peak(0.4, 1.0, 0.6) > 0.0
+    assert peak(0.3, 0.3, 0.3) == 0.0
+}
+test "a short image is rejected before access" {
+    let input = [0u8]
+    let patch = Vec.filled(121, 0.0f64)
+    let window = [42i32, 200, 180, 300]
+    let out = Vec.filled(9, 0.0f64)
+    assert scan(input, patch, window, mut out) == 1
+}
