@@ -1,0 +1,1694 @@
+{
+  "header": {
+    "inputs": {
+      "optics/BANK.md": "dcdf1a2d87df07965a1d734727d2eb5d3e23f88f0e6bfe110294fe7536ef678d",
+      "optics/package.blood": "5e0eaf9d3c415a050577d3740041c1d2fb98377abdb90725bb2c4665a124bcdc",
+      "optics/observe.blood": "7985a0f9fc9b4fdbc0f45f192d6f39324280327dfd33f2b8b5a37b3d4ec932da",
+      "optics/render.mjs": "167ebc23fc0487e1bd7a5ca5cc6b774a83b34bb74e67da59aff1e11d93f4b1ad",
+      "optics/measure.mjs": "c704f7b2cb4a5f364af606686305961e4f43d9a7395117ee49b4e6a679fc9030",
+      "optics/score.mjs": "03991de0ad64c9ea0a6b74bd931304fb30fef3c976b6434d55e71d5f09a8e3b3",
+      "tools/observer.mjs": "e05ae0897ec0373ddb876b093d92cc5acd5b3f4baa7170859406d82468d4a988",
+      "tools/scene/optics_bank.py": "e3d45aaf872691b8718387674577a74d41f7f5767dd930f5fc8aa87975fc4d25",
+      "tools/scene/film.py": "88292920af7359fb09c5677a337e9b29bfedadc14885f02fcc00383c8522a053",
+      "studio/vision.mjs": "5d605d9ef4cf6eac318298699c25e7101be5f8ae418aa57a21b476730f1d8484",
+      "studio/reader.wasm": "76ded50eb2b7ef7319bd2994b4cfd69b9572f7d9df3ea3f38a8b06b5c1f0f67e",
+      "studio/data/optics.json": "f012239212fde9be9bdce17a9b5b68e1cd4e337436f8cf1e2b6ca85e0fd8d768",
+      "studio/engine.wasm": "a5d3bd1ac9a357f024fc383a204494f1c1a2f6f46f9690c70bc092ffca659327",
+      "studio/lab.wasm": "105bfe0ff93a333551d230936fba9320f37e3e3969972a56dcd56941df4b71bb",
+      "studio/twinrig.mjs": "a5ebaa1c925d86be0db7e7e01a490d95484beb33e5dcd2f2145a9e92b7cf86ca",
+      "studio/streams.mjs": "b8faed1f1aa000b1613ece2f43daeade7848938cbc92540ff5432d1dee62dc84",
+      "studio/media/plate.webp": "d013ee328e9d60c18664460abbe5b1ae834f703286844b33ff16a474d2dc38fc",
+      "studio/media/pin.webp": "ac2964a7789d9a595368dd0bf8689fad68435653a3a32fe5dcf5e76cd375441a",
+      "studio/media/chute.webp": "2509eac78f96072ed49d804ad94801dfec28d3d8101d48eb83808c24a6de817e",
+      "studio/media/ball.webp": "3996dbafaee4559c7fe0da6f71807c14a4c1ed33f2a9a4b5744cf65c4d45eb8a",
+      "studio/media/post.webp": "0451b591d09bb9d6e60b7706a561abdbf8c3540266446462f6baa4372dc1f2a5"
+    },
+    "tracks": "2ae24e1b4c7b2a42e8128336ac3aeba4ccea3e59a521c9f5c7ffd345af6e2b5f",
+    "encoding": "synthetic M1",
+    "layouts": 24,
+    "rate": 60
+  },
+  "modes": {
+    "native": {
+      "correct": 48,
+      "wrong": 0,
+      "unresolved": 0,
+      "frames": 6912,
+      "positionMAE": 0.1696,
+      "crossings": 48,
+      "exitMAE": 0.1044,
+      "timeMAE": 0.1757,
+      "posts": 48,
+      "postMAE": 0.2065
+    },
+    "stress": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 48,
+      "frames": 6912,
+      "positionMAE": 0.1944,
+      "crossings": 48,
+      "exitMAE": 0.1214,
+      "timeMAE": 0.1848,
+      "posts": 48,
+      "postMAE": 0.2943
+    }
+  },
+  "transitions": {
+    "correct to unresolved": 48
+  },
+  "values": [
+    {
+      "id": "01",
+      "sleeve": -1,
+      "index": 0,
+      "x": 216,
+      "target": -22,
+      "split": 27,
+      "gate": 1,
+      "native": {
+        "sha": "60abcd18134e01fd318ff6b249b6357b142b5227c166633cc75a2f4de6dee7f2",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1128,
+        "exitError": 0.0613,
+        "timeError": 0.0251,
+        "postError": 0.0573
+      },
+      "stress": {
+        "sha": "a6dc5b2dce19f2379086b7482166f3b90ebd3c56bcf77843b35bea34f0477c6d",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1468,
+        "exitError": 0.1226,
+        "timeError": 0.0614,
+        "postError": 0.283
+      }
+    },
+    {
+      "id": "02",
+      "sleeve": 1,
+      "index": 0,
+      "x": 216,
+      "target": -22,
+      "split": 27,
+      "gate": 2,
+      "native": {
+        "sha": "e5cba62f6f8cfb4d02ce871c1946b04a55b982413ce40ee031fd84ea26dface3",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1335,
+        "exitError": 0.0723,
+        "timeError": 0.3624,
+        "postError": 0.069
+      },
+      "stress": {
+        "sha": "53e9e1e3edfeefd6cb6f6d54caa6d245b2b26d1f1615887b93a686044aa3a22a",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.191,
+        "exitError": 0.0585,
+        "timeError": 0.3573,
+        "postError": 0.2458
+      }
+    },
+    {
+      "id": "03",
+      "sleeve": -1,
+      "index": 1,
+      "x": 213,
+      "target": 31.5,
+      "split": -17,
+      "gate": 1,
+      "native": {
+        "sha": "37b29ea2942a406a7812dea28dccf4753945e5e4da77db47aa207b119be7f0f4",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1533,
+        "exitError": 0.0537,
+        "timeError": 0.3076,
+        "postError": 0.2729
+      },
+      "stress": {
+        "sha": "46b633679cb6bdbc923927f47b92743315412df9eb1e20ad6d73dc74d4c95978",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1674,
+        "exitError": 0.0741,
+        "timeError": 0.1542,
+        "postError": 0.3059
+      }
+    },
+    {
+      "id": "04",
+      "sleeve": 1,
+      "index": 1,
+      "x": 213,
+      "target": 31.5,
+      "split": -17,
+      "gate": 1,
+      "native": {
+        "sha": "e86458b90b0b2a4dc28cd27c70d74bcc72c8f7d0165709944aaba710a9d10854",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2001,
+        "exitError": 0.03,
+        "timeError": 0.2076,
+        "postError": 0.2729
+      },
+      "stress": {
+        "sha": "fc5b0f647263f9eb04be86606ed7b550ff5f3baad22c92bf8da083e8214224fd",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2064,
+        "exitError": 0.0737,
+        "timeError": 0.2691,
+        "postError": 0.3059
+      }
+    },
+    {
+      "id": "05",
+      "sleeve": -1,
+      "index": 2,
+      "x": 230,
+      "target": -23,
+      "split": 51,
+      "gate": 1,
+      "native": {
+        "sha": "acca3e23f9d9ce8ad96ecbb20eeaf909bf1a393e4b9d600da029a9f86af8dd6b",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1617,
+        "exitError": 0.1965,
+        "timeError": 0.0385,
+        "postError": 0.2923
+      },
+      "stress": {
+        "sha": "bd132412e8513f3e1e82f7a0c70de92728774405720032420e054d3060dec1d9",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2157,
+        "exitError": 0.177,
+        "timeError": 0.004,
+        "postError": 0.4711
+      }
+    },
+    {
+      "id": "06",
+      "sleeve": 1,
+      "index": 2,
+      "x": 230,
+      "target": -23,
+      "split": 51,
+      "gate": 2,
+      "native": {
+        "sha": "54cfcf1270c7f2eaac6274076b0d6dd98460da65c0b7c34d3b8ad386ccc961f5",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2124,
+        "exitError": 0.0778,
+        "timeError": 0.2514,
+        "postError": 0.2923
+      },
+      "stress": {
+        "sha": "920b5f2e04b426d509a38d50e8eb610c4a1eb899aec0386f5e3b8df7edbeaae9",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2886,
+        "exitError": 0.03,
+        "timeError": 0.3761,
+        "postError": 0.4711
+      }
+    },
+    {
+      "id": "07",
+      "sleeve": -1,
+      "index": 3,
+      "x": 237,
+      "target": 26.5,
+      "split": -33,
+      "gate": 2,
+      "native": {
+        "sha": "2617a187e7374da77dd813e84e92d194829af73704c6eaccb8d1dc6e40151ead",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1211,
+        "exitError": 0.0996,
+        "timeError": 0.1416,
+        "postError": 0.441
+      },
+      "stress": {
+        "sha": "31c3d61fd988a811e1ae31ad8985c343e6c2850673d6fc1b9a9d612a843df728",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1483,
+        "exitError": 0.1965,
+        "timeError": 0.1219,
+        "postError": 0.5754
+      }
+    },
+    {
+      "id": "08",
+      "sleeve": 1,
+      "index": 3,
+      "x": 237,
+      "target": 26.5,
+      "split": -33,
+      "gate": 1,
+      "native": {
+        "sha": "cd4995cb30540cc131919843e5e48ea30d3b30f2188bf2f82e05b12b023226e1",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1201,
+        "exitError": 0.0542,
+        "timeError": 0.1462,
+        "postError": 0.456
+      },
+      "stress": {
+        "sha": "e838e0a6beada2f4f9cb17634d5b16ce04a3ba1094fff635a15659ae562a8ae8",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1476,
+        "exitError": 0.1974,
+        "timeError": 0.2685,
+        "postError": 0.5754
+      }
+    },
+    {
+      "id": "09",
+      "sleeve": -1,
+      "index": 4,
+      "x": 222,
+      "target": 27,
+      "split": -47,
+      "gate": 2,
+      "native": {
+        "sha": "cfa1078129ae4dd727684af3ccf954397806ec3524e1638f181edb085bb26ab7",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1455,
+        "exitError": 0.1318,
+        "timeError": 0.2271,
+        "postError": 0.4492
+      },
+      "stress": {
+        "sha": "423f4bf5d0a89ba44fc805124051218cbc561a09f7d4f2f7a0c3f3369c1dffd0",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1911,
+        "exitError": 0.0697,
+        "timeError": 0.2582,
+        "postError": 0.4621
+      }
+    },
+    {
+      "id": "10",
+      "sleeve": 1,
+      "index": 4,
+      "x": 222,
+      "target": 27,
+      "split": -47,
+      "gate": 2,
+      "native": {
+        "sha": "cfa1078129ae4dd727684af3ccf954397806ec3524e1638f181edb085bb26ab7",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1455,
+        "exitError": 0.1318,
+        "timeError": 0.2271,
+        "postError": 0.4492
+      },
+      "stress": {
+        "sha": "423f4bf5d0a89ba44fc805124051218cbc561a09f7d4f2f7a0c3f3369c1dffd0",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1911,
+        "exitError": 0.0697,
+        "timeError": 0.2582,
+        "postError": 0.4621
+      }
+    },
+    {
+      "id": "11",
+      "sleeve": -1,
+      "index": 5,
+      "x": 215,
+      "target": 28.5,
+      "split": -26,
+      "gate": 2,
+      "native": {
+        "sha": "ef3f9528116fbb88685167f7ed0e25a501901e5e510c9fcd7df6930e6736836b",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2028,
+        "exitError": 0.1857,
+        "timeError": 0.0424,
+        "postError": 0.0476
+      },
+      "stress": {
+        "sha": "a38ffda8d79b3b758b9c4f7e724f35ec568b058fc284249ff6125c94ccb4fde5",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2496,
+        "exitError": 0.0348,
+        "timeError": 0.1994,
+        "postError": 0.2747
+      }
+    },
+    {
+      "id": "12",
+      "sleeve": 1,
+      "index": 5,
+      "x": 215,
+      "target": 28.5,
+      "split": -26,
+      "gate": 1,
+      "native": {
+        "sha": "b8642367df44547dfa85de5d401c79c55e1772b64c61302038a6a9c314291b51",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1733,
+        "exitError": 0.0377,
+        "timeError": 0.35,
+        "postError": 0.0476
+      },
+      "stress": {
+        "sha": "a11192ae4435b1554e19c039737883aec8e31997bcde570f7c52fe23e31e0756",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2018,
+        "exitError": 0.1406,
+        "timeError": 0.3324,
+        "postError": 0.2747
+      }
+    },
+    {
+      "id": "13",
+      "sleeve": -1,
+      "index": 6,
+      "x": 236,
+      "target": 35,
+      "split": -21,
+      "gate": 2,
+      "native": {
+        "sha": "0ab76ce6868e2d5bc9841d00234f3d6e366032dd1ca173579541b8e7c88a2323",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1557,
+        "exitError": 0.122,
+        "timeError": 0.1596,
+        "postError": 0.0866
+      },
+      "stress": {
+        "sha": "d70af0ef77a2f844ff2f8ad006491799e12eb6f852efda397ba577cf7a27ab18",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1674,
+        "exitError": 0.0888,
+        "timeError": 0.2203,
+        "postError": 0.0823
+      }
+    },
+    {
+      "id": "14",
+      "sleeve": 1,
+      "index": 6,
+      "x": 236,
+      "target": 35,
+      "split": -21,
+      "gate": 1,
+      "native": {
+        "sha": "aa63681191c4b9d3c4b3a7cf803cc01c7bd39c57259a89b8324f8a14d5d65480",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2273,
+        "exitError": 0.1266,
+        "timeError": 0.1643,
+        "postError": 0.1095
+      },
+      "stress": {
+        "sha": "a99e86ea32399d8c7e5922ac6bcaeaab79e7cbbf0c262ab0fc3d4ff533832258",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2652,
+        "exitError": 0.1103,
+        "timeError": 0.0528,
+        "postError": 0.0823
+      }
+    },
+    {
+      "id": "15",
+      "sleeve": -1,
+      "index": 7,
+      "x": 244,
+      "target": -26.5,
+      "split": 40,
+      "gate": 1,
+      "native": {
+        "sha": "74293662ec9cb22aba185940673c2fcd06927e8db57c43460f8c37df89122d28",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.0967,
+        "exitError": 0.111,
+        "timeError": 0.2739,
+        "postError": 0.146
+      },
+      "stress": {
+        "sha": "2f8f14e970012f752d67ab25346113e4feb7a1411a2a512335b45e7bf687f00f",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1242,
+        "exitError": 0.1126,
+        "timeError": 0.3479,
+        "postError": 0.1403
+      }
+    },
+    {
+      "id": "16",
+      "sleeve": 1,
+      "index": 7,
+      "x": 244,
+      "target": -26.5,
+      "split": 40,
+      "gate": 2,
+      "native": {
+        "sha": "fa249ead8c7dd6495f0cea562efefd10301c43f99ee5f593fcfc03909d57297b",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.0974,
+        "exitError": 0.1344,
+        "timeError": 0.6315,
+        "postError": 0.1433
+      },
+      "stress": {
+        "sha": "f2e58f42852aa4af786c13735cd7df9d7ed21593ebbcd16ec9864ecbd773f150",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1424,
+        "exitError": 0.1287,
+        "timeError": 0.5453,
+        "postError": 0.1403
+      }
+    },
+    {
+      "id": "17",
+      "sleeve": -1,
+      "index": 8,
+      "x": 214,
+      "target": 24,
+      "split": -33,
+      "gate": 2,
+      "native": {
+        "sha": "eb9017aa541d98ce986c8be6113cbfbeaf9f2c5a0d6f8b85a85cafcd5223e2e6",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1628,
+        "exitError": 0.0505,
+        "timeError": 0.1702,
+        "postError": 0.1238
+      },
+      "stress": {
+        "sha": "09114fe8ff7afdb98bf8fb464471dd5a21fae1507647e867386193cbeb6105a4",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1813,
+        "exitError": 0.0301,
+        "timeError": 0.2507,
+        "postError": 0.2948
+      }
+    },
+    {
+      "id": "18",
+      "sleeve": 1,
+      "index": 8,
+      "x": 214,
+      "target": 24,
+      "split": -33,
+      "gate": 1,
+      "native": {
+        "sha": "4fdb817d4628c2d2806ffea656b246081c438b79d7f7b33ebe0c9cffccbf4546",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1994,
+        "exitError": 0.2234,
+        "timeError": 0.3034,
+        "postError": 0.1238
+      },
+      "stress": {
+        "sha": "b7c3d1e781e32223b2a47a3afada00261de05cebc958f675146935a8d0d3a208",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.232,
+        "exitError": 0.1135,
+        "timeError": 0.2794,
+        "postError": 0.2792
+      }
+    },
+    {
+      "id": "19",
+      "sleeve": -1,
+      "index": 9,
+      "x": 248,
+      "target": -29.5,
+      "split": 39,
+      "gate": 1,
+      "native": {
+        "sha": "9f377189d015acd4ae0af176ddf86b660e35f223857e1b8c4cc0d384f856b521",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1982,
+        "exitError": 0.002,
+        "timeError": 0.2461,
+        "postError": 0.3864
+      },
+      "stress": {
+        "sha": "a6fc923635fafe82c51157fd82cc8e6283c3ece2baffb5c0fe36c71813439e02",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2427,
+        "exitError": 0.1407,
+        "timeError": 0.1488,
+        "postError": 0.6122
+      }
+    },
+    {
+      "id": "20",
+      "sleeve": 1,
+      "index": 9,
+      "x": 248,
+      "target": -29.5,
+      "split": 39,
+      "gate": 2,
+      "native": {
+        "sha": "91612f438e5ad9d9ec74b8d2cdef70cad9cb481fc19714ba6156d21e3de8be12",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.131,
+        "exitError": 0.2476,
+        "timeError": 0.2974,
+        "postError": 0.3864
+      },
+      "stress": {
+        "sha": "7215f1412b047664c6edaffdc642abb05d6048f5c855eed8a7b5c2ed791ce419",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1724,
+        "exitError": 0.3396,
+        "timeError": 0.2674,
+        "postError": 0.582
+      }
+    },
+    {
+      "id": "21",
+      "sleeve": -1,
+      "index": 10,
+      "x": 249,
+      "target": 33,
+      "split": -26,
+      "gate": 2,
+      "native": {
+        "sha": "12a1d4a60353df7a6766e01eb2f63cbaded82bbfbbf0071af6cc8942cdb84b4a",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1668,
+        "exitError": 0.0419,
+        "timeError": 0.1891,
+        "postError": 0.2927
+      },
+      "stress": {
+        "sha": "abcea6e79ebff231864887913d869927749ee37c989ae8b3912b69d8a5fc75ef",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1706,
+        "exitError": 0.165,
+        "timeError": 0.1424,
+        "postError": 0.4459
+      }
+    },
+    {
+      "id": "22",
+      "sleeve": 1,
+      "index": 10,
+      "x": 249,
+      "target": 33,
+      "split": -26,
+      "gate": 2,
+      "native": {
+        "sha": "74e222fda169497591d1c56bce14a0b22bf0c18118d8a3225e5703deb0004413",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1329,
+        "exitError": 0.0159,
+        "timeError": 0.0189,
+        "postError": 0.2927
+      },
+      "stress": {
+        "sha": "0b3816d3385e67d93f637425f3a4906ebde551d08c5c86ac8a5f96adbca29283",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.152,
+        "exitError": 0.1454,
+        "timeError": 0.129,
+        "postError": 0.4459
+      }
+    },
+    {
+      "id": "23",
+      "sleeve": -1,
+      "index": 11,
+      "x": 227,
+      "target": -35.5,
+      "split": 38,
+      "gate": 1,
+      "native": {
+        "sha": "5599b15dd08cf69f3b4c5bae4ef4ca49db50fbff44271f51da676dce123c73cf",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1408,
+        "exitError": 0.0303,
+        "timeError": 0.0164,
+        "postError": 0.4761
+      },
+      "stress": {
+        "sha": "056ddb8cf01a5aea947afe335b7f67b01803202cebf77ec2f02d82eb6d91ecc9",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1632,
+        "exitError": 0.11,
+        "timeError": 0.0709,
+        "postError": 0.4824
+      }
+    },
+    {
+      "id": "24",
+      "sleeve": 1,
+      "index": 11,
+      "x": 227,
+      "target": -35.5,
+      "split": 38,
+      "gate": 1,
+      "native": {
+        "sha": "5599b15dd08cf69f3b4c5bae4ef4ca49db50fbff44271f51da676dce123c73cf",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1408,
+        "exitError": 0.0303,
+        "timeError": 0.0164,
+        "postError": 0.4761
+      },
+      "stress": {
+        "sha": "056ddb8cf01a5aea947afe335b7f67b01803202cebf77ec2f02d82eb6d91ecc9",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1632,
+        "exitError": 0.11,
+        "timeError": 0.0709,
+        "postError": 0.4824
+      }
+    },
+    {
+      "id": "25",
+      "sleeve": -1,
+      "index": 12,
+      "x": 214,
+      "target": 34,
+      "split": -14,
+      "gate": 1,
+      "native": {
+        "sha": "91fbf90e3ddc6a629530e5f3f68ecbf714abcf215a99d386322d8f21f0a21b01",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1937,
+        "exitError": 0.1889,
+        "timeError": 0.3283,
+        "postError": 0.4698
+      },
+      "stress": {
+        "sha": "778ac20b8cc5a66bb121c4c67ce2d2886ba0e321419f0764dcef3e23497f0b45",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2043,
+        "exitError": 0.0075,
+        "timeError": 0.2575,
+        "postError": 0.4199
+      }
+    },
+    {
+      "id": "26",
+      "sleeve": 1,
+      "index": 12,
+      "x": 214,
+      "target": 34,
+      "split": -14,
+      "gate": 1,
+      "native": {
+        "sha": "242891c759a518e8202450aefb4a79b565322f3eea016f2357f649cc217f8c1d",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1657,
+        "exitError": 0.0232,
+        "timeError": 0.1719,
+        "postError": 0.4686
+      },
+      "stress": {
+        "sha": "76395599e017c228843a258804f057df6d4003fd9ae4807d57694174e7e2d336",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1806,
+        "exitError": 0.0042,
+        "timeError": 0.2414,
+        "postError": 0.4016
+      }
+    },
+    {
+      "id": "27",
+      "sleeve": -1,
+      "index": 13,
+      "x": 207,
+      "target": -31.5,
+      "split": 35,
+      "gate": 1,
+      "native": {
+        "sha": "a5501597ef77146e44646bce76a2c7f1f2f27744cfd067903ee015e102e3f185",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2385,
+        "exitError": 0.2053,
+        "timeError": 0.0313,
+        "postError": 0.1119
+      },
+      "stress": {
+        "sha": "8fa30742308949bb6d6013d5a30fd7097d537a0a6f1870fad0414d796d7e8658",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2485,
+        "exitError": 0.1815,
+        "timeError": 0.0483,
+        "postError": 0.2279
+      }
+    },
+    {
+      "id": "28",
+      "sleeve": 1,
+      "index": 13,
+      "x": 207,
+      "target": -31.5,
+      "split": 35,
+      "gate": 2,
+      "native": {
+        "sha": "3a7700eb70c7b1818a6c5fa5c7c281f71f0e1b50e0e6162696a85208791a203a",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1825,
+        "exitError": 0.1378,
+        "timeError": 0.0427,
+        "postError": 0.1119
+      },
+      "stress": {
+        "sha": "d03886ce30ea0e0af017bd821e1ddb44acd044c30b275dcd71086515e7bb4188",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.235,
+        "exitError": 0.3135,
+        "timeError": 0.0222,
+        "postError": 0.2163
+      }
+    },
+    {
+      "id": "29",
+      "sleeve": -1,
+      "index": 14,
+      "x": 240,
+      "target": -27,
+      "split": 45,
+      "gate": 1,
+      "native": {
+        "sha": "3b8a96307c72dc876f6194a01802a9d4f336ae8d6e133ed4cc810cc455f7a89c",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1673,
+        "exitError": 0.0443,
+        "timeError": 0.1728,
+        "postError": 0.0305
+      },
+      "stress": {
+        "sha": "9230b5dc96e6417986b7d6563148cbdacef1356bbbf417687131b5587fda8ddb",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.18,
+        "exitError": 0.1047,
+        "timeError": 0.185,
+        "postError": 0.011
+      }
+    },
+    {
+      "id": "30",
+      "sleeve": 1,
+      "index": 14,
+      "x": 240,
+      "target": -27,
+      "split": 45,
+      "gate": 2,
+      "native": {
+        "sha": "83fa962dd6c62994fbcaaad20ba89b0bff3323e111b38f57649acdbb19c322ad",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1803,
+        "exitError": 0.1088,
+        "timeError": 0.0251,
+        "postError": 0.0305
+      },
+      "stress": {
+        "sha": "314350049bb3f5707eced6b32872b38547ccf6e84b58a4557ccac64b73787de7",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2019,
+        "exitError": 0.2775,
+        "timeError": 0.0206,
+        "postError": 0.011
+      }
+    },
+    {
+      "id": "31",
+      "sleeve": -1,
+      "index": 15,
+      "x": 207,
+      "target": 21.5,
+      "split": -40,
+      "gate": 2,
+      "native": {
+        "sha": "b3b2774bfa04980915350144be5c311ed8c91ebdf61f3a9fd0e9d3fc2b53c6ad",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1776,
+        "exitError": 0.0607,
+        "timeError": 0.1435,
+        "postError": 0.108
+      },
+      "stress": {
+        "sha": "4a9b43888217b4a6f310bf6b077b663c98c96021b5d50fc02c26db1be2ed6092",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2219,
+        "exitError": 0.0819,
+        "timeError": 0.0432,
+        "postError": 0.3287
+      }
+    },
+    {
+      "id": "32",
+      "sleeve": 1,
+      "index": 15,
+      "x": 207,
+      "target": 21.5,
+      "split": -40,
+      "gate": 2,
+      "native": {
+        "sha": "b3b2774bfa04980915350144be5c311ed8c91ebdf61f3a9fd0e9d3fc2b53c6ad",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1776,
+        "exitError": 0.0607,
+        "timeError": 0.1435,
+        "postError": 0.108
+      },
+      "stress": {
+        "sha": "4a9b43888217b4a6f310bf6b077b663c98c96021b5d50fc02c26db1be2ed6092",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2219,
+        "exitError": 0.0819,
+        "timeError": 0.0432,
+        "postError": 0.3287
+      }
+    },
+    {
+      "id": "33",
+      "sleeve": -1,
+      "index": 16,
+      "x": 226,
+      "target": 32,
+      "split": -26,
+      "gate": 2,
+      "native": {
+        "sha": "203265a1276d313641220eff805f85b0800fded886f8825dbdde31ee25896add",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1874,
+        "exitError": 0.0201,
+        "timeError": 0.3425,
+        "postError": 0.2633
+      },
+      "stress": {
+        "sha": "46f30e92260cca4595a82bf2c1a778ecabde6af9c4a14bf32ed6b1566a1b66de",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2319,
+        "exitError": 0.1612,
+        "timeError": 0.4895,
+        "postError": 0.3728
+      }
+    },
+    {
+      "id": "34",
+      "sleeve": 1,
+      "index": 16,
+      "x": 226,
+      "target": 32,
+      "split": -26,
+      "gate": 2,
+      "native": {
+        "sha": "203265a1276d313641220eff805f85b0800fded886f8825dbdde31ee25896add",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1874,
+        "exitError": 0.0201,
+        "timeError": 0.3425,
+        "postError": 0.2633
+      },
+      "stress": {
+        "sha": "46f30e92260cca4595a82bf2c1a778ecabde6af9c4a14bf32ed6b1566a1b66de",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2319,
+        "exitError": 0.1612,
+        "timeError": 0.4895,
+        "postError": 0.3728
+      }
+    },
+    {
+      "id": "35",
+      "sleeve": -1,
+      "index": 17,
+      "x": 253,
+      "target": 28.5,
+      "split": -31,
+      "gate": 2,
+      "native": {
+        "sha": "b0ac08aa4b55b745ac1636a5bc1d92076cea30c40543294d4fc76bdcfcc6725c",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1277,
+        "exitError": 0.172,
+        "timeError": 0.003,
+        "postError": 0.1249
+      },
+      "stress": {
+        "sha": "f2f57639d3ac036e2352726b60c61e3fcf71500452166616ec443aa61331106b",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1555,
+        "exitError": 0.0734,
+        "timeError": 0.0662,
+        "postError": 0.0137
+      }
+    },
+    {
+      "id": "36",
+      "sleeve": 1,
+      "index": 17,
+      "x": 253,
+      "target": 28.5,
+      "split": -31,
+      "gate": 2,
+      "native": {
+        "sha": "b0ac08aa4b55b745ac1636a5bc1d92076cea30c40543294d4fc76bdcfcc6725c",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1277,
+        "exitError": 0.172,
+        "timeError": 0.003,
+        "postError": 0.1249
+      },
+      "stress": {
+        "sha": "f2f57639d3ac036e2352726b60c61e3fcf71500452166616ec443aa61331106b",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1555,
+        "exitError": 0.0734,
+        "timeError": 0.0662,
+        "postError": 0.0137
+      }
+    },
+    {
+      "id": "37",
+      "sleeve": -1,
+      "index": 18,
+      "x": 228,
+      "target": 29,
+      "split": -27,
+      "gate": 1,
+      "native": {
+        "sha": "2b9638ca0b59e10d760374fd0d503070fca3c2806ae66f1eedec09e48ed93d7d",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2231,
+        "exitError": 0.132,
+        "timeError": 0.0009,
+        "postError": 0.0403
+      },
+      "stress": {
+        "sha": "485871809cbeadfb650c418ddf9d60cbf03884318b90b21d497f176c1ee7d8d9",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2306,
+        "exitError": 0.134,
+        "timeError": 0.0909,
+        "postError": 0.085
+      }
+    },
+    {
+      "id": "38",
+      "sleeve": 1,
+      "index": 18,
+      "x": 228,
+      "target": 29,
+      "split": -27,
+      "gate": 1,
+      "native": {
+        "sha": "927f078d54d8eafc6e837678b89f1d6d4b556fbdb4bf3675fee20cd4263489bc",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2242,
+        "exitError": 0.1807,
+        "timeError": 0.1447,
+        "postError": 0.0403
+      },
+      "stress": {
+        "sha": "dd47a10fb3a193045616f8495bf6b47d8c2cbb03c5c83c168f2ada2fd8c07434",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2107,
+        "exitError": 0.1036,
+        "timeError": 0.1957,
+        "postError": 0.085
+      }
+    },
+    {
+      "id": "39",
+      "sleeve": -1,
+      "index": 19,
+      "x": 222,
+      "target": -19.5,
+      "split": 53,
+      "gate": 2,
+      "native": {
+        "sha": "011dc0442d00bca1a2ae229bb384276161ec0c71a69866b4d152ca716582670f",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1751,
+        "exitError": 0.1592,
+        "timeError": 0.0516,
+        "postError": 0.0638
+      },
+      "stress": {
+        "sha": "5bf85a557f05fa2ba2917c11ce21b4d2be4ef645ddbb5d85c2ff1f4df4bf668f",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1911,
+        "exitError": 0.1333,
+        "timeError": 0.0345,
+        "postError": 0.1354
+      }
+    },
+    {
+      "id": "40",
+      "sleeve": 1,
+      "index": 19,
+      "x": 222,
+      "target": -19.5,
+      "split": 53,
+      "gate": 2,
+      "native": {
+        "sha": "ff44914c9b4d9714fb752b2e6e26dd4fbfcc328bbe9ccff6805dbd453cf07549",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1746,
+        "exitError": 0.1159,
+        "timeError": 0.0765,
+        "postError": 0.0638
+      },
+      "stress": {
+        "sha": "d3ba086a09c253b08e91a742eb5046b5091a94bd83a97394f1f7cb9f74c1a5ab",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2069,
+        "exitError": 0.2306,
+        "timeError": 0.0224,
+        "postError": 0.1267
+      }
+    },
+    {
+      "id": "41",
+      "sleeve": -1,
+      "index": 20,
+      "x": 234,
+      "target": 30,
+      "split": -20,
+      "gate": 2,
+      "native": {
+        "sha": "3fa5a6f4a13b44be68a0ad0c8f2aff28bb67d024a92f2209c64e261d8b138bad",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1971,
+        "exitError": 0.1977,
+        "timeError": 0.218,
+        "postError": 0.1995
+      },
+      "stress": {
+        "sha": "be85b3166836f4db5efb2e827d2a10156c088efb4e3f73531213370a95a2d8a4",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2141,
+        "exitError": 0.245,
+        "timeError": 0.2596,
+        "postError": 0.3125
+      }
+    },
+    {
+      "id": "42",
+      "sleeve": 1,
+      "index": 20,
+      "x": 234,
+      "target": 30,
+      "split": -20,
+      "gate": 1,
+      "native": {
+        "sha": "4038b0476416f204ea7dcba4839d04890ea83f19ee2ef689a17a27efa5b7a6ed",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1978,
+        "exitError": 0.0714,
+        "timeError": 0.1826,
+        "postError": 0.1995
+      },
+      "stress": {
+        "sha": "cb92298d209a276ea3b5a4f12c87a2528fa4a552da940b8bbc5bd7a06effc901",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2384,
+        "exitError": 0.1039,
+        "timeError": 0.0075,
+        "postError": 0.3125
+      }
+    },
+    {
+      "id": "43",
+      "sleeve": -1,
+      "index": 21,
+      "x": 237,
+      "target": -30.5,
+      "split": 44,
+      "gate": 1,
+      "native": {
+        "sha": "74be8edbef9a16ade44cf0371fd24b435332d82855b54bfc52df103d375ef7ed",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1629,
+        "exitError": 0.1615,
+        "timeError": 0.2128,
+        "postError": 0.2724
+      },
+      "stress": {
+        "sha": "e488e6a6aed0e039aac0e48400461909f81988d20242664afe13d15c0bd77e05",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1626,
+        "exitError": 0.1284,
+        "timeError": 0.046,
+        "postError": 0.443
+      }
+    },
+    {
+      "id": "44",
+      "sleeve": 1,
+      "index": 21,
+      "x": 237,
+      "target": -30.5,
+      "split": 44,
+      "gate": 1,
+      "native": {
+        "sha": "d1e1a840982c6028bf3dde6f4b155df95d993b0393dd3f5708b5626a9ee3bb29",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1968,
+        "exitError": 0.1943,
+        "timeError": 0.1794,
+        "postError": 0.2724
+      },
+      "stress": {
+        "sha": "212eee164b2bdb17b7d66d2912b46f44c3c5a7f44d832d1fc69cfd813912d7c7",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1736,
+        "exitError": 0.1196,
+        "timeError": 0.2739,
+        "postError": 0.4491
+      }
+    },
+    {
+      "id": "45",
+      "sleeve": -1,
+      "index": 22,
+      "x": 251,
+      "target": -26,
+      "split": 25,
+      "gate": 1,
+      "native": {
+        "sha": "5fd1066f02cb5f938d607970aef1b98eb7291569040f8a93ea72f96ce45c560b",
+        "observed": 1,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1724,
+        "exitError": 0.0548,
+        "timeError": 0.2336,
+        "postError": 0.1715
+      },
+      "stress": {
+        "sha": "bedbd7aa65e8b4623b3d9cf19574d1b5d0d61a5e96bc814bc10d20ac0f8ea60b",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1686,
+        "exitError": 0.1217,
+        "timeError": 0.0722,
+        "postError": 0.2387
+      }
+    },
+    {
+      "id": "46",
+      "sleeve": 1,
+      "index": 22,
+      "x": 251,
+      "target": -26,
+      "split": 25,
+      "gate": 2,
+      "native": {
+        "sha": "96410d6af778a68f07af108d70a8d2b541757d9b2615769db35827d54866cf02",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1737,
+        "exitError": 0.068,
+        "timeError": 0.1028,
+        "postError": 0.1724
+      },
+      "stress": {
+        "sha": "da5ba09327cd2751d00a794b5264b98153cdceb7a2a3f83dcca64635cfaa3f5a",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.153,
+        "exitError": 0.0231,
+        "timeError": 0.2037,
+        "postError": 0.2179
+      }
+    },
+    {
+      "id": "47",
+      "sleeve": -1,
+      "index": 23,
+      "x": 238,
+      "target": 21.5,
+      "split": -52,
+      "gate": 2,
+      "native": {
+        "sha": "bffeacb8db997498a77dc7e14633f5716ac18461a741ae0e343ac9fce9d16ebe",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.2111,
+        "exitError": 0.0274,
+        "timeError": 0.1356,
+        "postError": 0.0038
+      },
+      "stress": {
+        "sha": "be463fa2e978c0fb1206f1b162f606786182b57c926b3a9e8916adbf282c5100",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.1807,
+        "exitError": 0.0142,
+        "timeError": 0.2217,
+        "postError": 0.1115
+      }
+    },
+    {
+      "id": "48",
+      "sleeve": 1,
+      "index": 23,
+      "x": 238,
+      "target": 21.5,
+      "split": -52,
+      "gate": 2,
+      "native": {
+        "sha": "9f581980e178063b0bcf0671b99ef6871451bbb178feb06e5c6f6f80fa79ec6f",
+        "observed": 2,
+        "status": "correct",
+        "reasons": [],
+        "tracked": 144,
+        "positionMAE": 0.1874,
+        "exitError": 0.1661,
+        "timeError": 0.3331,
+        "postError": 0.0041
+      },
+      "stress": {
+        "sha": "77ef83a369e934d1f8780bbfde786bccaf23bafdb35a2bb02e928fcdbe053eff",
+        "observed": 0,
+        "status": "unresolved",
+        "reasons": [
+          "Unresolved clock markers",
+          "Missing or ambiguous exit light"
+        ],
+        "tracked": 144,
+        "positionMAE": 0.2114,
+        "exitError": 0.1093,
+        "timeError": 0.2846,
+        "postError": 0.1115
+      }
+    }
+  ]
+}

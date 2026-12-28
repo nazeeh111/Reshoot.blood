@@ -107,6 +107,7 @@ These papers motivate the design. Their reported scores are not compared to this
 | Work | Decision in Reshoot |
 | --- | --- |
 | [Image-Space Physical Problem Solving](https://arxiv.org/abs/2612.35777) | Check a visual edit by executing its recovered command and comparing outcomes. Keep motion quality separate from final gate agreement. |
+| [Same Look, Different Physics](https://arxiv.org/abs/2612.07122) | A close precedent for active identification of hidden properties in visually matching objects. Here the source movies match byte for byte. We score both a paired information limit and the value of one paid command on other positions. |
 | [Observation bottlenecks in predictive world models](https://arxiv.org/abs/2610.02860) | Construct a physical ambiguity before rendering. Verify exact trajectory equality and test the information added by a paid observation. |
 | [WorldPACE](https://arxiv.org/abs/2612.40834) and [WorldEcho](https://arxiv.org/abs/2608.24885) | Ground predictions in controlled action changes and measure state trajectories, including commands outside the demonstration. |
 | [TwinTrial](https://arxiv.org/abs/2612.26425) and [SCAPE](https://arxiv.org/abs/2608.19425) | Keep per-scenario matching, a separate simulator and an explicit transfer failure. |
