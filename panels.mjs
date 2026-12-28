@@ -33,6 +33,8 @@ const evidence=app=>{
 
 const commands=[
   ['view','fork','Open the twin lab','twins'],['view','pulse','Audit the minimum repeatable edit','bound'],
+  ['view','pulse','Compare probes across 100 fresh repeats','choice'],
+  ['view','video','Camera check · measure video pixels','optics'],
   ['view','chart','Original benchmark and replication','original'],
   ['view','edit','Return to studio','editor'],['run','lock','Lock predictions and run'],['demo','film','Play demonstration'],
   ['view','search','Search for a failure','discover'],['view','stack','Open takes','trials'],['view','chart','View benchmark','study'],
@@ -56,6 +58,8 @@ export function dialogContent(key,app,escape,metrics,events){
         option('catalog','list','Browse all failures')];
     }
     case 'file':return ['Experiments',
+      option('view','pulse','Probe choice','Inspect all 100 randomized blocks from layout 29','choice')+
+      option('view','video','Camera check','Track a recording and estimate an editable setup','optics')+
       option('view','fork','Twin lab','Compare the hidden responses on two matching worlds','twins')+
       option('example','target','Grazing contact','Smallest passing edit on rig A · +1.25 mm','doc')+
       option('example','fork','Repeat on both rigs','Common passing edit · +1.75 mm','shared')+
@@ -81,7 +85,7 @@ export function dialogContent(key,app,escape,metrics,events){
     case 'help':return ['Using Reshoot.blood',
       '<div class="stack"><p>Pause at a frame. Drag the red post up or down, or change the offset in 0.25 mm steps. The lines show where two models expect the edited marble to go.</p>'+
       '<p><strong>Lock &amp; run</strong> saves both forecasts before a new simulated take. Each edit resets the rig and moves the post before release. Test 20 pairs to check whether the change repeats.</p>'+
-      '<div class="keys">'+[['Space','Play or pause'],['←  →','Step a frame'],['Shift + ←  →','Step 10 frames'],['[  ]','Move the post'],['Z  /  F','Magnify or focus'],['R','Lock and run'],['M','Go to the edit'],['⌘ / Ctrl + K','Command menu'],['1 – 5','Change workspace'],['6','Twin lab'],['Esc','Close or stop demo']].map(([k,t])=>'<div class="row"><span>'+t+'</span><kbd>'+k+'</kbd></div>').join('')+'</div></div>'+
+      '<div class="keys">'+[['Space','Play or pause'],['←  →','Step a frame'],['Shift + ←  →','Step 10 frames'],['[  ]','Move the post'],['Z  /  F','Magnify or focus'],['R','Lock and run'],['M','Go to the edit'],['⌘ / Ctrl + K','Command menu'],['1 – 5','Change workspace'],['6','Twin lab'],['7','Camera check'],['Esc','Close or stop demo']].map(([k,t])=>'<div class="row"><span>'+t+'</span><kbd>'+k+'</kbd></div>').join('')+'</div></div>'+
       option('demo','film','Play the demonstration')+option('sheet','list','View commands','','commands')+external('README.md','Documentation on GitHub')];
     case 'commandsPlan':return ['Compiled motion',
       '<p>'+rig.label+' · Simulation only. The edit is anchored to frame '+(p.editFrame+1)+'. The carriage moves before the new release.</p>'+
