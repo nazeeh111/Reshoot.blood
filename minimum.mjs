@@ -1,11 +1,13 @@
 import {rigs,digest,mix} from './core.mjs';
-import {grid,orderPairs,verdict} from './search.mjs';
-import {acquire} from './apparatus.mjs';
+import {grid,verdict} from './search.mjs';
+import {resample,stream} from './streams.mjs';
+import {permute} from './surface.mjs';
 
 // A separate, intentionally expensive minimum check. Give both builds
 // all the shorter alternatives and both signs before choosing a setting.
 // Search costs and the final fresh repeats are kept outside the benchmark.
 export async function minimum(e,doc,site,namespace,hashes,persist,progress=()=>{}){
+  if(doc.startY!==Number(doc.startY.toFixed(4)))throw Error('Enter a source with at most four decimal places');
   const profiles=[rigs.A,rigs.B];
   const [pool,second]=profiles.map(r=>grid(e,doc,r));
   const candidates=pool.map(c=>[c,second.find(b=>b.delta===c.delta)]).filter(([,b])=>!!b)
@@ -17,7 +19,9 @@ export async function minimum(e,doc,site,namespace,hashes,persist,progress=()=>{
   const phases=['scan','repeat'];
   // Preassign all possible streams before any outcome. The namespace,
   // protocol version and experiment determine the entire sampling order.
-  const samples=(phase,c,r,i,arm)=>mix('minimum/1',namespace,phase,c.delta,r.id,i,arm);
+  const root=mix(namespace,'minimum/2');
+  const samples=(phase,c,r,i,arm)=>permute(root^(
+    (((Math.round(c.delta*4)+48)*2+Number(phase==='repeat'))*2+Number(r.id==='B'))*64+i*2+arm));
   for(const p of phases)for(const c of candidates)for(const r of profiles){
     for(let i=0;i<20;i++)for(const arm of [0,1]){
       const seed=samples(p,c,r,i,arm);
@@ -25,22 +29,23 @@ export async function minimum(e,doc,site,namespace,hashes,persist,progress=()=>{
       ids.add(seed);
     }
   }
-  const frozen=structuredClone({format:'minimum/1',source:'simulation',doc,site,namespace,hashes,
+  const frozen=structuredClone({format:'minimum/2',sampling:'splitmix-blocks/1',source:'simulation',doc,site,namespace,hashes,
     profiles:profiles.map(x=>x.id),candidates,stepMM:.25,radiusMM:12,pairs:20,minimumForward:19});
   const id=await digest(frozen);
-  await persist({id,frozen});
+  await persist({id,frozen:structuredClone(frozen)});
   let releases=0;
   function test(c,phase){
     const beliefs=c.calls;
     const trials=profiles.map((rig,j)=>{
-      const order=orderPairs(mix(namespace,phase,'order',rig.id,c.delta));
+      const coin=stream(samples(phase,c,rig,20,0),2);
+      const order=Array.from({length:20},()=>coin()<.5?[0,1]:[1,0]);
       const pairs=[],raw=[];
       for(const [i,arms] of order.entries()){
         const results=[];
         for(const arm of arms){
           const seed=samples(phase,c,rig,i,arm);
           const targetY=arm?c.targetY:frozen.doc.startY;
-          const {readout}=acquire(e,{...frozen.doc,targetY},rig,frozen.site,seed);
+          const {readout}=resample(e,{...frozen.doc,targetY},rig,frozen.site,seed);
           raw.push({pair:i,arm,seed,readout});
           results[arm]=readout.gate;releases++;
         }

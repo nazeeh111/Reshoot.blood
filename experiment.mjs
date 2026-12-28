@@ -1,5 +1,10 @@
 import { estimate,grid,rank,orderPairs,verdict,baselineN,nextProbe,reliable } from './search.mjs';
 import {acquire} from './apparatus.mjs';
+import {permute} from './surface.mjs';
+import {resample,stream} from './streams.mjs';
+
+const sampler=blocks=>blocks?{sampling:'splitmix-blocks/1'}:{};
+const observation=(blocks,...args)=>(blocks?resample:acquire)(...args);
 import {mix,round,vector,rigs,digest,validate} from './core.mjs';
 
 export function modelLock(e,doc,rig,hashes) {
@@ -29,11 +34,11 @@ export function linkClock(e,doc,rig,obs,control) {
 
 // Every sink must finish persisting the lock before the first outcome.
 // A receipt is a reproducible record, never an authorization for motion.
-export async function capture(e,doc,rig,site,seed,hashes,persist) {
-  const frozen=JSON.parse(JSON.stringify({...modelLock(e,doc,rig,hashes),seed,site}));
+export async function capture(e,doc,rig,site,seed,hashes,persist,blocks=false) {
+  const frozen=JSON.parse(JSON.stringify({...modelLock(e,doc,rig,hashes),seed,site,...sampler(blocks)}));
   const id=await digest(frozen);
-  await persist({id,frozen});
-  const shot=acquire(e,frozen.doc,rig,site,seed,true);
+  await persist({id,frozen:structuredClone(frozen)});
+  const shot=observation(blocks,e,frozen.doc,rig,frozen.site,seed,true);
   const clock=linkClock(e,frozen.doc,rig,shot.obs,shot.control);
   const {trace,...values}=shot.obs;
   const receipt={id,frozen,readout:shot.readout,clock,control:shot.control,values};
@@ -50,25 +55,27 @@ export async function verifyTake(e,entry,hashes) {
   if(await digest(receipt)!==receiptHash)throw Error('Take digest does not match');
   const rebuilt=await capture(e,doc,rigs[rig],site,seed,hashes,async({id})=>{
     if(id!==receipt.id)throw Error('Prediction or engine mismatch');
-  });
+  },receipt.frozen.sampling==='splitmix-blocks/1');
   if(rebuilt.receiptHash!==receiptHash)throw Error('Replay did not match the recorded outcome');
   return rebuilt;
 }
 
-export async function confirmEdit(e,d,rig,site,namespace,hashes,persist,notify=()=>{}) {
+export async function confirmEdit(e,d,rig,site,namespace,hashes,persist,notify=()=>{},blocks=false) {
   const before=modelLock(e,d,rig,hashes);
   if(!before.eligible)throw Error('This edit does not meet joint confidence');
-  const order=orderPairs(mix(namespace,'order'));
-  const frozen={...before,order,namespace,site};
+  const root=mix(namespace,'confirm');
+  const coin=stream(permute(root),2);
+  const order=blocks?Array.from({length:20},()=>coin()<.5?[0,1]:[1,0]):orderPairs(mix(namespace,'order'));
+  const frozen={...before,order,namespace,site,...sampler(blocks)};
   const id=await digest(frozen);
-  await persist({id,frozen});
+  await persist({id,frozen:structuredClone(frozen)});
   const pairs=[],raw=[];
   for(const [i,arms] of order.entries()){
     const results=[];
     for(const arm of arms){
-      const key=mix(namespace,'fresh',i,arm);
+      const key=blocks?permute(root^(i*2+arm+1)):mix(namespace,'fresh',i,arm);
       const targetY=arm?d.targetY:d.startY;
-      const {readout}=acquire(e,{...d,targetY},rig,site,key);
+      const {readout}=observation(blocks,e,{...d,targetY},rig,site,key);
       results[arm]=readout.gate;
       raw.push({pair:i,arm,key,readout});
     }
@@ -78,17 +85,17 @@ export async function confirmEdit(e,d,rig,site,namespace,hashes,persist,notify=(
   return {id,frozen,raw,pairs,...verdict(pairs,before.predicted)};
 }
 
-export async function searchEdit(e,doc,rig,site,namespace,hashes,persist){
+export async function searchEdit(e,doc,rig,site,namespace,hashes,persist,blocks=false){
   const pool=grid(e,doc,rig);
   if(!pool.length)throw Error('No reachable edit meets joint confidence');
-  const before={...modelLock(e,{...doc,targetY:doc.startY},rig,hashes),namespace,site,
+  const before={...modelLock(e,{...doc,targetY:doc.startY},rig,hashes),namespace,site,...sampler(blocks),
     grid:pool.map(c=>({targetY:c.targetY,confidence:c.confidence}))};
   const id=await digest(before);
-  await persist({id,frozen:before});
+  await persist({id,frozen:structuredClone(before)});
   const raw=[];
   const take=(targetY,stage,i)=>{
-    const key=mix(namespace,stage,i,targetY);
-    const {readout}=acquire(e,{...doc,targetY},rig,site,key);
+    const key=blocks?permute(mix(namespace,'discovery')^raw.length):mix(namespace,stage,i,targetY);
+    const {readout}=observation(blocks,e,{...doc,targetY},rig,site,key);
     raw.push({key,stage,targetY,readout});
     return readout;
   };
