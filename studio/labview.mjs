@@ -1,3 +1,4 @@
+import {twinHash} from './link.mjs';
 import {icon} from './icons.mjs';
 import {labels} from './core.mjs';
 import {rawFrame,fitted,pathPoints,timecode} from './viewer.mjs';
@@ -23,13 +24,13 @@ export function twinState(app,index=28,restored=null) {
   const j=which(t,restored?.result);
   return {t,q,method,j,probe:restored?.probe??null,result:restored?.result??null,
     rep:restored?.result?.record.test.frozen.rep??0,frame:restored?143:69,
-    display:restored?'test':'source',speed:.5,dots:true};
+    display:restored?'test':'source',speed:.5,dots:true,zoom:false};
 }
 
 function twinHeading(s,count){
   const {t}=s,n=t.index+1;
   return '<div class="twin-title"><div><h2>Hidden contact</h2>'+
-    '<p>Two identical source clips hide different impact responses. Use one probe to tell them apart.</p></div>'+
+    '<p>One probe reveals how two matching setups respond to impact.</p></div>'+
     '<div class="layout-chooser controls">'+monoButton('previous','Previous layout','previous',n===1)+
       '<label>Layout <input id="layoutNo" type="number" min="1" max="'+count+'" value="'+n+'" aria-label="Layout number"> of '+count+'</label>'+
       monoButton('next','Next layout','next',n===count)+monoButton('share','Copy layout link','copy')+'</div></div>';
@@ -45,7 +46,9 @@ function filmstrip(s){
 }
 function instrument(s,k){
   return '<section class="twin-monitor"><div class="row"><h3><i></i>Twin '+(k+1)+'</h3><span class="mono" id="reading'+k+'"></span></div>'+
-    '<canvas class="pair-camera" id="twin'+k+'" width="1052" height="544" role="img" aria-label="Twin '+(k+1)+' simulated view"></canvas>'+
+    '<div class="pair-frame"><canvas class="pair-camera" id="twin'+k+'" width="1052" height="544" role="img" aria-label="Twin '+(k+1)+' simulated view"></canvas>'+
+    (s.result?'':'<button type="button" class="pair-drag" id="dragPost'+k+'" aria-label="Adjust the post"></button>')+
+    '<span class="pair-scale" id="scale'+k+'" hidden></span></div>'+
     '<div id="prediction'+k+'" class="twin-forecast"></div></section>';
 }
 function choices(s){
@@ -56,7 +59,7 @@ function choices(s){
     const pair=record.test.records.map(r=>labels[r.readout.gate]);
     return '<div id="pairPending" role="status">Both predictions locked · Recording the test</div><div class="twin-answer"><div><h3 id="answerHead" tabindex="-1">'+(pair[0]===pair[1]?'Both twins reached '+pair[0]:'Twin 1 reached '+pair[0]+' and Twin 2 reached '+pair[1])+'</h3>'+
       '<p>Exit separation <strong>'+delta.toFixed(2)+' mm</strong> · Test Y '+format(t.targets[j])+' mm · Repeat '+(s.rep+1)+' of 3</p></div>'+
-      '<div class="actions">'+button('again','Change test','reset')+button('record','Save twin record','download','primary')+'</div></div>';
+      '<div class="actions">'+button('again','Change test','reset')+button('shareRecord','Copy replay link','copy')+button('record','Save twin record','download','primary')+'</div></div>';
   }
   if(!probe){
     const max=Math.max(1e-9,...t.gains);
@@ -67,14 +70,14 @@ function choices(s){
       '<div class="gain-bars" role="group" aria-label="Probe positions">'+t.probes.map((y,i)=>
         '<button type="button" '+pressed(q===y)+' data-twin="position" data-idx="'+i+'" aria-label="Probe Y '+y+' millimeters, estimated reduction '+t.gains[i].toFixed(4)+'" title="Y '+format(y)+' mm · '+t.gains[i].toFixed(4)+' expected reduction"><b style="height:'+Math.max(4,100*t.gains[i]/max)+'%"></b></button>').join('')+'</div></div>'+
         button('probe','Run probe','pulse','primary')+'</div>'+
-        '<p class="note">Each bar is one reachable position. A taller bar means this probe could teach the model more about other moves. The ring marks the proposed post.</p>';
+        '<p class="note">Drag either ring or pick a bar. Taller bars estimate a larger reduction in prediction error on other moves.</p>';
   }
   return '<div class="probe-picker"><div class="probe-select"><label for="repeatNo">Choose a different edit</label>'+
     '<select id="repeatNo" aria-label="Scored repetition">'+[0,1,2].map(i=>'<option value="'+i+'"'+selected(s.rep,i)+'>Repeat '+(i+1)+' of 3</option>').join('')+'</select></div>'+
     '<div class="query-rail"><div class="row"><label for="scoredY">Test position</label><span class="mono" id="targetY">Y '+format(t.targets[j])+' mm</span></div>'+
     '<input id="scoredY" type="range" min="0" max="'+(t.targets.length-1)+'" value="'+j+'"></div>'+
     button('test','Lock &amp; test','lock','primary')+'</div>'+
-    '<p class="note">The test is a new position. Both predictions lock before either test runs. The graphic shows a replay of the probe until you press Lock &amp; test.</p>';
+    '<p class="note">Drag either ring to try a new position. Dots show the predicted test over the probe footage. Both forecasts lock before either test runs.</p>';
 }
 function table(s){
   const {t,q,probe,j,result}=s;
@@ -97,13 +100,20 @@ function table(s){
 }
 export function twinMarkup(s,count){
   return '<div class="inside lab-inside">'+twinHeading(s,count)+
-    '<div class="twin-instruments">'+instrument(s,0)+instrument(s,1)+'</div>'+filmstrip(s)+
+    '<div class="row twin-options"><div class="controls">'+
+    '<button data-twin="zoom" id="pairZoom" class="plain" '+pressed(s.zoom)+'>'+icon('zoom')+'Contact</button>'+
+    (s.probe?'<button data-twin="dots" id="pairDots" class="plain" '+pressed(s.dots)+'>'+icon('pulse')+'Forecasts</button>':'')+'</div>'+
+    '<span class="note" id="pairGuide"></span>'+
+    (!s.result?'<button class="plain mobile-next" data-twin="jump">'+(s.probe?'Test settings':'Probe settings')+icon('down')+'</button>':'')+
+    '</div><div class="twin-instruments">'+instrument(s,0)+instrument(s,1)+'</div>'+filmstrip(s)+
     '<div class="twin-controls">'+choices(s)+'</div>'+
     '<div class="row twin-foot"><div class="actions">'+button('reset','Start over','reset','plain')+
+    (s.t.index===28?'<button data-action="view" data-value="choice" class="plain">'+icon('pulse')+'100 fresh repeats</button>':'')+
     (s.result?button('send','Try geometry on A','edit','plain'):'')+
+    '<button data-action="camera-clip" data-value="'+(s.t.index===28&&s.q===26.25&&s.result&&s.t.targets[s.j]===27&&s.rep===0?'test-2':'source-1')+'" class="plain">'+icon('video')+'Video from layout 29</button>'+
     '<button data-action="view" data-value="study" class="plain">'+icon('chart')+'Compare methods</button></div>'+
     '<span class="note">C2 simulation · '+(s.probe?('Probe Y '+format(s.q)+' mm'):'8 controls per twin')+'</span></div>'+
-    table(s)+'</div>';
+    '<input hidden readonly class="wide mono" id="pairLink" aria-label="Replay or layout link">'+table(s)+'</div>';
 }
 
 function drawMonitor(s,k,ms,assets,node){
@@ -113,6 +123,10 @@ function drawMonitor(s,k,ms,assets,node){
   if(!frame)return;
   const {ctx,width,height}=frame;
   ctx.save();ctx.scale(width/526,height/272);
+  const zoom=s.zoom?2.75:1;
+  const midX=d.postX+33,midY=129+(d.chuteY+d.startY)*.4602524;
+  const dx=s.zoom?263-zoom*midX:0,dy=s.zoom?136-zoom*midY:0;
+  ctx.translate(dx,dy);ctx.scale(zoom,zoom);
   rawFrame(ctx,assets,clip,ms);
   const y=(b,z=9)=>136+b*.92050485345-z*.39073112849;
   ctx.beginPath();ctx.setLineDash([3,2]);ctx.lineWidth=1;
@@ -124,21 +138,35 @@ function drawMonitor(s,k,ms,assets,node){
     ctx.lineWidth=2.8;ctx.strokeStyle='#1212149c';ctx.stroke();
     ctx.lineWidth=1.45;ctx.strokeStyle='#fcfcfe';ctx.stroke();
   }
-  if(s.display==='test'){
-    const path=s.result.record.test.frozen.predictions[k].path;
+  if(s.dots&&s.probe&&s.display!=='source'){
+    const path=s.probe.receipt.predictions[s.j][k].path;
     ctx.strokeStyle=colors[k];ctx.lineWidth=1.6;ctx.setLineDash([4,4]);ctx.beginPath();
     const points=path.map((o,i)=>[33+d.postX+(410-d.postX)*i/5,y(o)]);
     points.forEach(([x,z],i)=>i?ctx.lineTo(x,z):ctx.moveTo(x,z));ctx.stroke();
     ctx.setLineDash([]);ctx.fillStyle=colors[k];ctx.strokeStyle='#171719';
     for(const [x,z] of points){ctx.beginPath();ctx.arc(x,z,3.2,0,Math.PI*2);ctx.fill();ctx.stroke()}
-  }else if(!s.result){
-    const cy=y(s.probe?s.t.targets[s.j]:s.q,16),cx=d.postX+33;
+  }
+  if(!s.result){
+    const yn=s.probe?s.t.targets[s.j]:s.q;
+    const cy=y(yn,16),cx=d.postX+33;
+    const handle=document.getElementById('dragPost'+k);
+    handle.style.left=(dx+cx*zoom)*100/526+'%';
+    handle.style.top=(dy+cy*zoom)*100/272+'%';
+    handle.style.width=handle.style.height=Math.max(36,42*zoom*width/526)+'px';
+    handle.setAttribute('aria-label','Twin '+(k+1)+' '+(s.probe?'test':'probe')+' post Y '+format(yn)+' millimeters. Drag or use up and down arrows.');
+    handle.title='Y '+format(yn)+' mm';
     ctx.setLineDash([5,3]);ctx.strokeStyle=colors[k];ctx.lineWidth=1.5;
     ctx.beginPath();ctx.arc(cx,cy,22,0,2*Math.PI);ctx.stroke();
     ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(cx-3,cy);ctx.lineTo(cx+3,cy);
     ctx.moveTo(cx,cy-3);ctx.lineTo(cx,cy+3);ctx.stroke();
   }
   ctx.restore();
+  const scale=document.getElementById('scale'+k);
+  scale.hidden=!s.zoom;
+  if(s.zoom){
+    scale.style.width=20*zoom*width/526+'px';
+    scale.textContent='20 mm';
+  }
   const read=clip.receipt.readout;
   const gate=ms>=v.gate?'Gate '+labels[read.gate]+' · '+format(read.exitY)+' mm':ms<v.launch?'Ready':v.contact&&ms>=v.contact?'Contact':'Rolling';
   document.getElementById('reading'+k).textContent=gate;
@@ -151,6 +179,14 @@ export function installTwins(root,app,ui){
   const $=id=>document.getElementById(id);
   const scrub=$('pairedScrub'),playButton=$('pairedPlay');
   let raf=0,observing=true;
+  const instructions=()=>{
+    $('pairGuide').textContent=s.display==='source'?'Source footage · 60 fps':s.dots?
+      (s.display==='probe'?'Probe · dots predict the test':'Test · dots show the locked forecast'):
+      s.display==='probe'?'Probe footage':'Test footage';
+    $('pairZoom').setAttribute('aria-pressed',String(s.zoom));
+    $('pairDots')?.setAttribute('aria-pressed',String(s.dots));
+  };
+  instructions();
   const repaint=()=>{
     if(!observing)return;
     const us=app.e.api.rs_pts(s.frame,60);
@@ -195,6 +231,21 @@ export function installTwins(root,app,ui){
     raf=requestAnimationFrame(tick);
   }
   const seek=i=>{pause();s.frame=Math.min(143,Math.max(0,i));repaint()};
+  const zoomContact=()=>{
+    pause();s.zoom=!s.zoom;instructions();
+    if(s.zoom){
+      const current=s.display==='source'?s.t.source:s.display==='probe'?s.probe.clips:s.result.clips;
+      const times=current.map(r=>{
+        const value=r.receipt.values;
+        if(value.contact)return value.contact;
+        const i=r.trace.findIndex((x,i)=>i%2===0&&x>=t.doc.postX);
+        return i<0?1150:i/2;
+      });
+      s.fullFrame=s.frame;
+      seek(Math.round(Math.min(...times)*.06));
+      ui.say('Magnified the closest approach. Use the frame buttons to inspect contact.');
+    }else seek(s.fullFrame??s.frame);
+  };
   const changeLayout=index=>{
     if(!Number.isInteger(index)||index<0||index>=app.twins.count){$('layoutNo').value=t.index+1;throw Error('Choose a layout from 1 to '+app.twins.count)}
     app.twin=twinState(app,index);ui.refresh('layoutNo');ui.say('Layout '+(index+1)+' loaded');
@@ -204,14 +255,24 @@ export function installTwins(root,app,ui){
     root.querySelectorAll('[data-twin="position"]').forEach(b=>b.setAttribute('aria-pressed',String(t.probes[+b.dataset.idx]===y)));
     repaint();ui.say('Diagnostic position '+format(y)+' millimeters');
   }
+  function setTargetIndex(j){
+    s.j=j;$('scoredY').value=j;
+    $('targetY').textContent='Y '+format(t.targets[j])+' mm';forecasts();repaint();
+  }
   function arrive(display){
-    s.display=display;s.frame=ui.reduced.matches?143:0;s.autoplay=!ui.reduced.matches;
+    s.zoom=false;s.display=display;s.frame=ui.reduced.matches?143:0;s.autoplay=!ui.reduced.matches;
     ui.refresh('pairedPlay');
   }
   const click=ui.safe(async ev=>{
     const b=ev.target.closest('[data-twin]');
     if(!b||b.disabled||app.busy)return;
     switch(b.dataset.twin){
+      case 'jump':{
+        const control=$(s.probe?'scoredY':'probePolicy');
+        control.focus({preventScroll:true});control.scrollIntoView({block:'center'});return;
+      }
+      case 'zoom':return zoomContact();
+      case 'dots':s.dots=!s.dots;instructions();return repaint();
       case 'play':return play();
       case 'back':return seek(s.frame-1);
       case 'step':return seek(s.frame+1);
@@ -219,14 +280,20 @@ export function installTwins(root,app,ui){
       case 'previous':return changeLayout(t.index-1);
       case 'next':return changeLayout(t.index+1);
       case 'position':return setProbe(t.probes[+b.dataset.idx],'manual');
+      case 'shareRecord':
       case 'share':{
-        const url=siteURL+'#twin='+(t.index+1);
-        try{await navigator.clipboard.writeText(url);ui.notify('Layout link copied')}
-        catch{ui.notify(url)}return;
+        const full=b.dataset.twin==='shareRecord';
+        const url=siteURL+(full?twinHash(s.result.record):'#twin='+(t.index+1));
+        try{await navigator.clipboard.writeText(url);ui.notify(full?'Verified replay link copied':'Layout link copied')}
+        catch{
+          const field=$('pairLink');field.hidden=false;field.value=url;field.select();
+          ui.say('Link selected. Use your copy command.');
+        }
+        return;
       }
-      case 'clip':s.display=b.dataset.clip;return ui.refresh('pairedPlay');
+      case 'clip':s.zoom=false;s.display=b.dataset.clip;return ui.refresh('pairedPlay');
       case 'reset':return changeLayout(t.index);
-      case 'again':s.result=null;s.display='probe';s.frame=143;return ui.refresh('scoredY');
+      case 'again':s.zoom=false;s.result=null;s.display='probe';s.frame=143;return ui.refresh('scoredY');
       case 'probe':return ui.exclusive(async()=>{
         pause();s.probe=await runProbe(t,app.twins,s.q,app.history.persist);
         app.history.finish();arrive('probe');ui.say('Probe recorded on both twins. Choose a test position.');
@@ -243,15 +310,43 @@ export function installTwins(root,app,ui){
   $('layoutNo').onchange=ui.safe(ev=>changeLayout(ev.target.valueAsNumber-1));
   $('layoutNo').onkeydown=ev=>{if(ev.key==='Enter')ev.target.blur()};
   if($('probePolicy'))$('probePolicy').onchange=ev=>setProbe(t.options[ev.target.value]??(s.q===t.doc.startY?t.options.contrast:s.q),ev.target.value);
-  if($('scoredY'))$('scoredY').oninput=ev=>{
-    s.j=+ev.target.value;$('targetY').textContent='Y '+format(t.targets[s.j])+' mm';forecasts();repaint();
-  };
+  if($('scoredY'))$('scoredY').oninput=ev=>setTargetIndex(+ev.target.value);
+  if(!s.result)for(const id of ['dragPost0','dragPost1']){
+    const handle=$(id);
+    const list=s.probe?t.targets:t.probes;
+    let origin=null;
+    const closest=()=>s.probe?s.j:list.reduce((best,cur,i)=>Math.abs(cur-s.q)<Math.abs(list[best]-s.q)?i:best,0);
+    const adjust=index=>{
+      const j=Math.min(list.length-1,Math.max(0,index));
+      if(s.probe)setTargetIndex(j);else setProbe(list[j],'manual');
+      $('pairGuide').textContent=(s.probe?'Test':'Probe')+' Y '+format(list[j])+' mm';
+    };
+    handle.onpointerdown=ev=>{
+      if(ev.button!==0||app.busy)return;
+      pause();ev.preventDefault();handle.setPointerCapture(ev.pointerId);
+      origin={id:ev.pointerId,y:ev.clientY,index:closest()};
+    };
+    handle.onpointermove=ev=>{
+      if(origin?.id===ev.pointerId){
+        const diff=Math.round((ev.clientY-origin.y)/(ev.shiftKey?24:10));
+        if(diff||origin.moved){adjust(origin.index+diff);origin.moved=true}
+      }
+    };
+    handle.onlostpointercapture=()=>{origin=null;instructions()};
+    handle.onkeydown=ev=>{
+      if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key))return;
+      ev.preventDefault();ev.stopPropagation();pause();
+      adjust(closest()+(['ArrowUp','ArrowLeft'].includes(ev.key)?-1:1));
+    };
+    handle.onblur=()=>{if(!origin)instructions()};
+  }
   if($('repeatNo'))$('repeatNo').onchange=ev=>s.rep=+ev.target.value;
   $('pairSpeed').onchange=ev=>s.speed=Number(ev.target.value);
   scrub.oninput=ev=>seek(+ev.target.value);
   const keyboard=ev=>{
     if(ev.defaultPrevented||app.busy||$('sheet').open||ev.metaKey||ev.ctrlKey||ev.altKey||
       ev.target.closest('input,button,select,a,summary'))return;
+    if(ev.key.toLowerCase()==='z'){ev.preventDefault();zoomContact()}
     if(ev.key===' '){ev.preventDefault();play()}
     if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();seek(s.frame+(ev.key==='ArrowRight'?1:-1))}
   };

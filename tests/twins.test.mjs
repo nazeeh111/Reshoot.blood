@@ -15,7 +15,7 @@ const study=readJSON('studio/data/study.json'),frontier=readJSON('studio/data/fr
 const exampleBound=readJSON('studio/data/grazing.json');
 const app={e,lab,twins,study,frontier,exampleBound,d:defaultEdit};
 const noop=async()=>{};
-test('every browser metric, example and fitted head agrees with the signed study',()=>{
+test('every browser metric, example and fitted head agrees with the frozen study',()=>{
   assert.equal(twins.count,240);
   assert.deepEqual(frontier.study,readJSON('frontier/results/summary.json'));
   assert.deepEqual(frontier.replication,readJSON('frontier/replication/summary.json'));

@@ -1,5 +1,9 @@
+import {verifyBlockFile} from './proof.mjs';
+import {installChoice} from './choiceview.mjs';
+import {installReader} from './readerview.mjs';
 import {Laboratory} from './surface.mjs';
 import {twinState,installTwins} from './labview.mjs';
+import {readTwinLink,twinHash} from './link.mjs';
 import {replayTwin} from './twins.mjs';
 import {certify,verifyBound} from './certificate.mjs';
 import {caseBrowser,replayCase} from './catalog.mjs';
@@ -39,7 +43,10 @@ const initialHash=location.hash;
 function syncLocation(){
   if(!app.ready||!['http:','https:'].includes(location.protocol))return;
   const pair=app.twin?.t.index;
-  const section=app.view==='twins'?(pair===28||pair===undefined?'#lab':'#twin='+(pair+1)):
+  const section=app.view==='choice'?'#choice='+((app.choiceState?.i??0)+1)+(app.choiceState?.side===0?',1':''):
+    app.view==='twins'&&app.twin?.result?twinHash(app.twin.result.record):
+    app.view==='twins'?(pair===28||pair===undefined?'#lab':'#twin='+(pair+1)):
+    app.view==='optics'&&app.optical&&!['local','source'].includes(app.optical.name)?'#clip='+app.optical.name:
     app.view==='editor'?(app.selectedCase?'#case='+app.selectedCase.id:''):'#'+app.view;
   if(location.hash!==section)history.replaceState(null,'',location.pathname+location.search+section);
 }
@@ -271,7 +278,7 @@ function inspector(){
     const t=active(),v=t.receipt.values;
     $('signals').innerHTML='<div class="group"><h2>'+(t===take?'Rerun':'Source')+' · simulated</h2><div class="metrics"><div>Marble X<span id="liveX" class="mono"></span></div><div>Marble Y<span id="liveY" class="mono"></span></div></div>'+
       metrics([['Post Y',fixed(v.post)+' mm'],['Approach Y',fixed(v.approach)+' mm'],['Exit Y',v.choice?fixed(v.y)+' mm':'—']])+
-      '</div><div class="group"><h2>Sensor events</h2><p class="note">Corrected video times</p>'+eventList()+'</div>';
+      '<button class="plain" data-action="view" data-value="optics">'+icon('target')+'Check camera footage</button></div><div class="group"><h2>Sensor events</h2><p class="note">Corrected video times</p>'+eventList()+'</div>';
     liveReadout();
   }
 }
@@ -284,13 +291,13 @@ function navigate(view){
   pause();$('sheet').close();
   const prev=app.view;app.view=view;
   unmount();
-  const isTwin=view==='twins',pageOnly=['twins','bound','study','original'].includes(view);
+  const isTwin=view==='twins',pageOnly=['twins','bound','study','original','optics','choice'].includes(view);
   $('mast').classList.toggle('lab-mast',pageOnly);
   $('labTools').hidden=!pageOnly;
-  $('labTools').querySelector('.sim').textContent=isTwin?'Simulated C2':'Simulation';
-  $('page').classList.toggle('lab-screen',isTwin);
-  const home=view==='bound'?'discover':view==='original'?'study':view;
-  visibleText('title',pageOnly?({twins:'Twin lab',bound:'Repeatability',study:'Twin study',original:'Original study'})[view]:app.d.title);
+  $('labTools').querySelector('.sim').textContent=isTwin||view==='choice'?'Simulated C2':view==='optics'?'Video analysis':'Simulation';
+  $('page').classList.toggle('lab-screen',isTwin||view==='optics'||view==='choice');
+  const home=view==='choice'?'twins':view==='bound'?'discover':view==='original'?'study':view;
+  visibleText('title',pageOnly?({twins:'Twin lab',bound:'Repeatability',study:'Twin study',original:'Original study',optics:'Camera check',choice:'Probe choice'})[view]:app.d.title);
   document.querySelector('.skip').href=view==='editor'?'#editor':'#page';
   each('[data-view]',b=>{if(b.dataset.view===home)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('editor').hidden=view!=='editor';$('page').hidden=view==='editor';
@@ -312,6 +319,14 @@ function refresh(focusId){
 }
 function pages(){
   unmount();
+  if(app.view==='choice'){
+    disposePage=installChoice($('page'),app,{assets,safe,say,sync:syncLocation});
+    return;
+  }
+  if(app.view==='optics'){
+    disposePage=installReader($('page'),app,{bytes,report,refresh,safe,say,draft:acceptOpticalDraft});
+    return;
+  }
   if(app.view==='twins'){
     disposePage=installTwins($('page'),app,{assets,notify,say,safe,exclusive,refresh,reduced,
       send:doc=>exclusive(async()=>{await loadDoc(doc,rigs.A,showcase);notify('Geometry copied to A. Its simulated surface is different.');})});
@@ -340,7 +355,41 @@ function selectStudy(key,value){
   const name=key==='cross'?'cross':key==='profile'?'dataset':'row';
   document.querySelector('[data-action="'+name+'"][aria-pressed="true"]')?.focus({preventScroll:true});
 }
+function openCamera(name){
+  if(!app.opticalData.entries.some(x=>x.name===name))throw Error('Unknown camera take');
+  app.optical??={readings:{},local:null};
+  Object.assign(app.optical,{name,frame:86});
+  navigate('optics');
+}
+function acceptOpticalDraft(estimate,file){
+  return exclusive(async()=>{
+    const v=await clipPlayer(file);
+    try{await loadDoc(estimate.doc,rigs.A,estimate.site)}
+    catch(err){URL.revokeObjectURL(v.src);throw err}
+    app.video=v;
+    v.addEventListener('seeked',()=>{if(app.video===v)paint()});
+    mode('split');
+    notify('Estimated setup on A. The left clip is a reference. Reruns are simulated.');
+  });
+}
+async function verifyLinkedTake(hash){
+  return exclusive(async()=>{
+    const replay=await readTwinLink(app.e,app.lab,app.twins,hash);
+    app.twin=twinState(app,replay.t.index,replay);
+    navigate('twins');
+    notify('Replay verified. Both forecasts and simulated exits match.');
+  });
+}
 function routeLab(hash) {
+  if(hash==='#choice'||hash.startsWith('#choice=')){
+    const [number,side]=hash.slice(8).split(',').map(Number);
+    const i=Number.isInteger(number)&&number>0&&number<=100?number-1:0;
+    app.choiceState={i,side:side===1?0:1,stage:2,frame:99};navigate('choice');return true;
+  }
+  if(hash==='#optics'||hash.startsWith('#clip=')){
+    const ref=hash==='#optics'?'source':hash.slice(6);
+    openCamera(app.opticalData.entries.some(x=>x.name===ref)?ref:'source');return true;
+  }
   if(hash==='#lab'||hash.startsWith('#twin=')){
     const number=hash==='#lab'?29:Number(hash.slice(6));
     const index=Number.isInteger(number)&&number>0&&number<=app.twins.count?number-1:28;
@@ -444,6 +493,11 @@ async function importJSON(file){
   if(!file)return;
   if(file.size>8000000)throw Error('Choose a Reshoot document under eight megabytes');
   let obj;try{obj=JSON.parse(await file.text())}catch{throw Error('This file is not valid JSON')}
+  if(obj?.format==='reshoot-choice-block/1'){
+    const i=await verifyBlockFile(app,obj);
+    app.choiceState={i,side:1,stage:2,frame:99};navigate('choice');
+    notify('Verified 24 releases and all four forecasts in block '+(i+1));return;
+  }
   if(obj?.format==='reshoot-twin-record/1'){
     const restored=await replayTwin(app.e,app.lab,app.twins,obj);
     app.twin=twinState(app,restored.t.index,restored);
@@ -576,6 +630,7 @@ function dispatch(action,value){
     case 'apply-minimum':return useMinimum();
     case 'case':return exclusive(()=>loadCase(value));
     case 'catalog':return catalogPanel();
+    case 'camera-clip':return openCamera(value);
     case 'view':return navigate(value);
     case 'sheet':return openSheet(value);
     case 'run':return acquireEdit();
@@ -727,7 +782,7 @@ function setupControls(){
     if(mod&&key==='z'){ev.preventDefault();(ev.shiftKey?mapping.redo:mapping.undo)();return}
     if(mod||ev.altKey)return;
     if(key==='?'){ev.preventDefault();openSheet('help');return}
-    if(/^[1-6]$/.test(key)){navigate(['editor','trials','discover','study','setup','twins'][Number(key)-1]);return}
+    if(/^[1-7]$/.test(key)){navigate(['editor','trials','discover','study','setup','twins','optics'][Number(key)-1]);return}
     if(key==='escape'){
       if(app.view!=='editor')navigate('editor');else if($('editor').classList.contains('focused'))focus();
       else if(app.zoom)magnify();
@@ -751,13 +806,19 @@ function setupControls(){
 }
 
 async function boot(){
-  const [wasm,reference,reel,study,weights,cases,laboratory,catalog,second,example]=await Promise.all([
+  const [wasm,reference,reel,study,weights,cases,laboratory,catalog,second,example,reader,calibration,cameras,repeats]=await Promise.all([
     'engine.wasm','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
-    'lab.wasm','data/twins.json','data/frontier.json','data/grazing.json'].map(bytes));
+    'lab.wasm','data/twins.json','data/frontier.json','data/grazing.json',
+    'reader.wasm','data/optics.json','data/cameras.json','data/choice.json'].map(bytes));
+  app.choice=parse(repeats);
+  app.readerBytes=reader;app.calibration=parse(calibration);app.opticalData=parse(cameras);
+  if(app.opticalData.reader!==await shaHex(reader)||app.opticalData.calibration!==await shaHex(calibration)||
+     app.opticalData.entries.some(({data})=>data.sha256.reader!==app.opticalData.reader||data.sha256.calibration!==app.opticalData.calibration))
+    throw Error('Camera measurements and reader versions disagree');
   app.hashes={engine:await shaHex(wasm),reference:await shaHex(reference)};
   app.labHashes={...app.hashes,laboratory:await shaHex(laboratory)};
   app.lab=new Laboratory(laboratory);app.twins=parse(catalog);app.frontier=parse(second);app.exampleBound=parse(example);
-  if(app.frontier.study.lock!==app.twins.lock||app.frontier.study.weightsHash!==app.twins.modelHash||
+  if(app.choice.model!==app.twins.modelHash||app.frontier.study.lock!==app.twins.lock||app.frontier.study.weightsHash!==app.twins.modelHash||
      app.exampleBound.receipt!==app.frontier.study.audit.example.receipt||
      Object.entries(app.labHashes).some(([k,v])=>app.twins.hashes[k]!==v))
     throw Error('Inconsistent study or module version');
@@ -783,7 +844,9 @@ async function boot(){
   if(initialHash.startsWith('#case=')){
     try{await exclusive(()=>loadCase(initialHash.slice(6)))}catch(err){report(err)}
   }
-  routeLab(initialHash);
+  if(initialHash.startsWith('#replay=')){
+    try{await verifyLinkedTake(initialHash)}catch(err){report(err)}
+  }else routeLab(initialHash);
   if(initialHash==='#demo'){
     if(reduced.matches)openSheet('evidence');else await demo();
   }
@@ -791,6 +854,7 @@ async function boot(){
     if(app.busy)return;
     const hash=location.hash;
     if(hash.startsWith('#case='))await exclusive(()=>loadCase(hash.slice(6)));
+    else if(hash.startsWith('#replay='))await verifyLinkedTake(hash);
     else if(routeLab(hash))return;
     else if(hash==='#demo'){if(reduced.matches)openSheet('evidence');else await demo()}
     else if(hash==='#editor')navigate('editor');

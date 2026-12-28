@@ -9,7 +9,9 @@ let html=read('index.html');
 const style=read('theme.css').replaceAll(/url\((fonts\/[\w-]+\.ttf)\)/g,(_,f)=>'url('+url(f,'font/ttf')+')');
 html=html.replace('<link rel="stylesheet" href="theme.css">','<style>'+style+'</style>')
   .replaceAll('"mark.svg"','"'+url('mark.svg','image/svg+xml')+'"');
-const entries=['lab.wasm','data/twins.json','data/frontier.json','data/grazing.json','engine.wasm','media/source.mp4','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
+const entries=['data/choice.json','reader.wasm','data/optics.json','data/cameras.json',
+  ...['rerun','source-1','probe-1','probe-2','test-1','test-2','02-native','02-stress'].map(k=>'media/'+k+'.mp4'),
+  'lab.wasm','data/twins.json','data/frontier.json','data/grazing.json','engine.wasm','media/source.mp4','reference.json','data/reel.json','data/study.json','data/weights.json','data/cases.json',
   ...['ball','chute','pin','plate','post'].map(x=>'media/'+x+'.webp')];
 const assets=Object.fromEntries(entries.map(f=>[f,url(f,f.endsWith('wasm')?'application/wasm':f.endsWith('webp')?'image/webp':f.endsWith('mp4')?'video/mp4':'application/json')]));
 const sources={};

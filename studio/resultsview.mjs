@@ -99,6 +99,8 @@ export function researchPage(app){
     '<p>Swap the twin measurements and error rises from '+loss(list.contrast.brier)+' to '+loss(list.swapped.brier)+'. Training on confirmed sites alone gives '+loss(list.discoveries.brier)+'. The gate-only version uses the same probe and scores '+loss(list.binary.brier)+'.</p>'+
     '<h3>Can the shortest move be resolved?</h3><p>On 48 selected A/B layouts, the ordered audit resolved '+a.sequence.status.minimum+' minima with '+fmt(a.sequence.total)+' releases. Uniform error allocation resolved '+a.uniform.status.minimum+' with '+fmt(a.uniform.total)+'. A bounded interval or an empty set is reported separately.</p>'+
     '<div class="actions">'+go('Inspect an audit','bound','outline','pulse')+action('Study data','frontier-json','download')+'</div></section></div>'+
+    '<section class="bound-entry"><div><h3>A probe that misled the learner</h3><p>On a selected setup, a 1.50 mm change in the diagnostic turned a confident miss into a confident correct forecast in 84 of 100 fresh blocks. Both observations predicted the same held-out move.</p></div>'+
+      go('Inspect all 100','choice','outline','pulse')+'</section>'+
     '<div class="block"><h3>Reproduce the comparison</h3><div class="actions">'+link('Frozen protocol','frontier/PLAN.md')+link('Evidence and limits','frontier/README.md')+link('Submit a model','frontier/CHALLENGE.md')+
     '</div><pre>node frontier/verify.mjs frontier/results --replay</pre></div></div>';
 }
